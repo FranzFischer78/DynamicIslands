@@ -51,7 +51,9 @@ clear from 0 -12 to 0 -40 r=17
 clear from -53.6 -9.8 to -65.6 -15.8 r=5
 
 # --- The purifier hall: a storey on the key, its door locked to the Authority's own -----------------------------------
-push at 3 2 h=2
+# (fin 11-28 fm_pc, ground check: the brush left the key 0.01 m over h=2 all under the hall, so its floor's top lay just
+# under the ground - the hall 0.1 m higher, its floor a hand's breadth over the key)
+push at 3 2 h=2.1
 call rt_storey a=works f2=none l2=RT_WallWindow1 r2=RT_WallWindow1 b1=RT_WallWindow1
 place RT_Floor works at 0 4.5 y=3
 call rt_railing y=3
@@ -63,8 +65,10 @@ place RT_Pipe - at -1 0 y=0.1 sit
 place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
 place Note_Board roster at -5.9 1.5 y=1.2 yaw=90
 place "Table Office" - at -3 -2.5 y=0.1 sit
-place Note_Paper dobbsdesk at -3.3 -2.5 y=0.9 drop yaw=10
-place Note_Paper cranememo at -2.5 -2.3 y=0.9 drop yaw=40
+# (fin 11-28 fm_pc, REACH: dropped from 0.9, inside the table's box (its collider 0.0-1.08 over its foot), the papers fell
+# through it to the floor under the table - the memo's middle inside the table: dropped from over the table's top instead)
+place Note_Paper dobbsdesk at -3.3 -2.5 y=1.3 drop yaw=10
+place Note_Paper cranememo at -2.5 -2.3 y=1.3 drop yaw=40
 place RT_Camera - at -0.4 -4.2 y=2.6 yaw=200
 pop
 place PlantationDoor hallgate at 1.5 -2.5 h=2 sit yaw=0
@@ -115,13 +119,17 @@ line Placeable_Pipe_Water from -8.25 -32.6 to -3.75 -32.6 step=1.5 h=1.05
 line Placeable_Pipe_Water from 3.75 -32.6 to 8.25 -32.6 step=1.5 h=1.05
 
 # --- The outfall: a great pipe mouth down into the sea, the zone in the water under it --------------------------------
-place RT_PipeDownBend outfallpipe at -61.6 -13.8 h=1 scale=3 yaw=120
+# (fin 11-28 fm_pc, ground check: at h=1 the pipe's bottom hung 1.6 m over the shore's foot, touching nothing - 1.4 m lower,
+# its mouth down in the sea)
+place RT_PipeDownBend outfallpipe at -61.6 -13.8 h=-0.4 scale=3 yaw=120
 place Zone_Trigger outfallzone at -63.6 -15.8 h=-3
 call hw_reef x=-65.6 z=-19.8 r=4 seed=13502
 
 # --- The boom tower on the east point: a storey with its winch, the boom out into the channel ------------------------
 push at 72.01 4.86 h=2
-call rt_storey a=works f2=RT_WallDoor1 l2=RT_WallWindow1 r2=RT_WallWindow1
+# (fin 11-28 fm_pc, REACH: RT_WallDoor1's narrow doorway let a player through but not the walker - the zone at the table
+# "can't get there": a 3 m open bay instead, as on Stormworks, Cooling Spire and Sunken Archive)
+call rt_storey a=works f2=none l2=RT_WallWindow1 r2=RT_WallWindow1
 place RT_Floor works at 0 4.5 y=3
 call rt_railing y=3
 place Note_Paper receipt at -3 0 y=0.9 drop
@@ -387,5 +395,8 @@ call ar_plants_hill x=4 z=62 r=12 seed=6020
 # (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
-cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# (fin 11-28 fm_pc: the talus filled the flooded intake chamber's basin up to -8 m on its east side - the play stood 8 m
+#     over its -16 m floor, and the sunk boat's crate behind a talus bank out of reach: walls= raises no point there, so the
+#     dive site stays as built, and stands rock at its bare faces, as on Bridgeworks Crown and Hookline Stack)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-68,-38,16
 save Pumpcrown Works
