@@ -291,6 +291,9 @@ namespace DynamicIslands
 			Vector3? raftPos = CustomIslandSpawner.RaftPosition;
 			if (!raftPos.HasValue || !Raft_Network.IsHost) { Fail("run in a world, as the host"); yield break; }
 			yield return EnsureAlive();
+			// (the red warthogs bite the test player standing among them: 11-28 X5 the player died during this test, twice.
+			// Kept alive while it runs; the guard ends with the test, or after 10 min if it stops early)
+			creatureGuardUntil = Time.realtimeSinceStartup + 600f; DynamicIslands.instance.StartCoroutine(GuardPlayerRoutine());
 			string error;
 			if (!MakeCreatureIsland(out error)) { Fail(error); yield break; }
 			IslandInfo.ForgetShown();
@@ -454,7 +457,19 @@ namespace DynamicIslands
 				IslandWorldState.RemoveIds(new[] { entry.Id }, true);
 				File.Delete(IslandSpawner.PathFor(CreatureIsland));
 			}
+			creatureGuardUntil = 0f;
 			if (ok) Log("PASS: creatures and notes in a world" + (keep ? " (island kept)" : "")); else Fail("creatures and notes in a world");
+		}
+
+		static float creatureGuardUntil;
+		static IEnumerator GuardPlayerRoutine()
+		{
+			while (Time.realtimeSinceStartup < creatureGuardUntil)
+			{
+				Network_Player pl = RAPI.GetLocalPlayer();
+				if (pl != null && pl.Stats != null && pl.Stats.stat_health.Value > 0f) KeepAlive(pl);
+				yield return new WaitForSeconds(0.25f);
+			}
 		}
 
 		#region Loot
