@@ -2732,16 +2732,23 @@ namespace DynamicIslands
 			return null;
 		}
 
-		/// <summary>A collider of a raft (not checked here: whether it is the island's): one under a Block, Raft's own pooled
-		/// "block collider" or anything on the player's raft. (Raft bakes its raft's block colliders into pooled "block collider"
-		/// objects that are under no Block - "Scene Prefabs (block collider)": the Abyss's, Vasagatan's and Spirecrest's ways out
-		/// surfaced under the player's raft and stuck, the Block-only check never saw it, pf2ab/rg8f/rg8a2 11-28)</summary>
+		/// <summary>A collider of a raft, never an island's: anything on the player's raft, one under a Block, or Raft's own
+		/// pooled "block collider" at sea level - and none under any island's root (an island's walls are Blocks with a
+		/// "block collider" too: walking through them would hide real failures, Utopia's lighthouse wall pf2ut 11-28).
+		/// (Raft bakes its raft's block colliders into pooled "block collider" objects that are under no Block - "Scene Prefabs
+		/// (block collider)": the Abyss's, Vasagatan's and Spirecrest's ways out surfaced under the player's raft and stuck,
+		/// the Block-only check never saw it, pf2ab/rg8f/rg8a2 11-28)</summary>
 		static bool ReachRaftCollider(Collider c)
 		{
 			if (c == null) return false;
-			if (c.GetComponentInParent<Block>() != null || c.name == "block collider") return true;
+			foreach (IslandWorldState.Entry i in IslandWorldState.Islands)
+				if (i != null && i.Root != null && c.transform.IsChildOf(i.Root.transform)) return false;
 			Raft r = ComponentManager<Raft>.Value;
-			return r != null && (c.transform.IsChildOf(r.transform) || (r.body != null && c.attachedRigidbody == r.body));
+			if (r != null && (c.transform.IsChildOf(r.transform) || (r.body != null && c.attachedRigidbody == r.body))) return true;
+			if (c.GetComponentInParent<Block>() != null) return true;
+			// (a pooled one: under no Block, and where a raft floats - the sea's top, a raft's few floors at most)
+			float y = c.bounds.center.y;
+			return c.name == "block collider" && y > -3f && y < 8f;
 		}
 
 		/// <summary>The walker passes through the raft c belongs to (its blocks' colliders within 40 m); how many.</summary>
