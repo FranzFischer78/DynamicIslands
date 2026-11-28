@@ -99,7 +99,7 @@ namespace DynamicIslands
 			{
 				// (not Unity's own "only implemented in editor" notice: the sea grass setting the grass on its copy of Raft's terrain data,
 				// SeaGrass.MakeTemplate once a game - "Start window > New island" on base 41a4a73b too; CIRaftCrossing skips it as well)
-				if ((type == LogType.Exception || type == LogType.Error) && !msg.StartsWith("[CITEST]") && !msg.StartsWith("only implemented in editor"))
+				if ((type == LogType.Exception || type == LogType.Error) && !msg.StartsWith("[CITEST]") && !EditorOnlyNotice(msg))
 					run.Errors.Add(run.Current + ": " + msg.Split('\n')[0] + (type == LogType.Exception ? " @ " + (trace ?? "").Split('\n').FirstOrDefault() : ""));
 			};
 			Application.logMessageReceived += watch;
@@ -526,7 +526,7 @@ namespace DynamicIslands
 		static IEnumerator WorldButtonsRoutine()
 		{
 			var run = new ButtonRun();
-			Application.LogCallback watch = (msg, trace, type) => { if ((type == LogType.Exception || type == LogType.Error) && !msg.StartsWith("[CITEST]")) run.Errors.Add(run.Current + ": " + msg.Split('\n')[0]); };
+			Application.LogCallback watch = (msg, trace, type) => { if ((type == LogType.Exception || type == LogType.Error) && !msg.StartsWith("[CITEST]") && !EditorOnlyNotice(msg)) run.Errors.Add(run.Current + ": " + msg.Split('\n')[0]); };
 			Application.logMessageReceived += watch;
 			bool ok = true;
 			try

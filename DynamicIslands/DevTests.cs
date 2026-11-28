@@ -791,6 +791,14 @@ namespace DynamicIslands
 		// (set while a play polls its expects: the result only, no PASS/FAIL line)
 		static bool quietCheck;
 
+		/// <summary>
+		/// Unity's own "only implemented in editor" notice, logged as an error by UnityPlayer itself (no managed stack): the sea
+		/// grass setting the grass on its copy of Raft's terrain data (SeaGrass.MakeTemplate, once a game) - not a fault of the
+		/// mod. The error counts of the tests leave out this one message only (x5f_single 11-25: "no errors (4, first: only
+		/// implemented in editor ... (UnityPlayer) UnityMain)" failed a game that played right).
+		/// </summary>
+		internal static bool EditorOnlyNotice(string msg) { return msg != null && msg.StartsWith("only implemented in editor", StringComparison.Ordinal); }
+
 		static void Check(ref bool ok, bool condition, string what)
 		{
 			if (quietCheck) { ok &= condition; return; }
@@ -1810,7 +1818,7 @@ namespace DynamicIslands
 			string name = PlaceableCatalog.HarvestableNames.FirstOrDefault(n => n.Contains("Palm"));
 			if (player == null || name == null) { Fail("need a player and a harvestable palm"); yield break; }
 			int exceptions = 0; string first = null;
-			Application.LogCallback counter = (msg, trace, type) => { if (type == LogType.Exception || type == LogType.Error) { exceptions++; if (first == null) first = msg + " | " + trace.Split('\n').FirstOrDefault(); } };
+			Application.LogCallback counter = (msg, trace, type) => { if (type == LogType.Exception || (type == LogType.Error && !EditorOnlyNotice(msg))) { exceptions++; if (first == null) first = msg + " | " + trace.Split('\n').FirstOrDefault(); } };
 			Application.logMessageReceived += counter;
 			GameObject islandForHarvest = NearestIsland(player.transform.position);
 			HarvestableTree onIsland = islandForHarvest != null ? islandForHarvest.GetComponentsInChildren<HarvestableTree>().FirstOrDefault() : null;
