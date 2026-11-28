@@ -2727,9 +2727,21 @@ namespace DynamicIslands
 			if (cc == null || e.Root == null) return null;
 			Vector3 f = ReachFeet(pl);
 			foreach (Collider c in Physics.OverlapCapsule(f + Vector3.up * 0.2f, f + Vector3.up * (cc.height + 0.6f), 1.0f, reachMask, QueryTriggerInteraction.Ignore))
-				if (c != null && !c.transform.IsChildOf(pl.transform) && !c.transform.IsChildOf(e.Root.transform) && c.GetComponentInParent<Block>() != null && !Physics.GetIgnoreCollision(cc, c))
+				if (c != null && !c.transform.IsChildOf(pl.transform) && !c.transform.IsChildOf(e.Root.transform) && ReachRaftCollider(c) && !Physics.GetIgnoreCollision(cc, c))
 					return c;
 			return null;
+		}
+
+		/// <summary>A collider of a raft (not checked here: whether it is the island's): one under a Block, Raft's own pooled
+		/// "block collider" or anything on the player's raft. (Raft bakes its raft's block colliders into pooled "block collider"
+		/// objects that are under no Block - "Scene Prefabs (block collider)": the Abyss's, Vasagatan's and Spirecrest's ways out
+		/// surfaced under the player's raft and stuck, the Block-only check never saw it, pf2ab/rg8f/rg8a2 11-28)</summary>
+		static bool ReachRaftCollider(Collider c)
+		{
+			if (c == null) return false;
+			if (c.GetComponentInParent<Block>() != null || c.name == "block collider") return true;
+			Raft r = ComponentManager<Raft>.Value;
+			return r != null && (c.transform.IsChildOf(r.transform) || (r.body != null && c.attachedRigidbody == r.body));
 		}
 
 		/// <summary>The walker passes through the raft c belongs to (its blocks' colliders within 40 m); how many.</summary>
@@ -2737,14 +2749,24 @@ namespace DynamicIslands
 		{
 			CharacterController cc = ReachCC(pl);
 			Block b = c.GetComponentInParent<Block>();
-			if (cc == null || b == null) return 0;
-			Transform top = b.transform;
-			for (Transform t = b.transform.parent; t != null; t = t.parent) if (t.GetComponent<Block>() != null) top = t;
-			Transform holder = top.parent != null ? top.parent : top;
-			int n = 0;
-			foreach (Collider o in holder.GetComponentsInChildren<Collider>())
+			if (cc == null || c == null) return 0;
+			// (no Block over it - Raft's pooled "block collider": the player's raft when it is on it, else the pool it sits in)
+			Raft r = ComponentManager<Raft>.Value;
+			bool onRaft = r != null && (c.transform.IsChildOf(r.transform) || (r.body != null && c.attachedRigidbody == r.body));
+			Transform holder;
+			if (b != null)
 			{
-				if (o == null || o.isTrigger || (e.Root != null && o.transform.IsChildOf(e.Root.transform)) || o.GetComponentInParent<Block>() == null) continue;
+				Transform top = b.transform;
+				for (Transform t = b.transform.parent; t != null; t = t.parent) if (t.GetComponent<Block>() != null) top = t;
+				holder = top.parent != null ? top.parent : top;
+			}
+			else holder = onRaft && c.transform.IsChildOf(r.transform) ? r.transform : c.transform.parent != null ? c.transform.parent : c.transform;
+			int n = 0;
+			IEnumerable<Collider> all = holder.GetComponentsInChildren<Collider>();
+			if (b == null && onRaft && r.body != null && !c.transform.IsChildOf(r.transform)) all = all.Concat(r.body.GetComponentsInChildren<Collider>());
+			foreach (Collider o in all)
+			{
+				if (o == null || o.isTrigger || (e.Root != null && o.transform.IsChildOf(e.Root.transform)) || !ReachRaftCollider(o)) continue;
 				if ((o.bounds.center - cc.transform.position).sqrMagnitude > 1600f || Physics.GetIgnoreCollision(cc, o)) continue;
 				Physics.IgnoreCollision(cc, o, true);
 				reachRaftIgnored.Add(new KeyValuePair<Collider, Collider>(cc, o));
@@ -2839,7 +2861,7 @@ namespace DynamicIslands
 						// (a raft's block that is not the island's - the player's own raft or a trader raft drifting past the island
 						// while the walker swims out to the sea: Thalassa Mooring's walks "crossed block collider" 94 m off its middle,
 						// s6u 11-26. The island's ways are what the walk proves, a raft on the move is not part of them)
-						if (!h.collider.transform.IsChildOf(e.Root.transform) && h.collider.GetComponentInParent<Block>() != null) continue;
+						if (!h.collider.transform.IsChildOf(e.Root.transform) && ReachRaftCollider(h.collider)) continue;
 						// (a collider Raft's own CharacterController never meets - a layer the player's layer ignores, or a pair
 						// set to ignore - is passed through by a real player too, e.g. a landmark zipline's rope: not tunnelling, PQ11 10-27)
 						CharacterController gcc = pl.GetComponent<CharacterController>();
