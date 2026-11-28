@@ -59,10 +59,14 @@ call rt_railing y=0 bm=none fm=none
 pop
 
 # --- Fallen masts as footbridges from the beacon tower to the four others ------------------------------------------
+# (push at h=0: the mast poles use y=, which at top level is above the ground - the street at -7 - so they hung 7.5 m
+# under the decks; inside a push at the sea line y= is the same height as h=, rg8a2 11-28)
+push at 0 0 h=0
 call mastbridge x1=3 x2=12 z=0 h=5
 call mastbridge x1=-12 x2=-3 z=0 h=5
 call mastbridgez z1=4.5 z2=11.5 x=0 h=5
 call mastbridgez z1=-11.5 z2=-4.5 x=0 h=5
+pop
 # (each mast deck stops 0.75 m short of the roofs at both ends - a gap a walker falls through to the street: a short
 # deck piece closes each, G1 10-31)
 ramp Block_Floor_Tier3 from 3 0 5 to 3.75 0 5 len=1.5 top=0
@@ -163,14 +167,15 @@ prop towers2 tint.amount=0.35
 # (fixA 11-03, REACH: as the coop ladder - moved onto the window panel, a boat landing in front of its foot)
 # (11-26 REACH scp: still 0.2 m off the wall, where the window frame keeps a hand off the rungs - nothing took hold of it:
 # 0.5 m off as the coop's, its landing beside it against the wall)
-place LandmarkLadder_6m - at -28.5 21.0 h=-4.2 yaw=180
-place Block_Floor_Tier3 - at -27.0 20.75 h=0.3
-place Block_Pillar_Tier3 - at -27.4 20.45 h=-7.6
-place Block_Pillar_Tier3 - at -27.4 20.45 h=-5.05
-place Block_Pillar_Tier3 - at -27.4 20.45 h=-2.5
-place Block_Pillar_Tier3 - at -26.6 20.45 h=-5.05
-place Block_Pillar_Tier3 - at -26.6 20.45 h=-7.6
-place Block_Pillar_Tier3 - at -26.6 20.45 h=-2.5
+# (the ladder itself placed after the street flattens below - see there)
+# (11-28 scp1 CIFloating: the landing 17 cm over its pillars' tops (-0.08) - let down onto them, h=0.1)
+place Block_Floor_Tier3 - at -26.5 20.75 h=0.1
+place Block_Pillar_Tier3 - at -26.9 20.45 h=-7.6
+place Block_Pillar_Tier3 - at -26.9 20.45 h=-5.05
+place Block_Pillar_Tier3 - at -26.9 20.45 h=-2.5
+place Block_Pillar_Tier3 - at -26.1 20.45 h=-5.05
+place Block_Pillar_Tier3 - at -26.1 20.45 h=-7.6
+place Block_Pillar_Tier3 - at -26.1 20.45 h=-2.5
 place Loot_Chest annexchest at -27.5 27.5 h=2.05 sit yaw=90
 place BoatStranded - at 26 -28 ground yaw=35
 place Loot_ChestSmall wreckchest at 22 -24 ground sit yaw=200
@@ -204,10 +209,12 @@ prop viewzone zone.message=From the rubble ring the whole drowned city lies belo
 call sk_ridge x1=58 z1=-30 x2=72 z2=24 h=5 top=8 r=10
 call sk_plants x=65 z=-3 r=16 seed=10161
 call sk_zone x=65 z=-3 al=sc_ridge id=sc_ridge r=7 msg="The rubble ridge. Under the water the drowned rooftops lie in a grid - streets, once. Two masts still stand up here."
-call sk_cave x=-46 z=-4 h=3 yaw=0 al=sc_caverock chest=sc_cavechest
+# (11-28 pfsc: the caves' hills ran 31-37 m out even with their domes at 18 m and raised the sunk street round the towers
+#  1.3-4 m - 30 walls, floors and pillars buried, 2 pillars stood over it: both caves 15 m further out, towers 44+ m off)
+call sk_cave x=-56 z=-16 h=3 yaw=0 al=sc_caverock chest=sc_cavechest
 # (11-26 REACH: the cave's dry dome, uncapped, ran 64 m back - over the scaffold of the jump course: capped at 30 m)
-prop sc_caverock cave.dome=30
-call sk_zone x=-46 z=1 al=sc_cave id=sc_cave r=4 msg="A cave in the rock. Somebody slept here and kept a mast by the door."
+prop sc_caverock cave.dome=18
+call sk_zone x=-56 z=-11 al=sc_cave id=sc_cave r=4 msg="A cave in the rock. Somebody slept here and kept a mast by the door."
 call sk_ruin x=-8 z=-66 h=3 al=sc_ruin
 call sk_notebox x=-5.5 z=-70.5 yaw=10 al=sc_ruinnote
 # (11-26 REACH: the plane's pad sat in a bowl - Signal Hill's first terrace a cliff on one side, the ring's rubble higher
@@ -222,7 +229,7 @@ call sk_notebox x=-51 z=63.5 yaw=70 al=sc_wrecknote
 # pump-man's strongbox keypad on his ruin's wall
 place Antenna_pole - at 64 9 ground sy=0.5
 place Antenna_pole - at 68 1 ground sy=0.5
-place Antenna_pole - at -52 -2 ground sy=0.5
+place Antenna_pole - at -62 -14 ground sy=0.5
 place Antenna_pole - at -14 -62 ground sy=0.5
 place Antenna_pole - at -3 -61 ground sy=0.5
 place Antenna_pole - at -15 -70 ground sy=0.5
@@ -234,10 +241,30 @@ place Loot_Chest mastbox at -10.5 -70.5 ground sit yaw=180
 # the mountain: a stepped path spirals up from its east foot (-43.76 28) to the summit tower
 call sk_peak x=-64 z=28 h=22 r=22
 call sk_pit x=36 z=-60 h0=-9
-call sk_cave x=24 z=36 h=3 yaw=180 al=sccave2 chest=sccave2chest
-# (11-26 REACH: the cave's dry dome, uncapped, ran 64 m back out over the north shore - two roofed pockets of sea a
-# swimmer got under and not out of, the ring camp under them: capped at 30 m)
-prop sccave2 cave.dome=30
+call sk_cave x=32 z=48 h=3 yaw=180 al=sccave2 chest=sccave2chest
+# (rg8a2 11-28, CIFloating: the two caves' pads at h=3 (-46 -4 and 24 36) raised the drowned street round the west,
+#  annex and garden towers to -2..-4.6, burying their lowest rooms up to 4 m (ground probe scgdiag 11-28: -7 after the
+#  street flatten, raised by each sk_cave) - the street is flattened back to -7 at those three towers)
+# (11-28 scp1 CIFloating: 43 buried after that, up to 7 m - the hill the world builds over the two caves (Cave mountain,
+#  uncapped: reach side 40.7 back 63.9 front 18.6) covered the west, annex and garden towers; the caves' domes capped at
+#  30 m as on Brinelab and Caisson Yard (cave.dome). The street flattens brought it to -6.988 only, 5 mm over the lowest
+#  floors' tops at all five city towers: the pads under all six towers go to -7.03)
+# (11-28 scp2 CIFloating: still 38 buried at 30 m - the hills (side 19, back 30) still ran out 31-37 m over the street
+#  to the four city towers at -2..-3.4: both domes capped at 18 m, as most dens are (14-18))
+prop sc_caverock cave.dome=18
+prop sccave2 cave.dome=18
+brush flatten at -15 0 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at -27 26 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at 0 16 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at 0 0 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at 15 0 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at 0 -16 r=6.5 s=20 frames=300 h=-7.03
+# (11-28 scp1 REACH: the annex ladder placed before these went down 4.6 m with the ground (f285a586's flatten):
+#  its top at -2.0 under the roof, 'no floor to step off onto at its top' - placed after them it stays at h=-4.2)
+# (11-28 scp3 REACH: that ladder stood at the tower's south-west corner, half past the roof's west edge - up worked, but
+#  down from the roof Raft took hold with the player still on the roof and the body ran into it: on the window panel
+#  1 m west of the middle now, as the coop ladder, its landing beside it)
+place LandmarkLadder_6m - at -25.0 21.0 h=-4.2 yaw=180
 call sk_plants x=-64 z=28 r=24.2 seed=24010
 call sk_reef x=46 z=-54 r=5 seed=24030
 # (11-26 REACH sc3: the way up from the south shore to the ridge ran along the pit's east rim, a 45 degree slope with
@@ -249,7 +276,9 @@ next
 
 # the summit: Signal Hill - the tower (ladder inside), the locker, the note, the zone, the zipline down
 call ladtower x=-64 z=28 h0=22 lv=6 a=sctower
-place Loot_ChestSmall sclocker at -64.75 28.75 h=36.73 sit yaw=180
+# (rg8a2 11-28, CIFloating: at h=36.73 sit the locker stood 0.16 m over the top floor (its top is 36.57), touching
+#  nothing, as the Overpass lantern did - now dropped onto the floor)
+place Loot_ChestSmall sclocker at -64.75 28.75 h=37.2 drop yaw=180
 # (11-26 REACH sc3: the tower top is a 3 x 3 m deck round the ladder's hole, the locker, the zipline post and the slate
 # each on a tile of it; the slate, on the far tile behind the post, was 3 m from where the ladder lets a player off, the
 # zone's middle 2.7 m: the slate lies on the locker by the ladder's top, the zone's middle over the ladder's hole)
@@ -272,7 +301,7 @@ call treasure x=-41.84 z=34.51 r=12 n=1 seed=24011
 prop treasure24011 treasure.loot=MetalIngot*2;CopperIngot*2;Bolt*2
 call treasure x=-52 z=12 r=14 n=1 seed=24012
 prop treasure24012 treasure.loot=Scrap*4;Nail*10;Plastic*4;Glass*2
-call sk_dark x=24 z=34 h=1 r=7 al=sccave2dark
+call sk_dark x=32 z=46 h=1 r=7 al=sccave2dark
 
 # the drowned building: the telephone exchange, its ground floor 9 m down; the deep chest at the bottom, air on storey 1
 call sk_drowned x=36 z=-60 h0=-9 n=2 w=RT_WallWindowBroken a=scbld cap=0 cal=sccap
@@ -443,5 +472,7 @@ brush smooth from -13.2 44.4 to -6.2 51.4 r=4.5 s=6 frames=12
 # (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
 #     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
 #     as on Caisson Yard; a pit or a dive shaft keeps its depth)
-cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# (11-28 scp3 CIFloating: 40 buried, 2 floating, 1 under a deck - the talus refilled the towers' -7.03 pads (pits to it)
+#  up to 4-7 m over the lowest floors and the landing pillars: the six pads kept out of it, keep= circles r=10)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low keep=0,0,10|15,0,10|-15,0,10|0,16,10|0,-16,10|-27,26,10
 save Spirecrest Roofs
