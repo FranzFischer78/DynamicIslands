@@ -164,6 +164,12 @@ call hw_mount x=48 z=58 b=18 h=22
 call hw_trail x=48 z=58 b=18 h=22 a0=225 turn=300 n=40 h0=3
 brush flatten at 48 58 r=8 s=20 frames=400 h=22
 call hw_mast x=48 z=58 h0=22 lv=5 a=lighthouse chest=lampbox top=Placeable_Lantern_Metal deckdrop=0.45
+# (fin 11-28: the mast's two hatch walls have no rope - 0.33 m over the climber's feet, the walker stepped over them and fell
+#  outside the lamp room: ropes on both, the lamp moved off the hatch corner to the room's far corner, like Utopia's mast)
+clear at 48.75 57.25 r=0.6 all above=30 only=^Placeable_Lantern_Metal
+place Placeable_Lantern_Metal - at 46.85 59.15 h=34.55 drop
+place Block_Wall_Fence_Rope - at 48.75 59.5 h=34.15
+place Block_Wall_Fence_Rope - at 49.5 58.75 h=34.15 yaw=90
 # B The container yard (east): the ship's deck cargo washed up and stacked where it fell; the harbour office beside it
 call rr_containers x=60 z=4 h=3 yaw=80 n=3 al=containers
 place Loot_Crate pursercrate at 54 -2 ground sit yaw=20
@@ -440,9 +446,24 @@ clear at 49.74 -24.87 r=1.5 only=LeafCoral_1 all
 #  the torn wall (RT_WallWindowBroken2) moved 3.6 m aft, off the sea floor under the bow's hull)
 brush flatten from -85 -13.3 to -83 -15.8 r=2.6 s=20 frames=200 h=0.6
 brush flatten at -27.2 -11.9 r=2.4 s=20 frames=200 h=0.6
+# (fin 11-28 vsdg: the ridge west of the north beach (10 m) and the south basin behind its 9 m rim had no slope under 50 degrees
+#  up from the shore - the ridge's loot and the basin's two chests unreached: a ramp up the ridge's east flank from the 3 m flat,
+#  and one up the south beach's valley from the sea into the basin)
+for i 0 16 1
+brush flatten at 18.3 {37.5+$i*0.75} r=1.4 s=20 frames=30 h={3.2+$i*0.4}
+next
+for i 0 14 1
+brush flatten at -1.5 {-58+$i} r=2 s=20 frames=30 h={-0.5+$i*0.357}
+next
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low keep=-24,-42,12|-27,-10,8|-80,-18,10|26,-61,5|-57.6,44.8,4|-34,32,5
 # (11-28 pfvs: three of randomize's sea-floor finds buried under the north-west shore's slope - cleared)
 clear at -34.74 30.31 r=1.2 all only=Pickup_Landmark_Sand
 clear at -32.19 34.26 r=1.2 all only=Pickup_Landmark_Clay
 clear at -35.64 32.46 r=1.2 all only=Pickup_Landmark_Scrap
+# (fin 11-28: lib36's ground check saw the sky from BalboaCave_Bear's cave through the back of this cliff rock - cleared;
+#  the ramps' pickups and the basin ramp's boulder, left floating or buried by the new slope - cleared)
+clear at -65.22 29.88 r=0.8 all only=BigBoulder2_Low
+clear from 18.3 36.5 to 18.3 50 r=2.5 all only=^Pickup_Landmark
+clear from -1.5 -58 to -1.5 -44 r=2.5 all only=^Pickup_Landmark
+clear at -3.91 -46.43 r=0.8 all only=BigBoulder1_Low
 save Vasagatan Remade
