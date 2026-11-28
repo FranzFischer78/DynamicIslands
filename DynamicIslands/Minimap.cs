@@ -67,8 +67,8 @@ namespace DynamicIslands.Editor
 		internal static RenderTexture Picture { get { return tex; } }
 		public static readonly List<Mark> Marks = new List<Mark>();
 		public static readonly List<Ping> Pings = new List<Ping>();
-		/// <summary>Dev tests: pings sent (by this player) and shown.</summary>
-		public static int PingsSent, PingsShown;
+		/// <summary>Dev tests: pings shown.</summary>
+		public static int PingsShown;
 		public static bool Shown { get { return panel != null && panel.gameObject.activeSelf; } }
 		/// <summary>Tests: the map panel's size in UI units (CornerSize square in the corner) and how much of
 		/// the screen's height it takes; zero when there is no panel.</summary>
@@ -76,8 +76,6 @@ namespace DynamicIslands.Editor
 		internal static float PanelScreenShare { get { return panel != null && canvas != null && Screen.height > 0 ? panel.rect.height * canvas.scaleFactor / Screen.height : 0f; } }
 		/// <summary>The small map is on the screen in the top right corner (the quest panel keeps out of it: QuestTracker.Place).</summary>
 		public static bool CornerShown { get { return Mode == Corner && Shown && canvas != null && canvas.gameObject.activeSelf; } }
-		/// <summary>How far down from the top of the screen the corner map reaches, its island name under it included (UI units, see Layout).</summary>
-		public const float CornerBottom = CornerTop + CornerSize + 20f;
 		/// <summary>The corner map with its island name under it, in screen pixels, while it shows (the quest panel keeps out of it).</summary>
 		public static bool CornerScreenRect(out Rect r)
 		{
@@ -473,7 +471,6 @@ namespace DynamicIslands.Editor
 			ulong id = me != null ? me.steamID.Id : 0UL;
 			IslandNetMessage msg = MessageFor(at, id);
 			Show(msg, id);
-			PingsSent++;
 			if (Raft_Network.IsHost) IslandNetwork.SendToEveryone(msg);
 			else IslandNetwork.SendToTheHost(msg);
 			return true;

@@ -1632,9 +1632,6 @@ namespace DynamicIslands.Editor
 		/// <summary>The Life under water quick button Like Raft: as dense as around Raft's own islands.</summary>
 		public static void SeaLikeRaft(IslandGenSettings s) { s.Water = s.SeaRocks = s.SeaFinds = s.Sunken = 0.5f; }
 
-		/// <summary>The slider value that gives this many objects per 1000 m² (the inverse of the density curve).</summary>
-		public static float AmountFor(string cat, float perThousand) { return Mathf.Clamp01(Mathf.Sqrt(Mathf.Max(0f, perThousand) / MaxDensity(cat))); }
-
 		#endregion
 
 		#region Generating in the editor
@@ -3724,7 +3721,7 @@ namespace DynamicIslands.Editor
 				if (f <= 0f) continue;
 				f *= SeaCap(s, sea, cat, f);
 				var rnd = new System.Random(s.Seed * 4099 + 71 + ci * 577);
-				Vector2 reefOff = RandomOffset(rnd);
+				RandomOffset(rnd); // (the draw is kept: the seeds after it stay the same)
 				int placed = 0;
 				ReefMask reefs = null;
 				if (cat == CatWater)
