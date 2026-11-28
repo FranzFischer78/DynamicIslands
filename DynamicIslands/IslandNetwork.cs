@@ -178,8 +178,11 @@ namespace DynamicIslands.Editor
 		static bool toldNoList;
 		static float nextFileCheck;
 		const float FileRetrySeconds = 30f, SlowSyncSeconds = 30f;
-		// Host: content hash per island name (with the file time it was computed for)
-		static readonly Dictionary<string, KeyValuePair<DateTime, string>> hashCache = new Dictionary<string, KeyValuePair<DateTime, string>>(StringComparer.OrdinalIgnoreCase);
+		// Host: content hash per island name, with the file size and time it was computed for (kept in hashcache.txt between
+		// sessions - HashOf)
+		class KnownHash { public long Size, Time; public string Hash; }
+		static Dictionary<string, KnownHash> hashCache;
+		static bool hashCacheDirty;
 
 		static bool InMultiplayerGame { get { return LoadSceneManager.IsGameSceneLoaded && RAPI.GetLocalPlayer() != null; } }
 
@@ -1559,18 +1562,75 @@ namespace DynamicIslands.Editor
 				return BitConverter.ToString(sha.ComputeHash(bytes), 0, 6).Replace("-", "").ToLowerInvariant();
 		}
 
-		/// <summary>Short content hash of a saved island file, or null if there's no such file.</summary>
+		/// <summary>
+		/// Short content hash of a saved island file, or null if there's no such file. Read again only when the file's size or
+		/// time changed; what was read is kept in Mods\DynamicIslands\hashcache.txt between sessions (SaveHashCache). The
+		/// first save of a session hashed every island file of the world (IslandWorldState.Save writes each island's hash):
+		/// 1231 ms in a 150-island world on a busy PC (x5f 11-28), a hitch at the first autosave of every session.
+		/// </summary>
 		public static string HashOf(string name)
 		{
+			LoadHashCache();
 			string path = IslandSpawner.PathFor(name);
-			if (!File.Exists(path)) return null;
-			DateTime t = File.GetLastWriteTimeUtc(path);
-			KeyValuePair<DateTime, string> cached;
-			if (hashCache.TryGetValue(name, out cached) && cached.Key == t) return cached.Value;
-			string h = Hash(File.ReadAllBytes(path));
-			hashCache[name] = new KeyValuePair<DateTime, string>(t, h);
+			var info = new FileInfo(path);
+			if (!info.Exists) { if (hashCache.Remove(name)) hashCacheDirty = true; return null; }
+			long size = info.Length, time = info.LastWriteTimeUtc.Ticks;
+			KnownHash cached;
+			if (hashCache.TryGetValue(name, out cached) && cached.Size == size && cached.Time == time) return cached.Hash;
+			byte[] bytes = File.ReadAllBytes(path);
+			string h = Hash(bytes);
+			// (kept only when the file wasn't written while it was read: the next look reads it again)
+			if (bytes.LongLength == size) { hashCache[name] = new KnownHash { Size = size, Time = time, Hash = h }; hashCacheDirty = true; }
 			return h;
 		}
+
+		public const string HashCacheFileName = "hashcache.txt";
+		const string HashCacheHeader = "# Custom Islands island file hashes, version 1: name TAB size TAB time TAB hash. Deleted, it is made again.";
+		static string HashCachePath { get { return Path.Combine(DynamicIslands.assetpath, HashCacheFileName); } }
+
+		static void LoadHashCache()
+		{
+			if (hashCache != null) return;
+			hashCache = new Dictionary<string, KnownHash>(StringComparer.OrdinalIgnoreCase);
+			try
+			{
+				if (!File.Exists(HashCachePath)) return;
+				string[] lines = File.ReadAllLines(HashCachePath);
+				// (another version's or a broken file: made again from the islands)
+				if (lines.Length == 0 || lines[0] != HashCacheHeader) { hashCacheDirty = true; return; }
+				for (int i = 1; i < lines.Length; i++)
+				{
+					string[] p = lines[i].Split('\t');
+					long size, time;
+					if (p.Length != 4 || p[0].Length == 0 || !long.TryParse(p[1], out size) || !long.TryParse(p[2], out time) || !IsHash(p[3])) { hashCacheDirty = true; continue; }
+					hashCache[p[0]] = new KnownHash { Size = size, Time = time, Hash = p[3] };
+				}
+			}
+			catch (Exception e)
+			{
+				Debug.LogWarning("[CUSTOM ISLANDS] Reading " + HashCacheFileName + " (made again): " + e.Message);
+				hashCache.Clear();
+				hashCacheDirty = true;
+			}
+		}
+
+		/// <summary>Writes hashcache.txt when hashes were read since (after the world's save - IslandWorldState.Save).</summary>
+		public static void SaveHashCache()
+		{
+			if (hashCache == null || !hashCacheDirty) return;
+			try
+			{
+				var lines = new List<string> { HashCacheHeader };
+				foreach (KeyValuePair<string, KnownHash> k in hashCache.OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase))
+					lines.Add(k.Key + "\t" + k.Value.Size + "\t" + k.Value.Time + "\t" + k.Value.Hash);
+				SafeFile.WriteAllLines(HashCachePath, lines.ToArray());
+				hashCacheDirty = false;
+			}
+			catch (Exception e) { Debug.LogWarning("[CUSTOM ISLANDS] Writing " + HashCacheFileName + ": " + e.Message); }
+		}
+
+		/// <summary>Tests: forgets the hashes in memory (the next look reads hashcache.txt again, as a new session does).</summary>
+		public static void UnloadHashCache() { SaveHashCache(); hashCache = null; hashCacheDirty = false; }
 
 		#endregion
 	}

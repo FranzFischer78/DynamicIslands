@@ -63,12 +63,18 @@ namespace DynamicIslands
 			Check(ref ok, used >= 150 * 27, "used objects kept: " + used);
 
 			// The mod's own save (the world file and its copies, sent to nobody here) and read, a few times each. The first save
-			// after a load reads and hashes every island file once (a one-time cost per session): timed on its own, with a limit
+			// on a PC whose hashcache.txt lacks the islands reads and hashes each island file once: timed on its own, with a limit
 			// of its own - in the max of the three it was the one that failed (x5 11-26: 2045 ms with three Rafts on the PC,
 			// 482 ms on a quiet one), while the saves after it, the hitch every save brings, stay under 1000
 			Stopwatch sw = new Stopwatch();
 			sw.Start(); IslandWorldState.Save(); sw.Stop();
 			long firstMs = sw.ElapsedMilliseconds;
+			yield return null;
+			// The first save of a later session: the hashes come from hashcache.txt, no island file is read again (x5f 11-28:
+			// 1231 ms when every session's first save hashed them all)
+			IslandNetwork.UnloadHashCache();
+			sw.Reset(); sw.Start(); IslandWorldState.Save(); sw.Stop();
+			long sessionMs = sw.ElapsedMilliseconds;
 			yield return null;
 			long saveMs = 0, readMs = 0;
 			for (int i = 0; i < 3; i++)
@@ -85,7 +91,8 @@ namespace DynamicIslands
 			}
 			Check(ref ok, IslandWorldState.Islands.Count >= 150 && StoryBook.Pages.Count >= 200, "read back: " + IslandWorldState.Islands.Count + " islands, " + StoryBook.Pages.Count + " pages");
 			Check(ref ok, size > 0 && size < 2 * 1024 * 1024, "world file " + (size / 1024) + " KB (under 2 MB)");
-			Check(ref ok, firstMs < 3000, "the mod's first save " + firstMs + " ms (under 3000: it reads and hashes every island file once)");
+			Check(ref ok, firstMs < 3000, "the mod's first save " + firstMs + " ms (under 3000: it hashes the island files not in hashcache.txt yet)");
+			Check(ref ok, sessionMs < 1000, "the mod's first save of a new session " + sessionMs + " ms (under 1000: the hashes come from hashcache.txt)");
 			Check(ref ok, saveMs < 1000, "the mod's save " + saveMs + " ms (under 1000, the saves after the first)");
 			Check(ref ok, readMs < 1000, "the mod's read " + readMs + " ms (under 1000)");
 

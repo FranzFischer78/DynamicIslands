@@ -224,6 +224,8 @@ namespace DynamicIslands.Editor
 				lines.Add("@modversion=" + LibraryPack.ModVersion);
 				SafeFile.WriteAllLines(FilePath, lines.ToArray());
 				WorldCopy.AfterSave(lines.ToArray());
+				// (the island files' hashes read for it: the next session's first save needn't read them again)
+				IslandNetwork.SaveHashCache();
 			}
 			catch (Exception ex)
 			{

@@ -208,6 +208,7 @@ Island files and settings live in `<Raft>\Mods\DynamicIslands\`:
 | `library\cache\` | Pictures from the island library, kept so they needn't be downloaded again (safe to delete) |
 | `errors.txt` | The errors the mod noticed (time, versions, whose code, message, stack), cut to its newer half past 256 KB; attach it to a report |
 | `testkit.txt` | Whether the editor's **Test** gives the starter kit (**Kit: On/Off**) |
+| `hashcache.txt` | The island files' short hashes the world saves name, read again only when an island file changes (safe to delete: it is made again) |
 | `summarycache.txt` | The island lists' titles, descriptions and quests, read again only when an island file changes (safe to delete: it is made again) |
 | `thumbcache\` | Small maps of your islands for the **CHOOSE ISLANDS...** list, made again when an island is saved (safe to delete) |
 | `spawnpool.txt` | Which islands appear on their own while sailing, how often, and when harvested objects grow back. It's created on first use and explains itself. |

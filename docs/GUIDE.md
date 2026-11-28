@@ -4453,6 +4453,7 @@ Other files:
 | `editor_light.txt` | The editor's time of day (the Light button) |
 | `editor_skysea.txt` | Whether the editor shows Raft's sky and sea |
 | `rulescache.txt` | The islands' own rules, kept so lists open fast (made again if you delete it) |
+| `hashcache.txt` | A short fingerprint of each island file, so saving a big world is quick (made again if you delete it) |
 | `summarycache.txt` | Each saved island's title, description and quests, so the island lists open at once (made again if you delete it) |
 | `testkit.txt` | Whether the editor's **Test** gives the starter kit (**Kit: On/Off**, [4.9](#49-trying-the-island-in-a-world-test)) |
 | `errors.txt` | The errors the mod noticed, to attach to a report ([14](#14-reporting-a-problem)) |
