@@ -1561,6 +1561,22 @@ namespace DynamicIslands
 
 		static float DenRimGap(Transform den, out string detail)
 		{
+			// (a walk-through cave, col.mode=none, has its own colliders switched off - Embers Isle's sea cave, whose hanging vines
+			// closed the way to the boat: its rim read "not measured or no colliders" (lib 3.6, 11-28). Its shell still stands
+			// where it is drawn, so its colliders are switched on for the measure and off again after it)
+			PropInfo cp = RaftProps.Get(den.name);
+			List<Collider> off = null;
+			if (cp != null && cp.IsCave && !den.GetComponentsInChildren<Collider>(true).Any(c => c.enabled && !c.isTrigger))
+			{
+				off = den.GetComponentsInChildren<Collider>(true).Where(c => !c.enabled && !c.isTrigger).ToList();
+				foreach (Collider c in off) c.enabled = true;
+			}
+			try { return DenRimGapOn(den, out detail); }
+			finally { if (off != null) foreach (Collider c in off) c.enabled = false; }
+		}
+
+		static float DenRimGapOn(Transform den, out string detail)
+		{
 			rimWorstAt = rimWorstOut = rimMid = Vector3.zero; rimWorstUp = 0f;
 			PropInfo p = RaftProps.Get(den.name);
 			List<Collider> cols = den.GetComponentsInChildren<Collider>(true).Where(c => c.enabled && !c.isTrigger).ToList();
