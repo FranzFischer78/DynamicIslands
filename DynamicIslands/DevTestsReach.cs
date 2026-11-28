@@ -3077,7 +3077,25 @@ namespace DynamicIslands
 						dismountTry++;
 						Log("  fell back down the ladder from its top (" + (ladTopY - e.Position.y).ToString("F1") + ") to " + (p - e.Position).ToString("F1") + " stepping off to " + (aim - e.Position).ToString("F1") + " - climbing again, try " + (dismountTry + 1));
 						mmWalk = 0f; mmJump = false;
-						i = ladI - 1;
+						// (fell off the top outside the shaft, not down it: over the deck's 0.4 m parapet at hw_mast's top, onto the ground
+						// outside - the walker then walked straight at the ladder, pressed on the shaft's wall from outside and every try
+						// after was lost: Sinkmarket's signal mast pf2sm/pf3sm fell to (41.1, 39.1, 28.2) past the south wall, the Abyss's
+						// peak mast pf2ab/pf3ab 11-28. A player walks back round through the door: back along the way to the last spot on
+						// it the walker can walk straight to)
+						int reIn = ladI;
+						Vector3 reBody = p + Vector3.up * 0.9f, reFoot = W(way[ladI - 1]);
+						// (outside: a wall between the body and the ladder's foot spot at the body's own height, still falling. It lands first)
+						if (ladI >= 2 && Physics.Linecast(reBody, new Vector3(reFoot.x, reBody.y, reFoot.z), reachMask, QueryTriggerInteraction.Ignore))
+						{
+							CharacterController rcc = pl.GetComponent<CharacterController>();
+							for (int f = 0; f < 240 && rcc != null && !rcc.isGrounded && !inWaterNow(pl); f++) { MmHold(pl, false); yield return null; }
+							p = ReachFeet(pl); reBody = p + Vector3.up * 0.9f;
+							if (Physics.Linecast(reBody, reFoot + Vector3.up * 0.9f, reachMask, QueryTriggerInteraction.Ignore))
+								for (int j = ladI - 1; j >= Mathf.Max(1, ladI - 60); j--)
+									if (g.Kind[way[j]] == 0 && Mathf.Abs(W(way[j]).y - p.y) < 1.2f && !Physics.Linecast(reBody, W(way[j]) + Vector3.up * 0.9f, reachMask, QueryTriggerInteraction.Ignore))
+									{ reIn = j; Log("  (landed outside the ladder's shaft at " + (p - e.Position).ToString("F1") + ": walking back in from waypoint " + j + " at " + (W(way[j]) - e.Position).ToString("F1") + ")"); break; }
+						}
+						i = reIn - 1;
 						break;
 					}
 					// (progress counts the way down too: a drop's last metre is a fall, not a walk)
