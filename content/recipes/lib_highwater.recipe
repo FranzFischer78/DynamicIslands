@@ -158,7 +158,14 @@ next
 end
 #
 # hw_basin: a deep hole in the sea floor r m round x z, h m under the sea (as low as -19), for a sunk house or wreck
-macro hw_basin x=0 z=0 r=14 h=-14
+# shelf=1 (fin 11-29): first cut a ledge 1.5 m under the sea out to r+4, so a basin dug into the shore has no wall rising out
+# of the water - its whole wall is under the sea and the ledge's step is too low to count as a bare face, so the cliffs step
+# stands no waterline rocks on it (on Rookery Stacks and Pumpcrown Works they hung 5-18 m over the basin floor, CIFloating)
+macro hw_basin x=0 z=0 r=14 h=-14 shelf=0
+for k 1 $shelf
+brush flatten at $x $z r={$r+4} s=20 frames=600 h=-1.5
+clear at $x $z r={$r+5}
+next
 brush flatten at $x $z r=$r s=20 frames=600 h=$h
 brush flatten at $x $z r={$r*0.6} s=20 frames=400 h=$h
 clear at $x $z r={$r+1}
