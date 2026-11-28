@@ -165,15 +165,19 @@ clear at $x $z r={$r+1}
 end
 #
 # hw_mast: a lookout mast on a summit: lib_sunken's ladder tower (a 3x3 m shaft of Tier3 walls, a ladder inside, lv
-# storeys of 2.42 m, a rope-fenced deck on top), centred on x z, its floor h0 over the sea, door to -z. On the deck: a
-# chest (alias chest, at the -x -z tile) and a look piece top (at the +x -z tile).
+# storeys of 2.42 m, a deck on top, rope on all eight wall tops), centred on x z, its floor h0 over the sea, door to -z. On the deck: a
+# chest (alias chest, at the -x -z tile) and a look piece top on the -x +z tile (topx topz, turned topyaw, scale tops).
+# (fin 11-28 finmast: top stood on the +x -z tile, the one a climber steps back onto off the ladder: the walker crossed
+#  the hatch's corner instead and fell down the shaft (Utopia, Sinkmarket, The Abyss, Vasagatan). Now on the -x +z tile,
+#  never the step-back tile or the hatch's: at 0.5 2.05 turned 180 every top in use fits between its walls (the flags'
+#  cloth flies out over the back wall, high over its rope); Placeable_WaterTank (2.8 x 2.1 m) only at tops=0.45)
 # (box agent 10-25: as vd_tower - the ladder at 2.8 took its wall's place, now 0.1 m off it; the top deck 0.165 m lower so the ladder's top reaches it)
 # deckdrop: the deck that much lower, the top walls a low parapet round it. Raft holds a climber at a ladder's top with the
 # feet 0.33 m under its end, and a jump off a ladder rises 0.2 m: the deck tiles beside the hatch, 0.47 m over the feet, were
 # out of reach and the player fell back down the shaft (Old Mine's headframe, reach trace 11-06). 0.45 puts the deck at the
 # climber's feet, so stepping sideways off the ladder lands on it.
 # (11-28: 0.45 is the default - the walker's ladder-top step now runs at 1x, as a player's, and mast decks at 0 failed reach)
-macro hw_mast x=0 z=0 h0=30 lv=9 a=mast chest=mastchest top=none deckdrop=0.45
+macro hw_mast x=0 z=0 h0=30 lv=9 a=mast chest=mastchest top=none deckdrop=0.45 topx=0.5 topz=2.05 topyaw=180 tops=1
 push at {$x-1.5} {$z-1.5} h=$h0
 for k 0 {$lv-1}
 place Block_Wall_Tier3 $a at 2.25 0 y={$k*2.42}
@@ -201,8 +205,14 @@ place Block_Wall_Fence_Rope - at 0.75 3 y={$lv*2.42+0.05}
 place Block_Wall_Fence_Rope - at 0 0.75 y={$lv*2.42+0.05} yaw=90
 place Block_Wall_Fence_Rope - at 0 2.25 y={$lv*2.42+0.05} yaw=90
 place Block_Wall_Fence_Rope - at 3 0.75 y={$lv*2.42+0.05} yaw=90
+# (fin 11-28: the two walls at the hatch - behind the ladder and at its +x - had no rope: with the deck 0.45 m down they
+# stand 0.33 m over the climber's feet, a step up, and the walker at the ladder's top stepped on forward over them and
+# fell outside the mast (Utopia Remade, Vasagatan Remade). Ropes on them, as on the other six: the way off the ladder
+# is back or to -x onto the deck)
+place Block_Wall_Fence_Rope - at 2.25 3 y={$lv*2.42+0.05}
+place Block_Wall_Fence_Rope - at 3 2.25 y={$lv*2.42+0.05} yaw=90
 place Loot_Chest $chest at 0.75 0.75 y={$lv*2.42+0.9-$deckdrop} drop yaw=180
-place $top - at 2.25 0.75 y={$lv*2.42+0.9-$deckdrop} drop
+place $top - at $topx $topz y={$lv*2.42+0.9-$deckdrop} drop yaw=$topyaw scale=$tops
 pop
 prop $a tint.color=#6e6a64
 prop $a tint.amount=0.55
