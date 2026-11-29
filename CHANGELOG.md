@@ -11,6 +11,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ## 3.6 alpha - 2026-11-28
 
+- **Embers Isle: no grass hanging in the air, the lava tube's animals wake on time** (players): nine grass tufts and a bush that floated over the ridge and the sea cave's hill are gone, and the spot in the lava tube's passage that wakes the boar and the rat is down at the floor, so walking in sets it off.
 - **Skyhook Mast: the zipline's top on its ground again, Gull Crag's trail from the east beach** (players): the stack's foot is back to its first shape, so the zipline's flat top and two flowers beside it no longer hang in the air; Gull Crag's trail now starts on the east beach north of the engineer's cave and winds round the crag's north side, clear of the cave's hill, so you can climb to the signal mast, its box and the keeper's note.
 - **The Lodestone Array: the core's zipline clear of the east arm's line** (players): the zipline from the core platform back to the landing ring ran through the east-to-south arm line where the two cross; it now runs tighter and passes over it.
 - **Brinelab Tower: the lab ladder climbs clear, no rocks inside the tower** (players): the lobby's hatch is wider, so the ladder up to lab 2 and the roof no longer bumps your head on the floor beside it; the sea-cliff rocks that had grown through the tower's walls into the lobby are gone, so the safety board, the stairwell and the flooded floors are in reach again; and a boulder that sat in the air on the pit's west wall is gone
