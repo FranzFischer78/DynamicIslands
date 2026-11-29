@@ -2992,7 +2992,7 @@ namespace DynamicIslands
 				// (a teleport step: the player at the object uses it and is put where it puts them - the grid's link, see above)
 				if (g.Tele.Contains(ReachGrid.TeleKey(way[i - 1], k)))
 				{
-					PlayerMove.To(pl, W(k) + Vector3.up * 0.1f, ControllerType.Ground);
+					PlayerMove.To(pl, W(k) + Vector3.up * 0.95f, ControllerType.Ground);
 					for (int f = 0; f < 20; f++) { MmHold(pl, false); yield return null; }
 					prev = ReachFeet(pl) + Vector3.up * 0.9f;
 					continue;
