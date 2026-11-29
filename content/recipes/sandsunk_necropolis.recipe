@@ -223,7 +223,10 @@ call hw_reef x=74 z=24 r=4 seed=31020
 # --- DEEP 10-25: the Kings' Dune - its foot and top as zones, Kett's survey mast (her letter, the embalmers' key) -------
 call hw_zone x=-26.6 z=31.6 al=kingfootz id=kingfoot r=5 msg="The Kings' Dune, the highest sand on the island. Flat stones climb it in a spiral to a thin mast."
 call hw_zone x=-40 z=45 al=kingtopz id=kingtop r=7 h=1 msg="The top of the Kings' Dune. The whole city of the dead below - and smoke from a cave at the water's edge."
-call hw_mast x=-40 z=45 h0=22 lv=3 a=kettmast chest=kettbox top=Placeable_Lantern_Metal
+# (finsn 11-29, REACH: the ladder's "no floor to step off onto at its top" and Kett's box out of reach - the lantern on the
+# -x +z deck tile beside the hatch left no top spot on this grid; into the deck's far corner, as on Hookline Stack's boom
+# ladder, so the whole tile beside the hatch is free to step off onto)
+call hw_mast x=-40 z=45 h0=22 lv=3 a=kettmast chest=kettbox top=Placeable_Lantern_Metal topx=0.35 topz=2.65 topyaw=0
 place Note_Paper kettletter at -43.5 41.5 h=22.1 drop yaw=135
 loot kettbox story:tombkey*1;Rope*2;PlasticBottle_Water*1
 prop kettbox loot.refill=0
@@ -235,7 +238,9 @@ call treasure x=-56 z=28 r=12 n=1 seed=31015 kind=0
 prop treasure31015 treasure.loot=MetalOre*3;CopperOre*2;Glass*2
 # --- The embalmers' cave on the east shore: the Syndicate's camp, the embalmers' chest (needs the key), Grey's note ----
 call hw_zone x=62 z=-15 al=embalmz id=embalmcave r=4 msg="A cave cut square into the rock: the embalmers' house. Someone has camped in it - a stove, crates, a grey coat on a nail."
-place Note_Paper greynote at 60.5 -15.5 h=2.45 drop yaw=180
+# (finsn 11-29, REACH: at 60.5 -15.5 - the cave's local +1.5 5.5, by its lamp - no spot stood within 2.5 m with a clear
+# line to it; at local -1.5 5.5 beside the chest, where the other ar_cave islands (Scrapyard Haven, also yaw 180) lay theirs)
+place Note_Paper greynote at 63.5 -15.5 h=2.45 drop yaw=180
 loot embalmchest TradeToken*4;CopperIngot*2;Rope*2;Battery*1
 prop embalmchest loot.refill=0
 prop embalmchest if.open=has|story:tombkey|1
@@ -285,6 +290,10 @@ place "Balboa_DecorationPrefabBase_Wooden Spikes" snstake1 at -42.6 -5.4 h=5.8 s
 prop snstake1 obj.name=snstake1
 place "Balboa_DecorationPrefabBase_Wooden Spikes" snstake2 at -43.6 -6.8 h=5.8 sit drop scale=0.25 yaw=220
 prop snstake2 obj.name=snstake2
+# (finsn 11-29, REACH: the two stake models (3.4 m wide at scale 0.25) stood solid across the 3.2 m passage - nobody could
+# pass them even down, and the store was "can't get there" from every side; walk-through as on Wreckers Cove, the zone hurts)
+prop snstake1 col.mode=none
+prop snstake2 col.mode=none
 place Zone_Trigger snstakes at -43 -6 h=5.6
 prop snstakes obj.name=snstakes
 prop snstakes zone.id=sn_stakes
@@ -303,6 +312,12 @@ prop snstore loot.refill=0
 info title=Sandsunk Necropolis
 info author=Custom Islands
 info description=A desert island as big as Raft's own big islands, of dunes over a city of the dead: an obelisk, a processional way between temple columns, tomb fronts sunk in the dunes and the great tomb of the sea kings - a sealed slab, scarabs in the dark, a timed gate and a sarcophagus. The Kings' Dune and Kett's survey mast, the embalmers' cave where the Syndicate camps, a harbour shrine drowned off the shore. The third island of Relic of the Seventh Tide.
+# (finsn 11-29, REACH: the tomb is shut by tombslab until the seal plinth's gated use (if.use=take|story:seal, the dug-up
+# seal) hides it - the antechamber and its three walls are SEALED on a fresh island, the reach after the play checks them.
+# The burial chamber is behind the gate slab as well, which the lever lifts for 25 s only (the grid has no timed gate):
+# the island's play pulls the lever, walks in (zone burial_chamber) and opens the sarcophagus)
+island reach.sealed=tombslab:antechamber;Wall of the Flood;Wall of the Engine;Wall of the Strait
+island reach.byplay=burial_chamber;Sarcophagus
 island on.arrive=message||Dunes, and in them the tops of columns and the dark doors of tombs. An obelisk throws its shadow over the sand.
 
 story seal|Tomb seal|Placeable_Lantern_Metal|A disc of green bronze with seven waves on it: the seal of the sea kings' tomb.
