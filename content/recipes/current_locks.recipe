@@ -115,7 +115,19 @@ prop anglers creature.count=3
 prop anglers creature.respawn=0
 prop anglers creature.zone=lock_basin
 call tzone x=0 z=-23.67 al=basinzone id=lock_basin r=4 h=1 msg="The basin under lock 1, deep and dark - and something with a light on its head."
-call airpocket x=0 z=-28.67 id=gate_air al=gateair bub=gatebub r=2.5 msg="An air pocket trapped under the gate's lip. Breathe."
+# (11-29 fincl3 reach - lib_gravity's airpocket, the pocket 0.5 m lower: the zone is used from the pocket's top, which stood
+#     0.7 m under the sea, over the 0.75 m a swimmer climbs out onto; nothing else reached it)
+place AirPocket_1 - at 0 -28.67 ground y=-0.45 scale=0.6
+place Zone_Trigger gateair at 0 -28.67 ground y=1.6
+place Zone_Atmosphere gatebub at 0 -28.67 ground y=1.2
+prop gateair obj.name=gateair
+prop gateair zone.id=gate_air
+prop gateair zone.radius=2.5
+prop gateair zone.repeat=1
+prop gateair zone.air=1
+prop gateair zone.message=An air pocket trapped under the gate's lip. Breathe.
+prop gatebub atmo.particles=bubbles
+prop gatebub zone.radius=3
 place Loot_Chest basinchest at 0.8 -12 ground sit yaw=270
 
 # --- Lock 2 and the bear's den on the way to lock 3 ---------------------------------------------------------------------
@@ -275,6 +287,9 @@ brush flatten at 1.8 8.5 r=2.5 s=20 frames=120 h=0.3
 brush flatten from 5.8 -18.3 to 5.8 -14 r=1.4 s=20 frames=150 h=1.3
 brush flatten from 3.85 -18.3 to 3.85 -14 r=1.4 s=20 frames=150 h=0.4
 brush flatten from 1.9 -18.3 to 1.9 -14 r=1.4 s=20 frames=150 h=-1
+# (11-29 fincl3 reach - the 1.9 stroke pulled the 3.85 column down to -0.9, so the way out rose 0.6 m a cell from the water:
+#     that ground column alone (line) to -0.25, 0.39 m a metre from the pound's floor to the bank)
+brush flatten from 3.846 -18.12 to 3.846 -14.22 r=2 s=20 frames=90 h=-0.25 line
 place Zone_Trigger clculvair at -31.2 -7.2 h=4.5
 prop clculvair obj.name=clculvair
 prop clculvair zone.id=cl_culvert
