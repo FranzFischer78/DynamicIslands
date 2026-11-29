@@ -50,7 +50,9 @@ call hw_mount x=-74 z=28 b=28 h=50
 call hw_trail x=-74 z=28 b=28 h=50 a0=110.73 turn=300 n=62 h0=3
 brush flatten at -87.92 25.73 r=2.6 s=20 frames=200 h=26.5
 clear at -87.92 25.73 r=3
-call hw_basin x=-82 z=-32 r=14 h=-17
+# (finbc 11-29: shelf=1 - a BigBoulder1_Low on the basin's north waterline wall hung 17 m over the terrain, CIFloating;
+# the ledge keeps the whole wall under the sea, so the cliffs step stands no rock there, as Pumpcrown Works and Rookery Stacks)
+call hw_basin x=-82 z=-32 r=14 h=-17 shelf=1
 brush flatten at -52 -12 r=4 s=8 frames=60
 clear at -52 -12 r=6
 # the sealed records room's pad (no door: the button by the summer house is the way in)
@@ -76,7 +78,9 @@ place Note_Board bulletin at -5.9 -3 y=1.2 yaw=90
 place RT_Pillar - at -0.6 -3.5 y=0.05 sy=0.6
 place TP_Selene_DoorCrankWheel shutters at -0.6 -3.59 y=1.25 yaw=0
 place Loot_ChestSmall rec_pip at -4 2.5 y=0.05 sit yaw=90
-place Loot_ChestSmall rec_nell at 3 3 y=0.05 sit yaw=200
+# (finbc 11-29, CIFloating: at 3 3 it stood 3 m past the slab's edge (x -6..0) at the slab's height, nothing under it -
+# now on the slab by its right railing, clear of the walk from the causeway to the council door)
+place Loot_ChestSmall rec_nell at -1 1.5 y=0.05 sit yaw=250
 place Zone_Trigger landingzone at -3 -2 y=0.1
 pop
 
@@ -196,12 +200,18 @@ call ar_plants_hill x=-20 z=-59 r=28 seed=13911
 call hw_zone x=-20 z=-59 al=stormridge id=storm_ridge r=7 msg="Storm ridge: the storm is close now. From here the four council roofs stand dark against the sky."
 call treasure x=-20 z=-59 r=14 n=2 seed=13961
 prop treasure13961 treasure.loot=TitaniumOre*2;CopperOre*2
-call hw_wreck x=50 z=-45 h=4 yaw=-30 obj=UT_ElectricityIsland_Crane01 al=bridgecrane crate=bridgecrate r=11
+# (finbc 11-29, REACH: the toolbox crate at 5 m stood under the crane's edge (its half width 5.07 m) - 8 m out, on the pad)
+call hw_wreck x=50 z=-45 h=4 yaw=-30 obj=UT_ElectricityIsland_Crane01 al=bridgecrane crate=bridgecrate r=11 cd=8
 call ar_ruin x=-68 z=-12 h=4 yaw=0 w=4 al=summerhouse
 call hw_note x=-65.5 z=-16.5 yaw=10 al=councilnotebook
 place Loot_ChestLarge strongbox at -68 -11 ground sit yaw=180
 prop strongbox if.open=has|Tangaroa_KeyCard|1
 call ar_cave x=62 z=0 h=4 yaw=0 al=ciphercave chest=cipherchest
+# (finbc 11-29, REACH: the den's dry dome, uncapped, reached 67 m back and 42 m to the sides (log: back 66.6, front 19.3) -
+# its skin lay over the fallen crane 46 m behind it (the toolbox: nearest reached 2-3 m up, on the skin) and its front ran
+# over the way in (the cipher: nothing inside reached, the frontier stopped at the mouth); capped at 30 as Caisson Yard's
+# and Hadal's dens: back 30, sides 19, front 9)
+prop ciphercave cave.dome=30
 call hw_hazard x=62 z=10 al=ciphercavedark kind=dark r=4 dmg=0 safe=wears|HeadLight* msg="Black as the bottom of the sea. A headlight would show you what is written on the walls."
 call hw_zone x=62 z=24 al=ciphermouth id=cipher_cave r=4 msg="A cave under the Crown's cliff. Someone carved numbers by the entrance and scratched them out again."
 brush flatten at 25 -74 r=5 s=20 frames=200 h=2
@@ -318,6 +328,11 @@ info title=Bridgeworks Crown
 info author=Custom Islands
 info description=The city's crown on the night of the storm: four tower roofs joined by bridges, the council house between them, the Authority, the Fleet and the Union each with their demand - and a stranger who has read all three secrets. The finale of The City That Never Sank.
 island on.arrive=message||Rain, wind, and lights on the four highest roofs in Highwater. The council meets tonight. Everyone has come to be heard - except the people the water was taken from.
+# (finbc 11-29, REACH: the council house is shut by councilgate until the keypad's gated use (lock.code, else.use) hides
+# it - SEALED on a fresh island, the reach after the play checks it. The sealed records' way out is the lever's moveto of
+# bc_secret, which the grid does not model: the play uses the lever and walks out (zone bc_btnback))
+island reach.sealed=councilgate:council;Five ways
+island reach.byplay=Sealed records
 
 story shutters|Storm shutters closed|Bolt|The landing roof's storm shutters, cranked shut.
 story alarm|Alarm rung|Bolt|You rang the Authority's alarm bell - every roof knows the storm is here.
