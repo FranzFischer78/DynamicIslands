@@ -1073,7 +1073,7 @@ namespace DynamicIslands
 			{
 				if ((type == LogType.Exception || type == LogType.Error) && (msg.Contains("[CUSTOM ISLANDS]") || (trace ?? "").Contains("DynamicIslands")) && !msg.Contains("[CITEST]")
 					// (Unity's own notice when the sea grass sets the grass on its copy of Raft's terrain data - SeaGrass.MakeTemplate, once a game - not a fault)
-					&& !msg.StartsWith("only implemented in editor"))
+					&& !EditorOnlyNotice(msg))
 				{ errors++; if (firstError == null) firstError = msg.Split('\n')[0]; }
 			};
 			Application.logMessageReceived += watch;

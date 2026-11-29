@@ -330,7 +330,7 @@ namespace DynamicIslands
 			// camera drawing while Raft is minimised, as the tests run it - not the generator's)
 			Application.LogCallback counter = (msg, trace, type) =>
 			{
-				if (type == LogType.Exception || ((type == LogType.Error || type == LogType.Assert) && !msg.StartsWith("[CITEST]") && !msg.StartsWith("Screen position out of view frustum")))
+				if (type == LogType.Exception || ((type == LogType.Error || type == LogType.Assert) && !msg.StartsWith("[CITEST]") && !msg.StartsWith("Screen position out of view frustum") && !EditorOnlyNotice(msg)))
 				{
 					errors++;
 					if (firstError == null) firstError = msg + " " + (trace ?? "").Split('\n').FirstOrDefault();

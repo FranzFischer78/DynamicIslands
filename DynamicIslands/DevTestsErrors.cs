@@ -28,7 +28,7 @@ namespace DynamicIslands
 			// (Unity's own "Screen position out of view frustum" is a camera drawing while Raft is minimised, as the tests run it - not the mod's)
 			Application.LogCallback counter = (msg, trace, type) =>
 			{
-				if (type == LogType.Exception || (type == LogType.Error && !msg.StartsWith("[CITEST]") && !msg.StartsWith("Screen position out of view frustum")))
+				if (type == LogType.Exception || (type == LogType.Error && !msg.StartsWith("[CITEST]") && !msg.StartsWith("Screen position out of view frustum") && !EditorOnlyNotice(msg)))
 				{
 					problems++;
 					if (firstProblems.Count < 5) firstProblems.Add(msg.Split('\n')[0] + " @ " + (trace ?? "").Split('\n').FirstOrDefault());

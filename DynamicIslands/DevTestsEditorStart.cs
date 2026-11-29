@@ -23,7 +23,7 @@ namespace DynamicIslands
 		{
 			Application.LogCallback watch = (msg, trace, type) =>
 			{
-				if ((type == LogType.Exception || type == LogType.Error) && !msg.StartsWith("[CITEST]")) into.Add(msg.Split('\n')[0]);
+				if ((type == LogType.Exception || type == LogType.Error) && !msg.StartsWith("[CITEST]") && !EditorOnlyNotice(msg)) into.Add(msg.Split('\n')[0]);
 			};
 			Application.logMessageReceived += watch;
 			return watch;
