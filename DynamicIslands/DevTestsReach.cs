@@ -856,6 +856,17 @@ namespace DynamicIslands
 					foreach (var kv in gr.Props)
 						foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(kv.Value ?? "", @"give\|[^|]*\|story:([A-Za-z0-9_]+)"))
 							given.Add(m.Groups[1].Value);
+				// (a token a player brings from an earlier island of the plan: island reach.brought=X;Y - Gannet Cliff's pit gate opens
+				// for Effigy Shoals' hymn, the walker kept it shut and its ladder hidden, pit floor and strongbox "can't get there", fm_gc 11-28)
+				{
+					string bv;
+					IDictionary<string, string> ip = IslandCache.PropsOf(e);
+					if (ip != null && ip.TryGetValue("reach.brought", out bv) && !string.IsNullOrEmpty(bv))
+						foreach (string t in bv.Split(new[] { ';', ',', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+							given.Add(t.Trim().StartsWith("story:", StringComparison.OrdinalIgnoreCase) ? t.Trim().Substring(6) : t.Trim());
+				}
+				int shownBy = 0;
+				var allRefs = e.Root.GetComponentsInChildren<IslandObjectRef>(true);
 				foreach (IslandObjectRef ir in e.Root.GetComponentsInChildren<IslandObjectRef>(false))
 				{
 					string onUse;
@@ -874,10 +885,18 @@ namespace DynamicIslands
 						&& (a.Target.Length == 0 || a.Target.Equals("self", StringComparison.OrdinalIgnoreCase) || (own.Length > 0 && a.Target == own)));
 					if (!self) continue;
 					ir.gameObject.SetActive(false);
-					if (storyGated) gatedGone++; else gone++;
+					if (storyGated)
+					{
+						gatedGone++;
+						// (what that quest step shows comes with it: the pit gate's show|pitladder lets the ladder down, fm_gc 11-28)
+						foreach (ObjAction sa in ObjAction.ParseLines(onUse.Replace("\\n", "\n")).Where(a => a.Verb == "show" && a.Target.Length > 0))
+							foreach (IslandObjectRef sr in allRefs)
+								if (sr != null && sr != ir && sr.Name == sa.Target && !sr.gameObject.activeSelf) { sr.gameObject.SetActive(true); shownBy++; }
+					}
+					else gone++;
 				}
 				if (gone > 0) report.Add("REACH " + name + " | used-away | - | NOTE " + gone + " object(s) a player uses away (a hatch that hides itself) taken away as a player would");
-				if (gatedGone > 0) report.Add("REACH " + name + " | used-away | - | NOTE " + gatedGone + " object(s) gated by a story token the island gives, taken away as after that quest step");
+				if (gatedGone > 0) report.Add("REACH " + name + " | used-away | - | NOTE " + gatedGone + " object(s) gated by a story token the island gives, taken away as after that quest step" + (shownBy > 0 ? "; " + shownBy + " object(s) that step shows put out" : ""));
 			}
 			// (a plain gate an islander's answer hides (on.choiceN ... hide|gate, the islander not gated by if./else.): Thalassa
 			// Mooring's sea gate - any player asks Harbourmistress Elaine and it is gone; the grid saw it shut and the dry room

@@ -76,11 +76,20 @@ brush flatten from -18 -57 to -18 -96 r=9 s=20 frames=400 h=-3
 brush smooth from -18 -52 to -18 -62 r=7 s=6 frames=30
 call hw_mount x=45 z=40 b=24 h=34
 call hw_trail x=45 z=40 b=24 h=34 a0=228.37 turn=300 n=40 h0=12
+# (11-28 fm_gc: from h0 12 the trail runs a ridge over the hill's own slope, a gully 3-6 m down on its inner side; the
+# walker on its way down from the hilltop stepped off into it at 31 46 and could not climb back - "a step too high". A second
+# trail 3 m further in (b 21: the same heights at the same bearings, the gap closing to the summit) fills the gully and makes
+# the trail a bench cut into the hill)
+call hw_trail x=45 z=40 b=21 h=34 a0=228.37 turn=300 n=40 h0=12
 brush flatten at 45 40 r=9 s=20 frames=400 h=34
 call hw_basin x=72 z=-40 r=14 h=-14
 origin
 clear at 0 8 r=25
 call ar_cave x=-30 z=66 h=5 yaw=180 al=kennelrock chest=kennelchest
+# (11-28 fm_gc: the den's dry dome, uncapped, reached 42 m to the sides and 20 m in front and its hill stood across the
+# approach pad - kennel zone, box and note "can't get there", nearest reached 17 m south. Capped as Coral Observatory's
+# diver's den (the same ar_cave at yaw 180, the same reach; 18 still buried its way in there, 6 kept it clear))
+prop kennelrock cave.dome=6
 call ar_plane x=-62 z=25 h=6 yaw=80 al=birdplane crate=birdcrate
 clear from -18 -52 to -18 -4 r=3
 
@@ -113,8 +122,11 @@ for rz 0.75 5.25 1.5
 place Block_Floor_Tier3 - at -0.75 $rz y=4.84
 place Block_Floor_Tier3 - at 6.75 $rz y=4.84
 next
-place Block_Ladder_Tier3 pitladder at 3.75 0.2 y=0.1 yaw=0
-place Block_Ladder_Tier3 pitladder at 3.75 0.2 y=2.54 yaw=0
+# (11-28 fm_gc: at yaw 0 against the south wall the ladder's climb trigger (0.3 m on its -z side, hw_mast's note) lay in
+# the wall and nobody could take hold. Turned 180 with its back to the wall, 0.3 m off it, the trigger stands in the pit;
+# x 3.4 centres the ladder (0.35 m to the pivot's +x at yaw 180) under the gate's rim tile)
+place Block_Ladder_Tier3 pitladder at 3.4 0.3 y=0.1 yaw=180
+place Block_Ladder_Tier3 pitladder at 3.4 0.3 y=2.54 yaw=180
 place Block_Wall_Gate_Tier3 pitgate at 3.75 -0.75 y=4.84 yaw=0
 place Zone_Trigger pit_floor at 3 3 y=1
 place Zone_Atmosphere pitdark at 3 3 y=1.5
@@ -251,6 +263,9 @@ prop pitgate on.use=hide|\nshow|pitladder\ngive||story:pitopen*1\nmessage||You h
 prop pitgate else.use=message||Only those who know the hymn may listen.
 prop pitladder obj.name=pitladder
 prop pitladder beh.hidden=1
+# (11-28 fm_gc: the hymn comes from Effigy Shoals, earlier in the plan; the reach walker opens the gate (and lets its ladder
+# down) as a player who brings it, so the way down to the pit floor and back up is walked, not skipped)
+island reach.brought=hymn
 prop pit_floor zone.id=pit_floor
 prop pit_floor zone.radius=2.5
 prop pit_floor zone.repeat=1

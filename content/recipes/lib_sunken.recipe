@@ -198,7 +198,10 @@ end
 # the south wall's first cell at the foot, a ladder up the inside in the north-east cell, a deck on top (its top at
 # h0 + 2.42 lv + 0.215) open over the ladder, a rope railing round the deck; a: an alias for walls and deck
 # (box agent 10-25: as vd_tower - the ladder at 2.8 took its wall's place, now 0.1 m off it; the top deck 0.165 m lower so the ladder's top reaches it)
-macro ladtower x=0 z=0 h0=0 lv=3 a=towers
+# deckdrop: as hw_mast's and vd_tower's - the deck, its landing and the landing's fences that much lower, the wall-top
+# fences a low parapet; at 0 (the default) the deck lies 0.47 m over the feet Raft holds a climber at the ladder's top, and
+# the climber falls back down the shaft (Hadal Commons' spire, reach cm1hc2 11-28); 0.45 puts it at the feet
+macro ladtower x=0 z=0 h0=0 lv=3 a=towers deckdrop=0
 push at {$x-1.5} {$z-1.5} h=$h0
 for k 0 {$lv-1}
 place Block_Wall_Tier3 $a at 2.25 0 y={$k*2.42}
@@ -219,9 +222,9 @@ place Block_Wall_Door_Tier3 $a at 0.75 0 y=0
 for k 1 {$lv-1}
 place Block_Wall_Tier3 $a at 0.75 0 y={$k*2.42}
 next
-place Block_Floor_Tier3 $a at 0.75 0.75 y={$lv*2.42+0.05}
-place Block_Floor_Tier3 $a at 2.25 0.75 y={$lv*2.42+0.05}
-place Block_Floor_Tier3 $a at 0.75 2.25 y={$lv*2.42+0.05}
+place Block_Floor_Tier3 $a at 0.75 0.75 y={$lv*2.42+0.05-$deckdrop}
+place Block_Floor_Tier3 $a at 2.25 0.75 y={$lv*2.42+0.05-$deckdrop}
+place Block_Floor_Tier3 $a at 0.75 2.25 y={$lv*2.42+0.05-$deckdrop}
 place Block_Wall_Fence_Rope - at 0.75 0 y={$lv*2.42+0.05}
 place Block_Wall_Fence_Rope - at 2.25 0 y={$lv*2.42+0.05}
 place Block_Wall_Fence_Rope - at 0.75 3 y={$lv*2.42+0.05}
@@ -229,10 +232,10 @@ place Block_Wall_Fence_Rope - at 0 0.75 y={$lv*2.42+0.05} yaw=90
 place Block_Wall_Fence_Rope - at 0 2.25 y={$lv*2.42+0.05} yaw=90
 place Block_Wall_Fence_Rope - at 3 0.75 y={$lv*2.42+0.05} yaw=90
 place Block_Wall_Fence_Rope - at 3 2.25 y={$lv*2.42+0.05} yaw=90
-place Block_Floor_Tier3 $a at 2.25 3.75 y={$lv*2.42+0.05}
-place Block_Wall_Fence_Rope - at 2.25 4.5 y={$lv*2.42+0.05}
-place Block_Wall_Fence_Rope - at 1.5 3.75 y={$lv*2.42+0.05} yaw=90
-place Block_Wall_Fence_Rope - at 3 3.75 y={$lv*2.42+0.05} yaw=90
+place Block_Floor_Tier3 $a at 2.25 3.75 y={$lv*2.42+0.05-$deckdrop}
+place Block_Wall_Fence_Rope - at 2.25 4.5 y={$lv*2.42+0.05-$deckdrop}
+place Block_Wall_Fence_Rope - at 1.5 3.75 y={$lv*2.42+0.05-$deckdrop} yaw=90
+place Block_Wall_Fence_Rope - at 3 3.75 y={$lv*2.42+0.05-$deckdrop} yaw=90
 pop
 prop $a tint.color=#6e6a64
 prop $a tint.amount=0.55
