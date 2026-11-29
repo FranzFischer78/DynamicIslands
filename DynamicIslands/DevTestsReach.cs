@@ -852,9 +852,12 @@ namespace DynamicIslands
 				// give||story:X): the quest step that gives it comes first, so it is taken away as after that step - Overpass
 				// Shoal's capstone over the depot roof hatch kept the depot "can't get there", islandfix 11-26)
 				var given = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+				// (or a chest's loot holds it: Pumpcrown Works' hall door opens to the Authority coat off the laundry basket's loot -
+				// the walker kept the door shut and the hall's chests and notes "can't get there", fm_pc 11-28)
 				foreach (IslandObjectRef gr in e.Root.GetComponentsInChildren<IslandObjectRef>(true))
 					foreach (var kv in gr.Props)
-						foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(kv.Value ?? "", @"give\|[^|]*\|story:([A-Za-z0-9_]+)"))
+						foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(kv.Value ?? "",
+							kv.Key == ObjectProps.LootItems ? @"(?:^|;)\s*story:([A-Za-z0-9_]+)" : @"give\|[^|]*\|story:([A-Za-z0-9_]+)"))
 							given.Add(m.Groups[1].Value);
 				// (a token a player brings from an earlier island of the plan: island reach.brought=X;Y - Gannet Cliff's pit gate opens
 				// for Effigy Shoals' hymn, the walker kept it shut and its ladder hidden, pit floor and strongbox "can't get there", fm_gc 11-28)
