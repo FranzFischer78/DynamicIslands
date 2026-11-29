@@ -158,7 +158,14 @@ next
 end
 #
 # hw_basin: a deep hole in the sea floor r m round x z, h m under the sea (as low as -19), for a sunk house or wreck
-macro hw_basin x=0 z=0 r=14 h=-14
+# shelf=1 (fin 11-29): first cut a ledge 1.5 m under the sea out to r+4, so a basin dug into the shore has no wall rising out
+# of the water - its whole wall is under the sea and the ledge's step is too low to count as a bare face, so the cliffs step
+# stands no waterline rocks on it (on Rookery Stacks and Pumpcrown Works they hung 5-18 m over the basin floor, CIFloating)
+macro hw_basin x=0 z=0 r=14 h=-14 shelf=0
+for k 1 $shelf
+brush flatten at $x $z r={$r+4} s=20 frames=600 h=-1.5
+clear at $x $z r={$r+5}
+next
 brush flatten at $x $z r=$r s=20 frames=600 h=$h
 brush flatten at $x $z r={$r*0.6} s=20 frames=400 h=$h
 clear at $x $z r={$r+1}
@@ -177,10 +184,9 @@ end
 # out of reach and the player fell back down the shaft (Old Mine's headframe, reach trace 11-06). 0.45 puts the deck at the
 # climber's feet, so stepping sideways off the ladder lands on it.
 # (11-28: 0.45 is the default - the walker's ladder-top step now runs at 1x, as a player's, and mast decks at 0 failed reach)
-macro hw_mast x=0 z=0 h0=30 lv=9 a=mast chest=mastchest top=none deckdrop=0.45 topx=0.5 topz=2.05 topyaw=180 tops=1
+macro hw_mast x=0 z=0 h0=30 lv=9 a=mast chest=mastchest top=none deckdrop=0.45 topx=0.5 topz=2.05 topyaw=180 tops=1 door2=Block_Wall_Tier3
 push at {$x-1.5} {$z-1.5} h=$h0
 for k 0 {$lv-1}
-place Block_Wall_Tier3 $a at 2.25 0 y={$k*2.42}
 place Block_Wall_Tier3 $a at 0.75 3 y={$k*2.42}
 place Block_Wall_Tier3 $a at 2.25 3 y={$k*2.42}
 place Block_Wall_Tier3 $a at 0 0.75 y={$k*2.42} yaw=90
@@ -193,8 +199,12 @@ place Block_Wall_Tier3 $a at 3 2.25 y={$k*2.42} yaw=90
 place Block_Ladder_Tier3 - at 2.6 2.7 y={$k*2.42} yaw=0
 next
 place Block_Wall_Door_Tier3 $a at 0.75 0 y=0
+# (fin 11-29: door2 is the bottom wall beside the door, the one in front of the ladder; door2=none leaves it open, a 1.5 m
+# bay straight in to the ladder's foot, for a mast whose narrow door the reach grid's 0.96 m cells only sometimes pass)
+place $door2 $a at 2.25 0 y=0
 for k 1 {$lv-1}
 place Block_Wall_Tier3 $a at 0.75 0 y={$k*2.42}
+place Block_Wall_Tier3 $a at 2.25 0 y={$k*2.42}
 next
 place Block_Floor_Tier3 $a at 0.75 0.75 y={$lv*2.42+0.05-$deckdrop}
 place Block_Floor_Tier3 $a at 2.25 0.75 y={$lv*2.42+0.05-$deckdrop}

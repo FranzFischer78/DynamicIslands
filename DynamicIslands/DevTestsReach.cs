@@ -857,8 +857,11 @@ namespace DynamicIslands
 				foreach (IslandObjectRef gr in e.Root.GetComponentsInChildren<IslandObjectRef>(true))
 					foreach (var kv in gr.Props)
 						foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(kv.Value ?? "",
-							kv.Key == ObjectProps.LootItems ? @"(?:^|;)\s*story:([A-Za-z0-9_]+)" : @"give\|[^|]*\|story:([A-Za-z0-9_]+)"))
+							kv.Key == ObjectProps.LootItems ? @"(?:^|;)\s*story:([A-Za-z0-9_-]+)" : @"give\|[^|]*\|story:([A-Za-z0-9_-]+)"))
 							given.Add(m.Groups[1].Value);
+				// (a Raft story item's token has a hyphen - story:raft-Vasagatan_BoltCutter, the cage pieces' gate and the cutter chest's loot:
+				// the token stopped at "raft", so a cage cut open with the island's own cutters stayed shut and its chest's middle was
+				// "inside" the cage's box, Rookery Stacks' Gull keeper's chest, fin 11-29)
 				// (a token a player brings from an earlier island of the plan: island reach.brought=X;Y - Gannet Cliff's pit gate opens
 				// for Effigy Shoals' hymn, the walker kept it shut and its ladder hidden, pit floor and strongbox "can't get there", fm_gc 11-28)
 				{
@@ -879,7 +882,7 @@ namespace DynamicIslands
 					{
 						string gate;
 						if (ir.Props.Keys.Count(k => k.StartsWith("if.")) != 1 || !ir.Props.TryGetValue("if.use", out gate)) continue;
-						var gm = System.Text.RegularExpressions.Regex.Match((gate ?? "").Trim(), @"^has\|story:([A-Za-z0-9_]+)(\|\d+)?$");
+						var gm = System.Text.RegularExpressions.Regex.Match((gate ?? "").Trim(), @"^has\|story:([A-Za-z0-9_-]+)(\|\d+)?$");
 						if (!gm.Success || !given.Contains(gm.Groups[1].Value)) continue;
 						storyGated = true;
 					}
