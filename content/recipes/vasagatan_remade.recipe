@@ -180,7 +180,8 @@ call ar_cave x=-60 z=12 h=3 yaw=0 al=smugglerrock chest=smugglerbox
 # (11-28 pfvs: since 11-08 every den is dry-footed - this one's dome reached 63 m back and 41 m to the side, its raised sand
 #  over the camp's floor and the bow's aft deck: the camp tool chest and the captain's safe out of reach, both play walks stuck;
 #  cave.foot=wet keeps the old foot, as on Frostgold Creek and Ironreef Caverns)
-prop smugglerrock cave.foot=wet
+# (fin 11-29 fs_vs: the wet foot left the hole and its chest unreached from the dunes - dry foot back, its dome capped at 14 m)
+prop smugglerrock cave.dome=14
 place SmallBoulder4 - at -61 33 ground yaw=40 scale=0.9
 place SmallBoulder4 - at -57.5 35.5 ground yaw=110 scale=0.8
 # (agent Q 10-30, REACH: the west dunes' pad stood 3 m over the sea on sheer sides and the walker never got onto it -
@@ -325,7 +326,8 @@ info title=Vasagatan Remade
 info author=Custom Islands
 info description=Raft's Vasagatan, made anew on an island as big as Raft's own: Gannet Head and its lighthouse, a container yard, the harbour office and the west dunes round a ship broke in two on the reef of the island's lagoon - her bow run up on a sandbar and full of rats, her stern sunk in the bay below, her crew's camp in the dunes above. The captain's safe still holds the ship's papers and two blueprints the raft needs. Raft Remade's second island.
 island on.arrive=message||A broken ship: her bow run up on a sandbar, her stern gone under the bay. In the dunes above, a camp's tents - and no one.
-island reach.byplay=Crane hook chest;Docker's tin;jump_vs_finale
+# (fin 11-29: vasagatan_remade.play walks to the safe's doorway and opens it from there - 1.5 m off the grid's nearest)
+island reach.byplay=Crane hook chest;Docker's tin;jump_vs_finale;Captain's safe
 
 story crowbar|Crowbar|quest:Vasagatan_Crowbar|The crew's crowbar, from their camp's tool chest: it opens what is jammed.
 story chart|Salvage chart|Placeable_PaperBundle|The lighthouse keeper's chart of the reef, from Gannet Head: the sunk stern's place marked in red.
@@ -441,7 +443,7 @@ clear at 49.74 -24.87 r=1.5 only=LeafCoral_1 all
 # (11-28 pfvs: the keeps left the three pockets as they were - still traps: sea-level holes in 0.5-0.6 m land at the west
 #  reef and the lagoon shore, a swimmer's step out at most 0.55 m (the reach grid's swim-out rule): filled to the land round them;
 #  the torn wall (RT_WallWindowBroken2) moved 3.6 m aft, off the sea floor under the bow's hull)
-brush flatten from -85 -13.3 to -83 -15.8 r=2.6 s=20 frames=200 h=0.6
+# (fin 11-29 fs_vs: the west reef's land is gone since - its fill stood a 0.6 m pillar 160 m up from the sea floor: dropped)
 brush flatten at -27.2 -11.9 r=2.4 s=20 frames=200 h=0.6
 # (fin 11-28 vsdg: the ridge west of the north beach (10 m) and the south basin behind its 9 m rim had no slope under 50 degrees
 #  up from the shore - the ridge's loot and the basin's two chests unreached: a ramp up the ridge's east flank from the 3 m flat,
@@ -449,9 +451,18 @@ brush flatten at -27.2 -11.9 r=2.4 s=20 frames=200 h=0.6
 for i 0 16 1
 brush flatten at 18.3 {37.5+$i*0.75} r=1.4 s=20 frames=30 h={3.2+$i*0.4}
 next
-for i 0 14 1
-brush flatten at -1.5 {-58+$i} r=2 s=20 frames=30 h={-0.5+$i*0.357}
+# (fin 11-29 fs_vs: the basin ramp's foot met a 66 degree wall under water - no swimmer got up it: run on 5 m out to -2.3 m)
+for i 0 19 1
+brush flatten at -1.5 {-63+$i} r=2 s=20 frames=30 h={-2.285+$i*0.357}
 next
+# (fin 11-29 fs_vs: below-sea pits left inside Gannet Head's trail spiral got the cliffs step's waterline boulders beside
+#  pads 8-12 - the climb stopped at 10 m, gannettop and the lamp-room box unreached: filled to the trail's ground; and the
+#  -95 m pocket under BalboaCave_Bear's den, skipped by the step, left a thin talus ridge (a sheet, a floating boulder): a shelf)
+brush flatten from 35.5 61 to 40 66.5 r=2.5 s=20 frames=200 h=8.5
+brush flatten from 41.5 67 to 46.5 68 r=2.2 s=20 frames=200 h=9.5
+brush flatten at -71.5 24.5 r=8 s=20 frames=300 h=-1.5
+brush flatten from -78 29 to -67 29 r=3 s=20 frames=300 h=-1.5
+brush flatten from -76.4 24.5 to -76.4 28.8 r=2 s=20 frames=200 h=-1.5
 cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low keep=-24,-42,12|-27,-10,8|-80,-18,10|26,-61,5|-57.6,44.8,4|-34,32,5
 # (11-28 pfvs: three of randomize's sea-floor finds buried under the north-west shore's slope - cleared)
 clear at -34.74 30.31 r=1.2 all only=Pickup_Landmark_Sand
@@ -461,11 +472,10 @@ clear at -35.64 32.46 r=1.2 all only=Pickup_Landmark_Scrap
 #  the ramps' pickups and the basin ramp's boulder, left floating or buried by the new slope - cleared)
 clear at -65.22 29.88 r=0.8 all only=BigBoulder2_Low
 clear from 18.3 36.5 to 18.3 50 r=2.5 all only=^Pickup_Landmark
-clear from -1.5 -58 to -1.5 -44 r=2.5 all only=^Pickup_Landmark
+clear from -1.5 -63 to -1.5 -44 r=2.5 all only=^Pickup_Landmark
 clear at -3.91 -46.43 r=0.8 all only=BigBoulder1_Low
-# (fin 11-28 lib36 sheets: the thin ridge north-west of BalboaCave_Bear's den (z 29, x -78..-62, 12 bare faces down to -18 m) -
-#  and the faces round the cleared BigBoulder2_Low at -65.22 29.88 - and the west reef's 0.6 m flat at -84 -13 (6 faces into
-#  160 m of sea) stood bare: rocks in their waterline only, no talus (the den and the reef's filled pockets stay as they are)
-cliffs at -70 27 r=10 rocks=BigBoulder4_Low|BigBoulder1_Low walls=-70,27,10
-cliffs at -84 -13 r=6 rocks=BigBoulder4_Low|BigBoulder1_Low walls=-84,-13,6
+# (fin 11-29 fs_vs: the two waterline cliffs steps of 11-28 dropped - the -84 -13 one stood 10 boulders 86-120 m up round
+#  the stale reef fill's pillar (5 floating, a trap at the foot); the den's corner is now a -1.5 m shelf before the cliffs step)
+# (fin 11-29 fs_vs: a sea-floor find buried under the north-west shore's new slope - cleared)
+clear at -50.40 31.45 r=1.2 all only=Pickup_Landmark_Clay
 save Vasagatan Remade
