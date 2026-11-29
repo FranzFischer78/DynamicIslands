@@ -3257,6 +3257,10 @@ namespace DynamicIslands
 					Look(pl, yaw, pitch);
 					mmWalk = 1f;
 					if (riseT > 0f) { mmWalk = 0f; riseT -= Time.deltaTime; }
+					// (off a ladder's top, in the air over the next spot: let go of walking and drop onto it - jumping back off hw_mast's
+					// ladder onto the deck tile behind it, the walker walked on through the jump 1 m past the spot and over the deck's front
+					// parapet, 26 m down outside the mast, all three tries: Hookline Stack's boom deck box, fin 11-28)
+					if (afterUp && flatLen < 0.45f && p.y > aim.y - 0.1f && !Climbing(pl)) { CharacterController airCc = pl.GetComponent<CharacterController>(); if (airCc != null && !airCc.isGrounded) mmWalk = 0f; }
 					MmHold(pl, false);
 					ReachTrace(pl, e, "walk to " + (aim - e.Position).ToString("F1") + " jump=" + mmJump);
 					yield return null;

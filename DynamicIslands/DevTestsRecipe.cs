@@ -1033,6 +1033,11 @@ namespace DynamicIslands
 					RaycastHit on;
 					if (Physics.Raycast(new Vector3(whole.center.x, whole.min.y + 0.1f, whole.center.z), Vector3.down, out on, 0.8f, ~0, QueryTriggerInteraction.Ignore) && on.collider.GetComponent<Terrain>() == null &&
 						on.collider.GetComponentInParent<EditorGameObject>() != null && on.collider.GetComponentInParent<EditorGameObject>() != e) continue;
+					// (set down into the rock under it: the cliffs step props a rock hanging over a pit dug deeper with one of its kind,
+					// its top 0.3 m up in the hanging rock's foot (StandCliffRocks) - the rays here and below start inside the prop and
+					// miss it: Hookline Stack's 11 basin rocks, each on its prop, fin 11-28. From the body's middle the ray meets it)
+					if (Physics.RaycastAll(whole.center, Vector3.down, whole.extents.y + 0.7f, ~0, QueryTriggerInteraction.Ignore).Any(h => h.collider.GetComponent<Terrain>() == null &&
+						h.collider.GetComponentInParent<EditorGameObject>() != null && h.collider.GetComponentInParent<EditorGameObject>() != e)) continue;
 					// (its foot - the pivot - on a floor: a plant whose mesh reaches under its foot starts the ray above inside the
 						// floor tile and misses it - Brinelab's lobby vines, 0.4 m of leaves under a tile, w03 11-09)
 						if (Physics.Raycast(new Vector3(p.x, p.y + 0.3f, p.z), Vector3.down, out on, 1.1f, ~0, QueryTriggerInteraction.Ignore) && on.collider.GetComponent<Terrain>() == null &&
