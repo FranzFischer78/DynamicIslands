@@ -296,8 +296,6 @@ namespace DynamicIslands.Editor
 		static readonly List<string> clashed = new List<string>();
 		public static IList<string> Clashed { get { return clashed.AsReadOnly(); } }
 		static bool clashShown;
-		/// <summary>For tests: the in-game clash warning was shown this session.</summary>
-		internal static bool ClashShown { get { return clashShown; } }
 		static void Clash(string display) { if (!clashed.Contains(display)) clashed.Add(display); }
 
 		/// <summary>The next index from ClashBase on that no item has and no upgrade or cosmetic declares, or -1.</summary>
@@ -655,8 +653,6 @@ namespace DynamicIslands.Editor
 		{
 			return u != null && u.Item != null && u.Base != null && WorldOptions.On(WorldOptions.Upgrades) && (u.Table || UpgradeTable.IsLearned(u));
 		}
-
-		public static bool LargeBatteryCraftable { get { return Craftable(Find(LargeBatteryName)); } }
 
 		static float baseMaxSpeed = -1f;
 		static Raft speedRaft;
