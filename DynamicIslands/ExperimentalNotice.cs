@@ -12,8 +12,8 @@ using UnityEngine.UI;
 namespace DynamicIslands.Editor
 {
 	/// <summary>
-	/// The main menu's "EXPERIMENTAL ALPHA RELEASE" box: this is the mod's first release, so new players are told that things are
-	/// likely to change, some systems might be unstable and progress isn't guaranteed to be saved. It starts on the right
+	/// The main menu's "EARLY STABLE RELEASE" box: the storylines are finished but need the players' feedback, so they are
+	/// asked to report every issue they see on the Custom Islands Discord. It starts on the right
 	/// half of Raft's main menu, clear of the menu buttons and the New Game box, and can be dragged anywhere (the place is
 	/// remembered). Its buttons lead to help: the Discord server, the guide (PDF), Report a problem and Check for updates (the
 	/// mod's raftmodding.com page; with "Check automatically" ticked it asks on every start - UP1). "Got it" folds it
@@ -24,12 +24,12 @@ namespace DynamicIslands.Editor
 	public static class ExperimentalNotice
 	{
 		public const string PanelName = "CustomIslands_ExperimentalNotice";
-		public const string Header = "EXPERIMENTAL ALPHA RELEASE";
+		public const string Header = "EARLY STABLE RELEASE";
 		public static readonly string[] Points =
 		{
-			"Things are likely to change.",
-			"Some systems might be unstable.",
-			"We do not guarantee that progress is always saved.",
+			"The storylines are finished and ready to play.",
+			"They still need your feedback to get everything right.",
+			"Please report every issue you see in the Custom Islands Discord channel.",
 		};
 		const string FileName = "notice.txt";
 		/// <summary>Where the box starts: its top middle, as a part of the menu's width and height (then moved right, or up,
@@ -147,7 +147,7 @@ namespace DynamicIslands.Editor
 
 			body = UIKit.Rect("Body", panel);
 			UIKit.Vertical(body.gameObject, 5f, new RectOffset(0, 0, 0, 0));
-			Text intro = UIKit.Label(body, "This is the first release of Custom Islands (version " + Version + "), an early alpha. Please keep in mind:", 16, UIKit.TextColor, TextAnchor.UpperLeft, FontStyle.Normal, "Intro");
+			Text intro = UIKit.Label(body, "This is an early stable release of Custom Islands (version " + Version + "). Please keep in mind:", 16, UIKit.TextColor, TextAnchor.UpperLeft, FontStyle.Normal, "Intro");
 			intro.horizontalOverflow = HorizontalWrapMode.Wrap;
 			UIKit.Size(intro.gameObject, -1, 42); // (two lines)
 			for (int i = 0; i < Points.Length; i++)
@@ -195,7 +195,7 @@ namespace DynamicIslands.Editor
 			PlaceSaved();
 			// (on the menu's canvas, not the box: it keeps looking while the box is hidden)
 			if (canvas.GetComponent<Watcher>() == null) canvas.gameObject.AddComponent<Watcher>();
-			Debug.Log("[CUSTOM ISLANDS] Alpha notice shown" + (closed ? " (closed for " + Version + ": the help link only)" : Folded ? " (folded: seen for " + Version + ")" : ""));
+			Debug.Log("[CUSTOM ISLANDS] Release notice shown" + (closed ? " (closed for " + Version + ": the help link only)" : Folded ? " (folded: seen for " + Version + ")" : ""));
 		}
 
 		/// <summary>Discord's blue, white lettering, and a slow pulse, so new players see where the community is.</summary>
@@ -247,7 +247,7 @@ namespace DynamicIslands.Editor
 		{
 			Transform old = canvas.Find(HelpLinkName);
 			if (old != null) UnityEngine.Object.Destroy(old.gameObject);
-			helpLink = UIKit.Button(canvas, "Custom Islands: help", Reopen, "The alpha notice again: the Discord, the guide (PDF) and Report a problem", 170, 26f, 12);
+			helpLink = UIKit.Button(canvas, "Custom Islands: help", Reopen, "The release notice again: the Discord, the guide (PDF) and Report a problem", 170, 26f, 12);
 			helpLink.name = HelpLinkName;
 			var r = (RectTransform)helpLink.transform;
 			r.anchorMin = r.anchorMax = r.pivot = new Vector2(1f, 0f);

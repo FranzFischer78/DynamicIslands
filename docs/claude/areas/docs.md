@@ -25,7 +25,7 @@ Usually also: a `CHANGELOG.md` bullet; a picture in `docs/images`; a new word pl
 | File or setting in `Mods\DynamicIslands\` | `## 10. Settings files` (`spawnpool.txt` table, "Other files:" table) | `## Installing` (File/What it is table) |
 | Console command | `## 11. Console commands` | `## Console commands (F10)` |
 | Good-to-know advice / can't-change limit | the topic's own section (no known-issues chapter) / `## 12.` | `## Good to know` / `## Limitations (can't be changed)` |
-| Main menu box: alpha box / PC check | `## 1. Installing` / `**The PC check.**` in `## 1. Installing` | `- **EXPERIMENTAL ALPHA RELEASE box**` / `- **PC check:**` |
+| Main menu box: alpha box / PC check | `## 1. Installing` / `**The PC check.**` in `## 1. Installing` | `- **EARLY STABLE RELEASE box**` / `- **PC check:**` |
 
 ## GUIDE.md
 Top: intro, `## Quick start` (I want to.../Do this/Read), `### Words used in this guide` (Word/Meaning), `## Contents` (linked list of chapters, numbered subsections and a few unnumbered ones: add a line for a new subsection).
@@ -46,7 +46,7 @@ Then `## N. Title` chapters, `### N.M Title` subsections, and unnumbered `####` 
 
 ## README.md sections
 - Intro: credits, the alpha notice, links to `CHANGELOG.md`, the guide and its PDF.
-- `## Features`: top bullets `- **Island editor**`, `- **In your worlds**`, `- **Multiplayer`, `- **Optional world systems**`, `- **PC check:**`, `- **Hover tips:**`, `- **EXPERIMENTAL ALPHA RELEASE box**`; a feature is a sub-bullet, often led by a **bold name**.
+- `## Features`: top bullets `- **Island editor**`, `- **In your worlds**`, `- **Multiplayer`, `- **Optional world systems**`, `- **PC check:**`, `- **Hover tips:**`, `- **EARLY STABLE RELEASE box**`; a feature is a sub-bullet, often led by a **bold name**.
 - `## Installing`: how to install, then the File/What it is table of `<Raft>\Mods\DynamicIslands\` (a row per new file or folder); `### Keys in the settings files` lists the hand-edit keys of `spawnpool.txt`, `world_rules.txt` and `randomizer.txt`.
 - Island creation: `## The editor` (controls), `## The island generator`, `## Map types`, `## World plans`.
 - Optional systems: `## World settings: more ways to play Raft again`, `## World rules: monster difficulty and build cost`, `## World randomizer`, `## The level up system`.
