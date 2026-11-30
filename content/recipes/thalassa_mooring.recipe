@@ -88,7 +88,10 @@ place Placeable_Lantern_Metal - at 3.4 1.6 ground y=3.2 sit
 #     to the deck, facing the shaft)
 # (bugfix 11-26, reach th2: a swimmer up from the bell floats with its feet at -2.4, under the ladder's foot at -1.1 -
 #     it held the rungs 5 s and never rose; the ladder reaches 1.5 m deeper, its top where it was)
-place Block_Ladder_Tier3 - at 3.3 0 h=-2.6 sy=3.09 yaw=270
+# (fin 11-30, REACH th3a: the bell hangs over the hole's middle from h 2.3, its west end over the ladder's front - a
+#     climber in front of the rungs ran its head into the bell, and a swimmer up the shaft's north side took hold beside
+#     the rungs and stopped at h 0.6. The ladder moved to the hole's north corner, clear of the bell, where swimmers come up)
+place Block_Ladder_Tier3 - at 3.3 1.1 h=-2.6 sy=3.09 yaw=270
 
 # --- The water tower on legs, the pipes to the deck ---------------------------------------------------------------------
 place RT_Pillar - at -8.9 5.1 ground sy=1.05
@@ -214,6 +217,9 @@ call sk_peak x=54 z=-36 h=24 r=24
 #     above a 40 deg shelf at 71 -31 that falls away steeper than a floor to the shore - a player who stepped off the
 #     path onto it could not climb back; the lip smoothed into the shelf)
 brush smooth at 68.6 -31.5 r=2.6 s=6 frames=60
+# (fin 11-30, REACH th3a: at the hill's south foot a shelf at 2.6-4 m between a 50 deg rise to the north and a 2 m
+#     drop to the shore at 54 -61 - a player who stepped down onto it could not climb back; smoothed into the slope)
+brush smooth at 54.4 -59.4 r=3.5 s=6 frames=80
 call sk_pit x=-48 z=54 h0=-12
 call sk_cave x=-18 z=-42 h=3 yaw=0 al=thcave2 chest=thcave2chest
 prop thcave2 cave.dome=16
@@ -221,10 +227,13 @@ call sk_plants x=54 z=-36 r=26.4 seed=24410
 call sk_reef x=-38 z=60 r=5 seed=24430
 
 # the summit: Mooring Hill - the tower (ladder inside), the locker, the note, the zone, the zipline down from its foot
-call ladtower x=54 z=-36 h0=24 lv=6 a=thtower
-place Loot_ChestSmall thlocker at 53.25 -35.25 h=39.2 drop yaw=180
-place Note_Paper thsumnote at 53.25 -36.75 h=38.84 drop yaw=20
-place Zone_Trigger thsummit at 54 -36 h=39.73
+# (fin 11-30, REACH th3a: the deck lay 0.47 m over the feet Raft holds a climber at the ladder's top - the walk up fell
+#     back down the shaft and never reached the locker, the note or the zone. As Hadal Commons: deckdrop 0.45 puts the
+#     deck at the climber's feet; the locker, note and zone lowered with it)
+call ladtower x=54 z=-36 h0=24 lv=6 a=thtower deckdrop=0.45
+place Loot_ChestSmall thlocker at 53.25 -35.25 h=38.75 drop yaw=180
+place Note_Paper thsumnote at 53.25 -36.75 h=38.39 drop yaw=20
+place Zone_Trigger thsummit at 54 -36 h=39.28
 # (11-20: the zipline starts at the tower's foot, on its side towards the far end. From the tower's top its rope fell 45
 # degrees through the top's rope fence and wall 2.7 m out, and a rider hanging under it started inside the tower: it
 # stopped 6 m down. zipto raises this near end on a deck if the hill wants it)
@@ -264,6 +273,10 @@ info title=Thalassa Mooring
 info author=Custom Islands
 info description=The Network's surface station: a steel deck over a moonpool, a crane and a diving bell that rides 20 m down, a water tower and a vending machine. The fifth island of The Sunken Kingdom.
 island on.arrive=message||A crane over a steel deck - and under it, a square of black water going straight down.
+# (11-30 th6-th11: the reach grid finds no floor spot at the tunnel/den join under the hill (a 1 m wedge with no roof reads as
+# "under the cave skin"), so the dry room and its chest are judged by the swim in thalassa_mooring_caves.play (air th_seagate here,
+# open Kingdom charter) - fails if that play stops going there)
+island reach.byplay=th_seagate;Kingdom charter
 
 note handbook Station handbook | THALASSA MOORING - HANDBOOK (annotated by the last crew)\n\n1. Fresh water from the tower. Pipes to the deck. Don't drink from the moonpool. ("Kowalski.")\n2. The purifier plans are in the office. Keep the filters dry.\n3. The bell: stand on it, use it. It goes down the shaft to the shelf at twenty metres and comes back when used again.\n4. Tokens for the machine - the old crews hid them round the decks, like squirrels with a pension.\n5. Nobody goes below the shelf edge. Nobody.\n\nPencilled over rule 5, in a different hand: "Unless the Spire sends you. Then everybody does, and nobody comes back."
 note towerchest Water tower chest | A chest on top of the water tower: water tank plans.

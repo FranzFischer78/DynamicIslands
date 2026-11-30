@@ -1602,12 +1602,15 @@ namespace DynamicIslands
 		/// or a cave tunnel piece's round floor and the join plate between two pieces (bugfix 11-26, Thalassa Mooring's sea
 		/// gate: the tube's floor curves up into its walls, and where two pieces meet the 0.6 m wide body's foot touched the
 		/// curve and the plate a few cm under it - the cells across the join were no spots and the dry room behind it 'can't get
-		/// there', though the caves play swims through).</summary>
+		/// there', though the caves play swims through). And the den's (BalboaCave_Bear's) rock where the tube runs into it
+		/// (fin 11-30 th6: the tube's floor 0.3 m under the den's sloped lip at the join - the foot touched the lip and the one
+		/// cell across it was no spot, so the dry room still 'can't get there').</summary>
 		static bool StandGround(Collider c)
 		{
 			if (c == null) return false;
 			return c is TerrainCollider || c.name.StartsWith(DigTunnel.RockName, StringComparison.Ordinal) ||
-				c.name.StartsWith("TP_UnderwaterCaveTunnel", StringComparison.Ordinal) || c.name == CaveTool.JoinName;
+				c.name.StartsWith("TP_UnderwaterCaveTunnel", StringComparison.Ordinal) || c.name == CaveTool.JoinName ||
+				c.name.StartsWith(CaveTool.Room, StringComparison.Ordinal);
 		}
 
 		/// <summary>The player's body (bar the bottom 0.45 m, which steps over) swept from a to b at floor height y:
@@ -1684,7 +1687,11 @@ namespace DynamicIslands
 						// a room or join with no roof of its own under a hill - Riverfork's den join at 44.4-46.7 30 (the ground 11.6 m
 						// over its floor) cut the swim-in den off, 'can't get there', cave check 11-08. A point in the earth (Old Mine's
 						// -31.3 24.2 by a mouth's hole) has no walls round it)
-						if (overTerrain && OnPieceFloor(p) && WalledIn(p)) { solidWhy = ""; return false; }
+						// (and the cave hill's skin met over such a join's roofless gap the same: Thalassa's sea gate, the tube's end and the
+						// den's mouth leave a gap up to the skin 12 m over the floor - the cells across it were 'in the hill', fin 11-30 th6)
+						if ((overTerrain || overWhy.StartsWith("under the cave skin", StringComparison.Ordinal)) && OnPieceFloor(p) && WalledIn(p)) { solidWhy = ""; return false; }
+						if (!overTerrain && overWhy.StartsWith("under the cave skin", StringComparison.Ordinal) && OnPieceFloor(p) && CaveSidesAt(p)) { solidWhy = ""; return false; }
+						if (!overTerrain && overWhy.StartsWith("under the cave skin", StringComparison.Ordinal) && OnPieceFloor(p) && !CaveFloorUnder(p)) { solidWhy = ""; return false; }
 						solidWhy = "behind " + overWhy; return true;
 					}
 					if (TerrainHoleAt(t, p)) { if (DigTunnel.InPassage(p, -1f)) break; bool hc = CaveUnder(p, p.y + 30f); solidWhy = "hole," + caveWhy; return !hc; }
@@ -1819,6 +1826,38 @@ namespace DynamicIslands
 			}
 			finally { Physics.queriesHitBackfaces = was; }
 			return walls >= 6;
+		}
+
+		/// <summary>From 1 m over p, both ways along one of 4 lines (level, 4 m) meet the front face of a cave tube piece or a den
+		/// (CaveTool.Tunnel, CaveTool.Room): p is on the floor between a cave's walls, not on a tube's outside under its hill.</summary>
+		static bool CaveSidesAt(Vector3 p)
+		{
+			Vector3 e = p + Vector3.up * 1f;
+			for (int i = 0; i < 4; i++)
+			{
+				Vector3 d = Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward;
+				RaycastHit a, b;
+				if (Physics.Raycast(e, d, out a, 4f, reachMask, QueryTriggerInteraction.Ignore) && CavePiece(a.collider) &&
+					Physics.Raycast(e, -d, out b, 4f, reachMask, QueryTriggerInteraction.Ignore) && CavePiece(b.collider)) return true;
+			}
+			return false;
+		}
+
+		/// <summary>Under the floor p stands on (p is 0.5 m over it) a cave piece's floor facing up 1.8 to 8 m down: that floor is a cave
+		/// tube's or den's outer roof in the hill, not a floor inside one (fin 11-30 th11: Thalassa's sea gate join, the cells under the
+		/// open gap up to the cave skin have nothing under their floor and no walls both sides to tell them).</summary>
+		static bool CaveFloorUnder(Vector3 p)
+		{
+			RaycastHit f;
+			if (!Physics.Raycast(p + Vector3.up * 0.1f, Vector3.down, out f, 1.2f, reachMask, QueryTriggerInteraction.Ignore)) return false;
+			foreach (RaycastHit h in Physics.RaycastAll(f.point + Vector3.down * 0.05f, Vector3.down, 8f, reachMask, QueryTriggerInteraction.Ignore))
+				if (h.distance >= 1.75f && h.normal.y > 0.3f && CavePiece(h.collider)) return true;
+			return false;
+		}
+
+		static bool CavePiece(Collider c)
+		{
+			return c != null && (c.name.StartsWith(CaveTool.Tunnel, StringComparison.Ordinal) || c.name.StartsWith(CaveTool.Room, StringComparison.Ordinal));
 		}
 
 		static bool CaveUnder(Vector3 p, float ground)
@@ -3285,7 +3324,9 @@ namespace DynamicIslands
 					// (off a ladder's top, in the air over the next spot: let go of walking and drop onto it - jumping back off hw_mast's
 					// ladder onto the deck tile behind it, the walker walked on through the jump 1 m past the spot and over the deck's front
 					// parapet, 26 m down outside the mast, all three tries: Hookline Stack's boom deck box, fin 11-28)
-					if (afterUp && flatLen < 0.45f && p.y > aim.y - 0.1f && !Climbing(pl)) { CharacterController airCc = pl.GetComponent<CharacterController>(); if (airCc != null && !airCc.isGrounded) mmWalk = 0f; }
+					// (not a swimmer: one off a flooded ladder's top over the next spot is never grounded, and let go of walking it floated
+					// at the surface over the roof spot under it with the walk at 0 - Thalassa's drowned house way out, fin 11-30 th5)
+					if (afterUp && !inWater && flatLen < 0.45f && p.y > aim.y - 0.1f && !Climbing(pl)) { CharacterController airCc = pl.GetComponent<CharacterController>(); if (airCc != null && !airCc.isGrounded) mmWalk = 0f; }
 					MmHold(pl, false);
 					ReachTrace(pl, e, "walk to " + (aim - e.Position).ToString("F1") + " jump=" + mmJump);
 					yield return null;
