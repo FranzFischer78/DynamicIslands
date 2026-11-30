@@ -143,7 +143,7 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
 
 ## 1. Installing
 
-> **Early Stable Release:** the storylines are finished and ready to play, but they still need your feedback - please report
+> **Early Stable Release:** the storylines are finished, but they may still need fixes and improvements - please report
 > every issue you see in the Custom Islands Discord channel. Back up the worlds you care about (Raft keeps them in
 > `%USERPROFILE%\AppData\LocalLow\Redbeet Interactive\Raft\User`). The main menu shows this in the **EARLY STABLE
 > RELEASE** box right of the middle, with the mod's version and four buttons: **Discord** (the Custom Islands Discord

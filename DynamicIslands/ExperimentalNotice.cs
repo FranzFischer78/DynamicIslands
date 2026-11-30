@@ -27,7 +27,7 @@ namespace DynamicIslands.Editor
 		public const string Header = "EARLY STABLE RELEASE";
 		public static readonly string[] Points =
 		{
-			"The storylines are finished and ready to play.",
+			"The storylines are finished, but they may still need fixes and improvements.",
 			"They still need your feedback to get everything right.",
 			"Please report every issue you see in the Custom Islands Discord channel.",
 		};

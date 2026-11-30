@@ -11,7 +11,7 @@ The last public release on raftmodding.com is **v1.1.1** by FranzFischer78 (2022
 
 ## 3.6 alpha - 2026-11-28
 
-- **The main menu box is now the EARLY STABLE RELEASE box** (players): it says the storylines are finished but need your feedback, and asks you to report every issue you see in the Custom Islands Discord channel (it was the EXPERIMENTAL ALPHA RELEASE box).
+- **The main menu box is now the EARLY STABLE RELEASE box** (players): it says the storylines are finished but may still need fixes and improvements, and asks you to report every issue you see in the Custom Islands Discord channel (it was the EXPERIMENTAL ALPHA RELEASE box).
 - **A green "Update?" tag on the ISLAND LIBRARY button** (players): the main menu marks the library, where the updated islands and storylines of this release are; open it to update yours. The tag goes again in the next release.
 - **Lumen Shelf: the drowned survey office is a swim** (players): the ladders in the flooded office's hatches, which never held a swimmer, are gone, so you swim straight up through the hatches and out over the roof instead of hanging stuck above the roof on the way out from the air pocket, the notice and the first and top floor lens boxes.
 - **The Foundation Piles: no boulders hanging over the pools, the excavator's toolbox in reach** (players): six big rocks that hung high on the walls of the pile basin and the pump gallery's pool, with nothing under them, are gone, and the excavator's toolbox now stands on the open ground in front of it, clear of its arm, so it can be opened for the quest.
