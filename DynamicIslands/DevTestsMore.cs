@@ -999,7 +999,7 @@ namespace DynamicIslands
 			Transform objs = e.Root.transform.Find("Objects");
 			int under = objs != null ? objs.Cast<Transform>().Count(o => o.position.y < e.Position.y - 0.5f) : 0, all = objs != null ? objs.childCount : 0;
 			int pickups = e.Root.GetComponentsInChildren<PickupItem_Networked>(false).Count(p => p.GetComponent<HarvestableTree>() == null && p.transform.position.y < e.Position.y - 0.5f);
-			Log("Island hash '" + e.HostName + "': heights " + h.ToString("X8") + " (" + (t != null ? t.terrainData.heightmapResolution + " samples" : "no terrain") + "), objects " + all + ", under water " + under + ", pickups under water " + pickups + " (" + (Raft_Network.IsHost ? "host" : "client") + ")");
+			Log("Island hash '" + e.HostName + "': heights " + h.ToString("X8") + " (" + (t != null ? t.terrainData.heightmapResolution + " samples" : "no terrain") + "), objects " + all + ", under water " + under + ", pickups under water " + pickups + " (" + (Raft_Network.IsHost ? "host" : "client") + "), file " + (IslandNetwork.HashOf(e.Name) ?? "?"));
 		}
 
 		#endregion
