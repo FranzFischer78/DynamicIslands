@@ -1687,11 +1687,11 @@ namespace DynamicIslands
 						// a room or join with no roof of its own under a hill - Riverfork's den join at 44.4-46.7 30 (the ground 11.6 m
 						// over its floor) cut the swim-in den off, 'can't get there', cave check 11-08. A point in the earth (Old Mine's
 						// -31.3 24.2 by a mouth's hole) has no walls round it)
-						// (and the cave hill's skin met over a cave tube's join with its den the same, when the tube's or the den's walls
-						// stand both sides of p: Thalassa's sea gate - the tube's end and the den's mouth leave a gap up to the skin 12 m
-						// over the floor, and the cells across it were 'in the hill', the dry room 'can't get there', fin 11-30 th7)
-						if (overTerrain && OnPieceFloor(p) && WalledIn(p)) { solidWhy = ""; return false; }
+						// (and the cave hill's skin met over such a join's roofless gap the same: Thalassa's sea gate, the tube's end and the
+						// den's mouth leave a gap up to the skin 12 m over the floor - the cells across it were 'in the hill', fin 11-30 th6)
+						if ((overTerrain || overWhy.StartsWith("under the cave skin", StringComparison.Ordinal)) && OnPieceFloor(p) && WalledIn(p)) { solidWhy = ""; return false; }
 						if (!overTerrain && overWhy.StartsWith("under the cave skin", StringComparison.Ordinal) && OnPieceFloor(p) && CaveSidesAt(p)) { solidWhy = ""; return false; }
+						if (!overTerrain && overWhy.StartsWith("under the cave skin", StringComparison.Ordinal) && OnPieceFloor(p) && !CaveFloorUnder(p)) { solidWhy = ""; return false; }
 						solidWhy = "behind " + overWhy; return true;
 					}
 					if (TerrainHoleAt(t, p)) { if (DigTunnel.InPassage(p, -1f)) break; bool hc = CaveUnder(p, p.y + 30f); solidWhy = "hole," + caveWhy; return !hc; }
@@ -1840,6 +1840,18 @@ namespace DynamicIslands
 				if (Physics.Raycast(e, d, out a, 4f, reachMask, QueryTriggerInteraction.Ignore) && CavePiece(a.collider) &&
 					Physics.Raycast(e, -d, out b, 4f, reachMask, QueryTriggerInteraction.Ignore) && CavePiece(b.collider)) return true;
 			}
+			return false;
+		}
+
+		/// <summary>Under the floor p stands on (p is 0.5 m over it) a cave piece's floor facing up 1.8 to 8 m down: that floor is a cave
+		/// tube's or den's outer roof in the hill, not a floor inside one (fin 11-30 th11: Thalassa's sea gate join, the cells under the
+		/// open gap up to the cave skin have nothing under their floor and no walls both sides to tell them).</summary>
+		static bool CaveFloorUnder(Vector3 p)
+		{
+			RaycastHit f;
+			if (!Physics.Raycast(p + Vector3.up * 0.1f, Vector3.down, out f, 1.2f, reachMask, QueryTriggerInteraction.Ignore)) return false;
+			foreach (RaycastHit h in Physics.RaycastAll(f.point + Vector3.down * 0.05f, Vector3.down, 8f, reachMask, QueryTriggerInteraction.Ignore))
+				if (h.distance >= 1.75f && h.normal.y > 0.3f && CavePiece(h.collider)) return true;
 			return false;
 		}
 
