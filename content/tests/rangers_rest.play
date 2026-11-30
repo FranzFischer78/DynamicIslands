@@ -1,0 +1,47 @@
+# Play test of Ranger's Rest (CIPlay rangers_rest, in a test world 'CI ...'). Points as in its recipe.
+island Ranger's Rest
+# DEEP 10-25: the west point moved the land's centre (the recipe's save prints the exact offset)
+offset -4.66 -0.82
+expect step 0
+expect title Old Scar
+
+# From the north beach up the trail to the station on its terrace, round the cabin to the porch
+walk 10 26 to 12 14 to 14 8 to 18 3.6 to 29.5 3.6 to 29.5 -2 h=10.5
+zone station
+expect step 0
+expect message stove is cold
+read Ranger's diary
+expect step 1
+
+# The ranger's two goats by the campfire behind the cabin
+catch Goat 2
+expect step 2
+
+# The watchtower beside the station: its ladder, the deck
+# (fix-open 11-19: the walk round the east post fell off the terrace edge and stuck on the post - now in under the deck, out west of the ladder;
+#  fo11: 23 -9.2 to 20 -11 passed 0.6 m from the north-east post at 21.4 -9.6 and stuck on it - in between the east posts at z -12)
+walk 29.5 -4 to 29.5 -8.2 to 23 -9.2 to 23 -12 to 19 -12 to 18 -13.6 to 18 -15.3 to 19 -15.4 h=10.4
+climb 19 -14.75
+expect stand 19 -12 h=16.1
+zone tower
+expect step 3
+expect message dark cave mouth on the shore
+
+# DEEP 10-25: the poacher's camp on the west point
+zone poachcamp
+expect step 4
+read Poacher Kurt Hale's note
+expect step 5
+use poachhatch
+expect message The hatch lifts
+# Down to the den: Old Scar wakes, is driven off; the stolen crate
+walk 12 -26 to 6 -27
+zone den
+expect message reeks of bear
+kill Bear
+expect step 6
+expect animals Bear 0
+open Ranger's stash
+expect done
+expect item Machete 1
+expect item Bow 1

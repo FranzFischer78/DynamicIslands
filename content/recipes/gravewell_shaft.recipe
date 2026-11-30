@@ -1,0 +1,277 @@
+# Gravewell Shaft - an island of the library's plan The Gravity Sea (a sunken island, 45 m under the sea)
+# The deepest root: a round well shaft cut into the seabed - smooth stone walls round a pit, a spiral stair of wooden
+# floors on stone pillars down its side, two galleries cut into the wall halfway down (air pockets), and at the bottom
+# the pump hall, its roof on stone pillars. Varuna Point's skylift on the rim is the cage elevator down. The shaft is
+# dark; anglers hunt in it. Coral reefs round the rim. Quest "The Gravewell" (12 steps): the rim, the entry permit, the
+# cage elevator, gallery 1, the anglers, the gallery logbook, gallery 2 (the pump key), the pump hall, the three smelter
+# store blueprints and Halvard's log 7.
+#
+# Built by the recipe player (CIRecipe gravewell_shaft) through the editor's own operations. Points (metres over the
+# island's own water line; in the world it all lies 45 m lower, under the sea): the rim at 10 m (r 20 round 0 0); the
+# pit r 7 round 0 0, its floor at 1 m; the spiral stair r 5.5 from 9.5 m (north) down to 2 m; gallery 1 at 5 m round
+# 0 -9, gallery 2 at 3 m round 9 0; the pump hall x -3..1.5, z -2..2.5 on the pit floor; the elevator on the rim at
+# 0 11.
+include lib_sea
+include lib_huts
+include lib_gravity
+include lib_areas
+include lib_features
+include lib_highwater
+include lib_caves
+# RESIZE 10-25 (box agent, older-storyline deep pass): Radius 34 -> 82: the seabed round the shaft as big as Raft's own
+# big islands; the rim, pit, stair, galleries and pump hall stay in the middle.
+# DEEP 10-25: Pump Ridge in the south-east - a 30 m climb up the seabed to the pump keeper's drowned house on its top
+# (an air pocket; the cage's fuse is in her chest, so the cage only runs once you have climbed it); a diver's cave in the
+# west; a sunken supply plane in the north. Voices: the pump keeper Karin Vik, the diver Olle Strand, the supply pilot.
+new
+gen Trees=0 Bushes=0 Rocks=0.35 Harvest=0 BeachThings=0
+gen Seed=9631 Radius=82 Height=14 Roughness=0.35 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.6 PeakShape=0.2
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+elevation -45
+
+# --- Terrain: the rim at 10 m, the pit to 1 m, the two galleries cut into its wall ------------------------------------
+brush flatten at 0 0 r=20 s=20 frames=200 h=10
+brush flatten at 0 0 r=7 s=20 frames=300 h=1
+brush flatten at -5.5 0 r=2 s=20 frames=150 h=1
+brush flatten at 0 -9 r=2.5 s=20 frames=120 h=5
+brush flatten at 9 0 r=2.5 s=20 frames=120 h=3
+origin
+clear at 0 0 r=14
+clear at 0 11 r=3
+# --- DEEP 10-25 terrain: Pump Ridge (south-east, its top 30 m over the island's water line, base r 24) and its path,
+# the keeper's house's pad on the top, the diver's cave's pad (west), the supply plane's pad (north) --------------------
+call hw_mount x=45 z=-35 b=24 h=30
+call hw_trail x=45 z=-35 b=24 h=30 a0=315 turn=300 n=36 h0=10
+brush flatten at 45 -35 r=7 s=20 frames=300 h=30
+clear at 45 -35 r=8
+brush flatten at -62 10 r=10 s=20 frames=300 h=8
+call ar_cave x=-62 z=10 h=8 yaw=0 al=diverrock chest=diverchest
+brush flatten at -25 52 r=10 s=20 frames=300 h=8
+call ar_plane x=-25 z=52 h=8 yaw=30 al=supplyplane crate=supplycrate
+
+# --- The spiral stair: wooden floors on stone pillars down the pit's side ----------------------------------------------
+for a 0 300 30
+place RT_PillarThick stairposts at {5.5*sin($a)} {5.5*cos($a)} h=1 sy={(8.4-$a/40)/6}
+place Block_Floor_Wood - at {5.5*sin($a)} {5.5*cos($a)} h={9.5-$a/40}
+next
+prop stairposts tint.color=#6a6660
+prop stairposts tint.amount=0.6
+
+# --- The rim: the entry permit, the cage elevator (Varuna Point's skylift); the shaft's dark ----------------------
+place Zone_Trigger rimzone at 0 14 ground
+place Note_Sign permit at 3 13 ground sit yaw=180
+place VP_Skylift cage at 0 10.5 ground sit yaw=0
+place Zone_Trigger pitzone at 0 3 h=1.5
+place Zone_Atmosphere shaftdark at 0 0 h=5
+place Zone_Trigger shaftzone at 0 0 h=4
+
+# --- Gallery 1 (an air pocket, the logbook) and gallery 2 (an air pocket, the pump key) -------------------------------
+call airpocket x=0 z=-9 id=gallery_1 al=gallery1 bub=gallery1bub r=2.2 msg="Gallery 1 - an Institute air pocket. Breathe."
+place "Box Small" - at 0.6 -9 ground sit
+place Note_Paper logbook at 1.4 -9.6 ground y=0.7 drop yaw=20
+call airpocket x=9 z=0 id=gallery_2 al=gallery2 bub=gallery2bub r=2.2 msg="Gallery 2 - air. Something glints on a crate."
+# (REACH 10-28: the crate stood past the pocket's solid AirPocket_1 from the way in - the walker stopped 1.9 m short at
+# 6.8 -0.3: the crate on the near side of the pocket)
+place Loot_ChestSmall pumpkeybox at 7.6 1.0 ground sit yaw=270
+
+# --- The pump hall on the pit floor (roof on stone pillars): the pump hall chest, the smelter store, Halvard's log 7 --
+push at -3 -2 h=1
+place RT_PillarThick - at 0 0 y=0 sy=0.5
+place RT_PillarThick - at 4.5 0 y=0 sy=0.5
+place RT_PillarThick - at 0 4.5 y=0 sy=0.5
+place RT_PillarThick - at 4.5 4.5 y=0 sy=0.5
+call floors w=3 d=3 y=0.1
+roof 3 3 at 0 0 y=0.1 wood
+place Loot_Chest pumphall at 1 3.6 y=0.1 sit yaw=180
+place Loot_ChestLarge smelterstore at 3.4 3.6 y=0.1 sit yaw=180
+place "Box Small" - at 3.6 1 y=0.1 sit
+place Note_Paper log7 at 3.6 1 y=1.7 drop yaw=10
+place "VG_DecorationPrefabBase_Engine Variant" - at 1.8 1.5 y=0.1 sit yaw=90
+pop
+place Creature_AnglerFish anglers at 0 0 h=4
+
+# --- Reefs round the rim in three tight clusters, kelp ----------------------------------------------------------------
+scatter VP_CoralBulb06 5 at 14 8 r=3 seed=9641 free=1
+scatter VP_CoralFoliose01 4 at 14 8 r=3 seed=9642 free=1
+scatter VP_CoralDigitate02 5 at -14 6 r=3 seed=9643 free=1
+scatter TinyCoral 6 at -14 6 r=3 seed=9644 free=1
+scatter VP_CoralBulb04 5 at 4 -15 r=3 seed=9645 free=1
+scatter VP_CoralFoliose03 4 at 4 -15 r=3 seed=9646 free=1
+scatter SeaVine3 26 at 0 0 r=28 seed=9647 free=2
+scatter SeaVine3_klump 8 at 0 0 r=28 seed=9648 free=2
+call shallows x=0 z=0 r=90 deep=8 n=2 seed=9649
+scatter SeaVine3 40 at 0 0 r=72 seed=9650 free=2
+call hw_reef x=-40 z=-40 r=5 seed=9653
+call hw_reef x=55 z=25 r=5 seed=9654
+call hw_reef x=-55 z=45 r=4 seed=9655
+
+# --- DEEP 10-25: Pump Ridge - its foot and top as zones, the keeper's drowned house (air) with the cage's fuse ----------
+call hw_zone x=27.3 z=-17.3 al=ridgefootz id=ridgefoot r=5 msg="Pump Ridge. A path of flat stones winds up round it - the pump keeper's path."
+call hw_sunkhouse x=45 z=-35 h=30 yaw=135 a=keeperhouse chest=keeperchest air=keeperair bub=keeperbub dal=keeperdoor
+# (G2 10-30: pillars in its four corners carry the flat roof - CIGroundIslands counts no wall as holding a roof, as on
+# Bridgeworks Crown 10-25; the pillar tops end inside the roof tiles)
+push at 45 -35 h=30 yaw=135
+place Block_Pillar_Wood keeperpost at -1.35 -2.85
+place Block_Pillar_Wood keeperpost at 1.35 -2.85
+place Block_Pillar_Wood keeperpost at -1.35 2.85
+place Block_Pillar_Wood keeperpost at 1.35 2.85
+pop
+prop keeperpost tint.color=#4e5a58
+prop keeperpost tint.amount=0.5
+call hw_zone x=45 z=-35 al=ridgetopz id=ridgetop r=7 h=1 msg="The top of Pump Ridge: the pump keeper's house, drowned, its front room still holding air."
+place Note_Paper karinnote at 44 -33 h=30.5 drop yaw=135
+loot keeperchest story:cagefuse*1;OxygenBottle*1;CopperOre*2
+prop keeperchest loot.refill=0
+note keeperchest Pump keeper's chest | Karin's chest: the cage elevator's fuse, wrapped in a glove, and a spare diving bottle.
+call treasure x=52 z=-28 r=4 n=1 seed=9651 kind=0
+prop treasure9651 treasure.loot=MetalOre*3;CopperOre*2
+# --- The diver's cave (west): a secret ---------------------------------------------------------------------------------
+call hw_zone x=-62 z=15 al=diverz id=divercave r=4 msg="A cave in the rock: a diver's camp - weights, a lamp, a slate of notes."
+place Note_Paper ollenote at -60.5 15.5 h=8.45 drop yaw=0
+loot diverchest Rope*2;MetalIngot*1;Battery*1;Scrap*2
+prop diverchest loot.refill=0
+note diverchest Diver's box | Olle's box: rope, a battery for his lamp and a lump of iron he swore was not from the pump hall.
+# --- The supply plane (north): a secret --------------------------------------------------------------------------------
+loot supplycrate Plastic*4;Nail*8;Rope*2;CopperIngot*1
+prop supplycrate loot.refill=0
+note supplycrate Supply plane's crate | The supply plane's last load for the pump hall: plastic, nails, a copper ingot.
+place Note_Paper pilotnote at -19 47 ground drop yaw=30
+call treasure x=-35 z=40 r=4 n=1 seed=9652 kind=0
+prop treasure9652 treasure.loot=Scrap*4;Bolt*2;Hinge*1
+place Creature_AnglerFish anglers2 at -50 20 h=12
+prop anglers2 creature.count=1
+prop anglers2 creature.respawn=0
+
+
+# --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+info title=Gravewell Shaft
+info author=Custom Islands
+info description=The deepest root, 45 m down, on a seabed as big as Raft's own big islands: Pump Ridge with the keeper's drowned house on top, a diver's cave, a sunken supply plane, a round well shaft cut into the seabed, a spiral stair down its side, galleries with air, anglers in the dark and a pump hall at the bottom. The seventh island of The Gravity Sea - dive deep.
+island on.arrive=message||Deep down, 45 m under the keel: a round black hole in the seabed, and lights in its walls.
+
+story cagedown|Cage elevator ridden|Placeable_Lantern_Metal|You rode the Institute's cage elevator down the gravewell.
+story cagefuse|Cage elevator fuse|Battery|The cage elevator's fuse, from the pump keeper's chest on Pump Ridge.
+story pumpkey|Pump hall key|Placeable_Lantern_Metal|The pump hall's key, from the crate in gallery 2.
+
+note permit Shaft entry permit | GRAVEWELL - ENTRY PERMIT\n\nThe bearer may enter the shaft.\nThe cage takes you to the floor - when it has its FUSE. The keeper takes the fuse home to Pump Ridge every night.\nThe galleries have air (bells, 2).\nThe pump hall is LOCKED - its key is in gallery 2.\nThe anglers came after Lift Day. Carry a light. Carry a spear.
+note logbook Gallery logbook | GALLERY LOGBOOK\n\nDay 1: the pumps hold.\nDay 4: the field pulls DOWN here as hard as it lifts up there. Halvard's numbers were right; his sign was wrong.\nDay 9: Halvard has gone up to the Stair of Hours, to watch the Array through the telescope. I left the pump key in gallery 2.
+note karinnote Pump keeper Karin Vik's note | PUMP KEEPER - K. VIK\n\nI take the cage's fuse home every night. Rule 4: no cage rides after the shift. Nobody has ridden it since Lift Day anyway.\n\nLift Day. The house went under the way a boot goes into mud - slowly, then all at once. The front room kept its air. I have been breathing it since, and swimming down to the pumps by day. They still run. They run harder every day, as if something up there were drinking through them.\n\nHalvard came by on his way up. He asked for the fuse. I said no; rules are rules. He said there are no rules any more, only the field. He went up the stairs to the gauges instead.\n\nIf you have read this: take the fuse. Go down. Shut it off.
+note ollenote Diver Olle Strand's slate | (A diver's slate, scratched with a nail)\n\nDIVE 31. Shaft wall: the iron in the rock is warm. Stone is not warm 45 m down.\nDIVE 34. The anglers came up out of the pit - came UP, out of the dark. They do not like the cage lights.\nDIVE 40. The supply plane came down beside the rim. Pilot got out. Load did not.\nDIVE 41. Karin will not lend me the fuse. Fine. I go down the stair.\nDIVE 42. Pump hall locked. The key is in gallery 2 and gallery 2 is full of teeth.
+note pilotnote Supply pilot's note | Engine died at 200 m over the Gravity Sea - no warning, the compass spinning like a top. Put her down by the shaft. She went under in a minute. Swam for it. The load was for the pump hall: if anyone wants it, it is still in the crate. - E. Lind, Institute supply flight
+note pumphall Pump hall | The pump hall's chest: the shift's last pay and a spare coil of wire.
+note smelterstore Smelter store | The smelter store: Halvard's heavy plans - an electric smelter, an advanced biofuel extractor and an advanced anchor - "for the Array's foundations".
+note log7 Halvard's log 7 | HALVARD - LOG 7\n\nThe Array hangs 35 m over the sea, on the field it makes itself. Its root is on the seabed under it. To stop it, both must be shut off - the crown above and the root below.\n\nI am going up to the Stair of Hours. From there the telescope sees the crown. Band 1100.
+note pumpkeybox Gallery crate | A crate in gallery 2, the pump hall's key on top of it.
+loot pumphall MetalIngot*2;CopperIngot*2;Bolt*2
+prop pumphall loot.refill=0
+prop pumphall if.open=has|story:pumpkey|1
+prop pumphall else.open=message||The pump hall is locked. Its key is up in gallery 2.
+loot smelterstore Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_AnchorStationaryAdvanced*1;MetalIngot*2
+prop smelterstore loot.refill=0
+prop smelterstore if.open=has|story:pumpkey|1
+prop smelterstore else.open=message||The smelter store is locked with the pump hall. Its key is up in gallery 2.
+loot pumpkeybox story:pumpkey*1;Rope*2
+prop pumpkeybox loot.refill=0
+
+prop cage obj.name=cage
+prop cage beh.use=Ride the cage elevator down
+prop cage if.use=quest|6\nhas|story:cagefuse|1
+prop cage else.use=message||The cage is dead - its fuse box is empty. (The entry permit says the keeper takes the fuse home to Pump Ridge.)
+prop cage on.use=give||story:cagedown*1\nmessage||The cage rattles down the shaft, past the galleries' lights, to the floor.\nteleport|pitzone
+prop pitzone obj.name=pitzone
+prop pitzone zone.id=pit_floor
+prop pitzone zone.radius=2
+prop shaftdark atmo.fog=#030405
+prop shaftdark atmo.fogAmount=0.8
+prop shaftdark atmo.light=#101418
+prop shaftdark atmo.lightAmount=0.85
+prop shaftdark zone.radius=9
+prop shaftzone zone.id=shaft
+prop shaftzone zone.radius=8
+prop shaftzone zone.repeat=never
+prop shaftzone zone.message=Lights in the dark - and teeth under them. Anglers!
+prop anglers creature.count=4
+prop anglers creature.respawn=0
+prop anglers creature.zone=shaft
+prop rimzone zone.id=rim
+prop rimzone zone.radius=6
+prop rimzone zone.message=The rim of the gravewell. Below: a spiral stair into the dark.
+
+quest title=The Gravewell
+quest intro=A shaft in the seabed, 45 m down. Make for the pump keeper's house on the ridge and swim to the shaft's rim near it.
+step reach|rim|1|Make for the pump keeper's house on the ridge; dive to the gravewell's rim
+step read|Shaft entry permit|1|Read the shaft's entry permit
+step reach|ridgefoot|1|Find Pump Ridge, the ridge with the pump keeper's house
+step reach|ridgetop|1|Climb Pump Ridge to the pump keeper's house
+step read|Pump keeper Karin Vik's note|1|Read the pump keeper's note
+step collect|story:cagefuse|1|Take the cage's fuse from the keeper's chest
+step collect|story:cagedown|1|Ride the cage elevator down the shaft
+step reach|gallery_1|1|Breathe in gallery 1
+step kill|Angler fish|4|Fight off the anglers in the dark
+step read|Gallery logbook|1|Read the gallery logbook
+step reach|gallery_2|1|Breathe in gallery 2 and take the pump key
+step open|Pump hall|1|Open the pump hall with its key
+step blueprint|Blueprint_SmelterElectric|1|Take the electric smelter plans from the smelter store
+step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced biofuel extractor plans from the smelter store
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced anchor plans from the smelter store
+step read|Halvard's log 7|1|Read Halvard's log 7
+quest done=Both halves must be shut off - the Array's crown and its root. Halvard went up to the Stair of Hours: band 1100.
+quest reward=MetalIngot*4;CopperIngot*2
+
+# --- 11-11 (w06): the trial bore and its spike pit - optional (plan 06 row: DIG a side drift off the shaft, titanium 1,
+# stone 3; SPIKES in a side pit at the bottom, safe=none). No quest step. Before the gravewell's galleries were cut the
+# Institute drove a trial bore out of the pit's foot: a level drift from the pit's wall in the stair's one gap (330
+# degrees, between its plank foot at 300 and its top at 0; the stair is the way back up), bending west under the rim's
+# floor to the bore's chamber (12-16 m from the pit's middle, rock over it) with the last of its air, and off the chamber a short side pit
+# where the drillers set stakes to keep the anglers out. All dug (the seabed is the generator's rock); no shaft to the
+# rim - the chamber stays under rock (w04 lesson: sky over a passage fails the cave check). Flooded, 45 m down: no rats.
+# Kept clear: the skylift (0 10.5) 6 m and more off the drift, the pump hall (z to 2.5), the stair's plank foot (w06 try
+# 1: it blocked a mouth at 315 degrees) and the stair's posts (w06 try 2, under the turns at 45 degrees: the dig took
+# two posts and left their planks in the air).
+origin
+# the drift: from the pit floor 1 m out from the wall's foot (r 5.2), rising 6 degrees under the rim, the way
+# Stalker's Hollow's knoll caves start; then the chamber. Tried 11-12: from r 6.8 the floor took the wall's height,
+# 6.4, and cut an open notch through the rim (b1); level from the wall's foot (r 5.8), at its height or sunk 1 m, the
+# walk met a step it could not climb (b3, b5).
+# (11-12: the bore is level from the pit floor: a climb branched off inside it left a rock lip the walk stuck on)
+# (the wall is near sheer here: no ground point fell inside the drift, so no ground was cut; a shelf half way up the
+# drift into the foot gives the cut its ground)
+# (11-20, CP10: the drift had come out at 3.3 m, not the pit's 1 - the ground where its stroke is pressed, 4.2 m from
+# the pit's middle, is the wall's foot already, so the mouth stood 2.3 m up the wall, shut, and the walk stuck at it both
+# ways. A notch at the pit floor's height from the floor into the wall's foot along the drift, so the stroke starts at 1;
+# the shelf half way up on the drift's own line; the drift 1.8 wide, more of the wall's ground inside it)
+brush flatten at -1.5 2.6 r=2 s=20 frames=150 h=1
+brush flatten at -2.1 3.64 r=2 s=20 frames=150 h=1
+brush flatten at -2.9 4.33 r=2 s=20 frames=150 h=1
+brush flatten at -4.15 5.42 r=1.2 s=20 frames=150 h=2.4
+dig -2.1,3.64 -6.2,7.2 -8.5,8.5 r=1.8 slope=0 as=gwbore
+dig -8.5,8.5 -11.3,11.3 r=2.5 slope=0 as=gwbore
+caveloot gwbore dirt=0 mush=0 stone=3 vines=0 titanium=1 wet=1
+prop gwbore cave.rock=plain
+# the side pit off the chamber, down and away from the pit (its own group: no loot among the stakes)
+dig -10.8,11.6 -13.6,9.4 -15.6,7.6 r=1.6 slope=-25 as=gwpit
+prop gwpit cave.rock=plain
+# cavecheck inside gwboreair gwpitwarn gwspikes
+place Zone_Trigger gwboreair at -9.9 9.9 h=3
+prop gwboreair obj.name=gwboreair
+prop gwboreair zone.id=gw_trialbore
+prop gwboreair zone.radius=2.5
+prop gwboreair zone.air=1
+prop gwboreair zone.repeat=1
+prop gwboreair zone.message=The trial bore's chamber - a pocket of old air under the rock. The way back is the drift, then the stair.
+place Note_Sign gwpitwarn at -9.2 11.2 h=2 sit drop yaw=210
+note gwpitwarn STAKES - KEEP OUT | The side pit is staked against the anglers. Do not swim down into it. The way out is back along the drift to the stair.\n- Trial bore crew
+# (11-20, CP11: the stakes set down on the side pit's floor - at one guessed height they hung over it)
+place "Balboa_DecorationPrefabBase_Wooden Spikes" - at -14.7 8.3 h=-0.9 sit drop scale=0.25 yaw=20
+place "Balboa_DecorationPrefabBase_Wooden Spikes" - at -14.2 8.9 h=-0.5 sit drop scale=0.25 yaw=200
+place Zone_Trigger gwspikes at -14.8 8.4 h=-0.6
+prop gwspikes obj.name=gwspikes
+prop gwspikes zone.id=gw_spikepit
+prop gwspikes zone.radius=1.6
+prop gwspikes zone.hazard=spikes
+prop gwspikes zone.damage=4
+prop gwspikes zone.safe=none
+prop gwspikes zone.hazardMsg=Stakes! The drillers staked this pit against the anglers. Back up to the chamber.
+
+save Gravewell Shaft

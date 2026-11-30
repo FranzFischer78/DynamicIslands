@@ -1,0 +1,343 @@
+# The Iron Whale - Bow - the fifth island of the library's plan The Frozen Horizon (storyline SL12, chapter 5: Boarding the Whale)
+# The front half of a huge icebreaker, the Iron Whale, broken in two and thrown up on a pressure ridge of the pack: her
+# rust-red hull (radio tower rooms tinted rust, three long rooms on the lower deck, the mess and galley above, the open
+# foredeck with the mast), her prow on the ice. The water plant and the cargo office on the lower deck, the cargo hatch
+# down to her flooded engine decks (the next island); the crew mess with its vending machine and a safe, the galley; a
+# zipline from the mast's crow's nest to the crane out on the ice. Quest "Boarding the Whale" (14 steps): the ramp, the
+# crew roster, the water tank's plans, the zipline to the crane, the water pipe's plans, the captain's log, the electric
+# purifier's plans (galley), the mess safe (keypad; the code is in the log), the large storage's plans (cargo office:
+# its bolt is out, but ice seals the hatch), DEEP 10-24: the Crane Ridge, the crane's cab, the hook's lever (it breaks the
+# hatch's ice and uncovers it), the cargo hatch (the plan's done-when).
+#
+# Built by the recipe player (CIRecipe iron_whale_bow) through the editor's own operations. Points (metres over the
+# sea): the ridge at 4 m (x -14..20, z -3..12); the ramp up its south face from 1 m at -4.5 -30; the lower deck's floor at
+# 4 m, its three rooms x -6..0, 0..6, 6..12 (z 0..9; the door at -4.5 0); the upper deck at 7 m (the mess x -6..0, the
+# galley x 0..6, the open foredeck x 6..12 with the mast at 10 4.5); the crow's nest at 12 m; the crane at 34 -8.
+include lib_features
+include lib_sea
+include lib_rt
+include lib_ni34
+include lib_frozen
+include lib_areas
+# RESIZE 10-24: Radius 50 -> 90 (Height 5 -> 6), the island grows round the old content, which stays where it was.
+new
+gen Trees=0 Bushes=0.05 Rocks=0.3 Harvest=0.05 BeachThings=0.2
+gen Seed=12501 Radius=90 Height=6 Roughness=0.4 Peaks=2 Shape=1 Style=1 BeachWidth=0.3 Cliffs=0.3 PeakShape=0.5
+gen Water=0.5 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+
+# --- DEEP 10-24 (one-hour pass): the ice round the bow. The Crane Ridge south-west of the ship (20 m) with the old dock
+# crane on it and its ladder tower to the cab (5 ladders, top 32 m): the cab's lever drops the crane's hook through the
+# ice crust that seals the cargo hatch. The whalers' ice cave south-east, the whalers' ruin south, the Whale's lifeboat
+# sunk 12 m down in the west, a hummock ridge north-east. Built before the ship so the ship, the ramp and the
+# discoveries sit on the final ground.
+call fz_mount x=-30 z=-22 h=20 r=6
+call ar_plants_snowy x=-30 z=-22 r=24 seed=12601
+place UT_ElectricityIsland_Crane01 dockcrane at -29 -23 h=20 sit scale=0.7 yaw=50
+prop dockcrane tint.color=#5a4a3e
+prop dockcrane tint.amount=0.45
+# (REACH 10-28: the tower stands on the mount's slope (ground ~13.3), its first ladder started at 20 - nothing to take hold of from below: 8 ladders from 13.16, the cab 0.4 m higher)
+# (UT 11-04: the ladders took hold from under the cab's floor - the climber stopped at 30.7 under it: turned (ly=180),
+# climbed from outside the tower, the top steps off onto the cab's floor)
+call fz_tower x=-34 z=-18 h=13.16 n=8 ly=180 al=cranetower chest=cabchest zal=cabzone zid=crane_cab msg="The crane's cab. Below, the whole bow - and the cargo hatch, white with ice. The hook's lever is by your hand."
+place UT_JumpPuzzle_LiftMechanism_Lever cranelever at -33.3 -19.4 h=32.57 sit yaw=180
+call fz_zone x=-20 z=-10 al=cranefoot id=crane_foot r=5 msg="The foot of the Crane Ridge. The old dock crane leans on its top; a ladder tower climbs to its cab."
+# the hummock ridge (north-east)
+call ar_ridge x1=32 z1=30 x2=62 z2=20 h=9 top=5 r=7
+call ar_plants_snowy x=47 z=25 r=20 seed=12602
+# the whalers' ice cave (south-east, its mouth north)
+call ar_cave x=40 z=-48 h=3 yaw=0 al=whalecave chest=whalecavechest
+place Note_Paper whaletally at 40.8 -42.6 h=3.5 drop yaw=200
+call fz_zone x=40 z=-43 al=whalecavez id=whalers_cave r=3 y=1.4 msg="The whalers' cave: blubber pots, harpoon heads, a tally cut in the wall."
+# the whalers' ruin (south)
+call ar_ruin x=10 z=-58 h=3 yaw=0 al=whaleruin
+place Note_Paper whalelist at 9.25 -58 h=4.15 drop yaw=10
+place Loot_ChestSmall whaleruinchest at 11.2 -57.4 h=3.1 sit yaw=200
+# the Whale's lifeboat, sunk 12 m down in the west
+call fz_dive x=-62 z=-16 d=12 r=12 yaw=0 obj=BoatStranded al=lifeboat chest=lifeboatchest aid=lifeair aal=lifeairz abub=lifeairb cx=6 cz=2 ax=-6 az=-3
+call fz_zone x=-48 z=-4 al=lifeview id=lifeboat_hole r=6 msg="A hole in the ice, black and deep. Down there, white letters on a hull: IRON WHALE 2."
+
+# --- Terrain: the pressure ridge at 4 m, the ramp up its south face, the crane's ice at 1.5 m -------------------------
+brush flatten from -10 4.5 to 16 4.5 r=8 s=20 frames=300 h=4
+brush flatten from -4.5 -30 to -4.5 -24 r=2.5 s=20 frames=60 h=1
+brush flatten from -4.5 -24 to -4.5 -18 r=2.5 s=20 frames=60 h=2
+brush flatten from -4.5 -18 to -4.5 -12 r=2.5 s=20 frames=60 h=3
+brush flatten from -4.5 -12 to -4.5 -4 r=2.5 s=20 frames=60 h=4
+brush flatten at 34 -8 r=7 s=20 frames=200 h=1.5
+# (REACH 10-29: the crane's ice and the whalers' cave mouth stood too high over the sea - steps up from the water)
+brush flatten from 27 -14 to 29 -12.5 r=2 s=20 frames=60 h=0.3
+brush flatten from 29.5 -12 to 31 -10.8 r=2 s=20 frames=60 h=0.9
+brush flatten from 40 -32 to 40 -35 r=2 s=20 frames=60 h=0.3
+brush flatten from 40 -36 to 40 -38 r=2 s=20 frames=60 h=1.2
+brush flatten from 40 -39 to 40 -41 r=2 s=20 frames=60 h=2.1
+# (REACH 10-30 G1: the foredeck ladder's foot (9.75 -0.3) had nothing at 4 m before it to take hold of it from: a 4 m walk
+# along the hull's ice side from the gangway ramp's head; wading shelves half a metre under the sea before the crane's
+# and the whalers' cave's steps - from swimming a player stepped up 1.2 m onto them)
+brush flatten from -4.5 -2 to 11 -1.8 r=1.5 s=20 frames=100 h=4
+# (GROUND 10-31 G1: the prow plate's foot hung 3.3 m over the ice at 13.7 -1.3 - the walk carried on under it)
+brush flatten from 11 -1.8 to 14.2 -1.2 r=1.5 s=20 frames=60 h=4
+# (FIX-B 11-03 G1: the ramp up the ridge's south face (x -4.5) rose in 1 m steps from h 1 at z -30 - out of the sea a
+# 1 m climb and then 1 m steps; now one even slope from under the water (z -36, h -0.8) to the top (z -8, h 4), 29 pads)
+for k 0 28
+brush flatten at -4.5 {-36+$k} r=2.5 s=20 frames=60 h={-0.8+4.8*$k/28}
+next
+brush flatten from 25 -15.6 to 26.6 -14.5 r=1.8 s=20 frames=60 h=-0.5
+brush flatten from 35 -32.8 to 38.4 -32.4 r=1.8 s=20 frames=60 h=-0.5
+brush flatten at 13.7 39.7 r=5 s=8 frames=40
+origin
+clear at 13.7 39.7 r=6
+clear from -10 4.5 to 16 4.5 r=8
+clear from -4.5 -30 to -4.5 -3 r=3
+clear at 34 -8 r=7
+clear from -4.5 -2 to 11 -1.8 r=2.5 body
+clear from 11 -1.8 to 14.2 -1.2 r=2.5 body
+clear from 25 -15.6 to 26.6 -14.5 r=2.8 body
+clear from 35 -32.8 to 38.4 -32.4 r=2.8 body
+
+# --- The ramp: the crew roster on a board by the gangway -----------------------------------------------------------
+place Zone_Trigger rampzone at -4.5 -10 ground y=1
+place Note_Sign roster at -2.2 -6 ground sit yaw=200
+place TP_SnowDrift02 - at -9 -14 ground sit yaw=40
+place TP_SnowDrift03 - at 0 -20 ground sit yaw=120
+
+# --- The lower deck: the water plant (west), the cargo hatch (middle), the cargo office (east, in the bow) -------------
+push at 0 4.5 h=4
+call rt_storey a=whalehull f1=RT_WallDoor1 f2=RT_WallWindowBroken l2=RT_WallWindow2 r1=RT_Wall1 r2=RT_WallDoor1 r3=RT_Wall1
+place Placeable_WaterTank - at -5.2 3.4 sit yaw=90
+place Placeable_WaterTank - at -5.2 1.4 sit yaw=90
+place RT_Pipe - at -3 4.2 y=2.2
+place RT_PipeDownStraight - at -1 4.2 y=0.1
+place Loot_Chest waterplant at -1.2 3.5 sit yaw=180
+place Placeable_Lantern_Metal - at -3 -3.8 drop
+pop
+push at 6 4.5 h=4
+call rt_storey a=whalehull l1=none l2=none l3=none f1=RT_WallWindowBroken f2=RT_Wall1 r1=RT_Wall1 r2=RT_WallDoor1 r3=RT_Wall1
+place TangaroaHatchRoom_Hatch cargohatch at -3 1.5 y=0.05 yaw=0
+place Zone_Trigger hatchzone at -3 1.5 y=1
+place TP_Moontown_SealedCrate01 - at -5.2 3.8 sit yaw=10
+place TP_Moontown_SealedCrate02 - at -1 -3.6 sit yaw=80
+place QuestItemPickup_Tangaroa_Token - at -0.8 3.8 y=0.05
+pop
+push at 12 4.5 h=4
+call rt_storey a=whalehull l1=none l2=none l3=none b1=RT_WallWindow2 f2=RT_WallWindow2 r2=RT_WallWindowBroken
+place "Table Office" - at -2 3.4 sit yaw=180
+place Loot_ChestLarge cargooffice at -4.5 3.6 sit yaw=180
+place Placeable_Storage_Medium - at -0.8 -3.6 sit yaw=0
+pop
+
+# --- The prow: rust plates closing the bow on the ice ------------------------------------------------------------
+place RT_Wall1 whalehull at 15 0.75 h=4 yaw=-56
+# (FIX-B 11-04: the ice falls away under the port plate's outer corner - it stood 2.1 m over it; a second plate under it,
+# 3 m lower, carries it down into the ice)
+place RT_Wall1 whalehull at 15 0.75 h=1 yaw=-56
+# (c3z29 11-21: the second plate's corner still stood 1 m over the ice at 14.4 -1.7 - a third, 3 m lower again)
+place RT_Wall1 whalehull at 15 0.75 h=-2 yaw=-56
+place RT_Wall1 whalehull at 15 8.25 h=4 yaw=56
+
+# --- The upper deck: the crew mess (vending machine, the captain's table and log, the safe and its keypad), the galley,
+# the open foredeck with the mast ------------------------------------------------------------------------------------
+push at 0 4.5 h=7
+call rt_storey a=whalehull f1=RT_WallWindow1 f2=RT_WallWindow1 r1=RT_Wall1 r2=RT_WallDoor1 r3=RT_Wall1
+place RT_Floor whalehull at 0 4.5 y=3
+place Placeable_Table_Basic - at -4 0 sit yaw=90
+place Placeable_Table_Basic - at -4 2 sit yaw=90
+place Placeable_Chair_Basic - at -5 1 sit yaw=90
+place Note_Book captainslog1 at -4 0 y=0.9 drop yaw=20
+place Note_Paper orrinpost at -4.2 2.1 y=0.9 drop yaw=340
+place Loot_Chest messsafe at -5.4 3.8 sit yaw=90
+place RT_PowerBox messpad at -5.95 2.6 y=1.2 yaw=90
+place QuestItemPickup_Tangaroa_Token - at -1 -3.6 y=0.05
+pop
+vending messvend at -3 8.3 h=7 yaw=180
+push at 6 4.5 h=7
+call rt_storey a=whalehull l1=none l2=none l3=none f1=RT_WallWindow1 f2=RT_Wall1 r1=RT_Wall1 r2=RT_WallDoor1 r3=RT_Wall1
+place RT_Floor whalehull at 0 4.5 y=3
+place Placeable_CookingStand_Food_Two - at -5 3.2 sit yaw=180
+place Placeable_Cupboard_Medium - at -3 4 sit yaw=180
+place Loot_Chest galley at -1 3.6 sit yaw=180
+place Note_Paper skarrnote at -2.3 3.3 y=0.1 drop yaw=160
+place QuestItemPickup_Tangaroa_Token - at -4 -3.6 y=0.05
+pop
+push at 12 4.5 h=7
+place RT_Floor whalehull at 0 4.5
+call rt_railing y=0 fm=none
+place Zone_Trigger foredeck at -3 0 y=1
+place QuestItemPickup_Tangaroa_Token - at -1 3.5 y=0.05
+pop
+# (REACH 10-28: two ladders from 4 m topped out at 8.8, 1.8 m over the foredeck (7) - no floor to step off: one ladder 1.4x tall, top ~7.4)
+# (REACH 10-29: yaw 0 faced the hull - no room to take hold; turned to face the ridge)
+# (UT 11-04: Raft's ladder takes hold on its local -z side (PQ6): yaw 180 took hold from the hull, behind the window wall -
+# the walk from the ice stopped at 5.2; yaw 0 takes hold from the ice strip (z -2), the top steps off onto the foredeck)
+place Block_Ladder - at 9.75 -0.3 h=4 yaw=0 sy=1.4
+place Block_Pillar_Wood - at 9.75 -0.1 h=4 sy=1.4
+prop whalehull tint.color=#5a2a22
+prop whalehull tint.amount=0.55
+
+# --- The mast, its crow's nest and the zipline to the crane on the ice -----------------------------------------------
+place RT_PillarThick whalemast at 10 4.5 h=7
+place RT_PillarThick whalemast at 10 4.5 h=13
+place RT_Floor whalemast at 10 4.5 h=11.75
+# (a plank floor on the nest where the zipline lands: the zipline check holds it by a collider under its floor)
+place Block_Floor_Tier3 whalemast at 10.5 4.5 h=11.95
+prop whalemast tint.color=#40464c
+prop whalemast tint.amount=0.5
+# (UT 11-04: the ladders at 10 3.95 climbed up under the crow's nest's floor (x 4..10) - the climber stopped at 10 under it:
+# moved east of the mast, climbed from the foredeck at x 11.6 facing west, the top steps off onto the zipline plank)
+call ladders x=11.05 z=4.5 h=7 n=2 yaw=90
+# (its floor 0.5 m east of the mast, on the crow's nest: right over the mast the check's ray started inside the pillar and found only the
+# mast's foot 5 m down; the crow's nest 0.15 m lower so the floor's ray starts over it, 2026-10-23)
+place ZiplinePath_Landmark mastzip at 16.22 3.53 h=13.35
+zipto mastzip 34 -8
+# story pass 10-24: the Whale's aerial lead, cut at the mast's foot (the twist on island 9 re-reads it)
+place Note_Paper aerialnote at 10.8 5.3 h=7.1 drop yaw=70
+place UT_ElectricityIsland_Crane02 crane at 37 -6 ground sit scale=0.45 yaw=200
+place Zone_Trigger cranezone at 34 -8 ground y=1
+place Loot_Chest cranebox at 31 -10 ground sit yaw=40
+place TP_SnowDrift02 - at 38 -11 ground sit yaw=10
+
+# --- The sea: two reefs at the ridge foot, snow ----------------------------------------------------------------------
+scatter VP_CoralDigitate01 4 at -54 36 r=4 seed=12511 wet free=1
+scatter VP_CoralBulb04 3 at -54 36 r=4 seed=12512 wet free=1
+scatter VP_CoralDigitate01 3 at 50.4 50.4 r=4 seed=12513 wet free=1
+scatter SeaVine3_klump 4 at 50.4 50.4 r=5 seed=12514 wet free=1
+call shallows x=0 z=0 r=90 deep=6 n=1 seed=12520
+call snowfall x=4 z=0 r=55 al=snow
+
+# --- DISCOVERIES 10-24 (optional, no quest needs them): camp + note; BoatStranded + chest; hatch with a chest; buried treasure; viewpoint ---
+place campfire_1 - at 13.7 39.7 ground sit
+place Balboa_DecorationPrefabBase_SimpleTent - at 16.7 41.7 ground sit yaw=297
+place "Box Small" - at 11.7 42.2 ground sit
+place Note_Paper dnote at 11.7 42.2 ground y=1.6 drop yaw=20
+note dnote Ice survey, sheet 4 | ICE SURVEY, SHEET 4 - E. NORD, ICE PILOT\n\nPressure ridge moving two metres a day. At that rate it will carry the Whale's bow all the way to Saga Drift by midsummer, and I shall send the flotilla a postcard.\nCrack under my tent this morning. I moved camp and did not spill the tea, which I count as a victory.\nThe serious part, because the captain wants it in plain words: the sea under the ice is warmer than it should be, and warmer every week. Something in the south is stirring the water. The ice is not freezing us in. It is letting go.\nI am going back aboard before it lets go of me. Somebody has to tell the mate, and the mate will want it in triplicate.
+place BoatStranded dvan at -13.7 -39.7 ground yaw=57
+prop dvan tint.color=#5a6670
+prop dvan tint.amount=0.5
+place Loot_ChestSmall dwreckchest at -17.7 -36.7 ground sit yaw=357
+note dwreckchest Driver's box | Under the driver's seat: bolts, glass, a scrap of leather.
+loot dwreckchest Bolt*2;Glass*2;Leather*2
+prop dwreckchest loot.refill=0
+# RESIZE 10-24 retest: the hatch on the flat ground west of the bow (its first spot is under water)
+call hatchcache x=-61 z=12 r=4 seed=12591 alias=dhatch chest=dhatchchest items=MetalIngot*2;Wool*3;Bolt*2
+call vinecache x=12 z=61 r=15 seed=12593 chest=dvinechest vines=dvines items=Rope*3;Wool*2;Bolt*3
+call treasure x=32.6 z=-26.4 r=15 n=1 seed=12592
+prop treasure12592 treasure.loot=TitaniumOre*2;MetalOre*2
+# REDO 10-24 TREASURE2: a second buried treasure on the far side for the detector + shovel
+call treasure x=-30 z=-30 r=18 n=1 seed=12642
+prop treasure12642 treasure.loot=TitaniumOre*1;MetalOre*2;TradeToken*2
+place Zone_Trigger dview at 41.2 8 ground
+prop dview zone.id=iron_whale_bow_view
+prop dview zone.radius=7
+prop dview zone.repeat=never
+prop dview zone.message=The Iron Whale's bow stands up on the ridge, black against the ice, her broken end towards the sea.
+
+
+# --- DEEP 10-24: the crane, the hook, the cave, the ruin, the lifeboat ---
+story hookdrop|The crane's hook|Placeable_Lantern_Metal|You dropped the dock crane's hook through the ice crust on the cargo hatch.
+place TP_SnowDrift02 hatchice at 3 6 h=4.06 sit scale=0.6
+prop hatchice obj.name=hatchice
+prop hatchice tint.color=#e8f0f4
+prop hatchice tint.amount=0.4
+prop cranelever obj.name=cranelever
+prop cranelever beh.use=Pull the hook's lever
+prop cranelever if.use=!signal|hookdrop
+prop cranelever on.use=sound||event:/exploring/obstacles/door_explosion\nmessage||The brake lets go. The hook swings out over the bow, drops - and the ice on the cargo hatch shatters.\nsignal||hookdrop\ngive||story:hookdrop*1\nhide|hatchice\nshow|hatchzone
+prop cranelever else.use=message||The hook is down. The cargo hatch is clear.
+note cabchest Crane cab locker | The crane driver's locker: a thermos, his tools, a pay packet.
+loot cabchest MetalIngot*2;Bolt*3;TradeToken*2
+prop cabchest loot.refill=0
+place Note_Paper cabnote at -34.7 -21.5 h=32.6 yaw=150
+note cabnote Crane driver's last shift | CRANE LOG - A. MOEN, DRIVER\n\nLast shift. The old dock crane was here before the Whale and will be here after her, sat on its ridge like a heron. Eleven winters I have driven it, and I never once thought I would be the last man aboard who could.\nThe stern went in the night. The crew came forward over the ice, all but the captain. She stayed aft with the boilers and the hand key and would not come. Lunde says she is stubborn. Lunde says that about the weather.\nThe cargo hatch is iced shut. The hook goes where you point it; the lever's brake is stiff, lean on it. I am too old for the ladder twice in one wind.\nSomebody go down the hatch to the stern and fetch her up. She is down there with the engines, still tapping.
+note whaletally Whalers' tally | WHALERS' TALLY (cut in the cave wall)\n\nNine seasons. Forty-one whales. Old Gunnar cut a mark for every whale and a cross for every man we lost, and there are only two crosses, which is a better tally than any crew on this coast.\nThe Iron Whale took the bay in the tenth season. She broke the ice for good and the whales went with the ice. Her captain - Brask, a woman, polite as a bishop - paid us for the pots we could no longer use. We drank most of it.\nWe left the pots here in the cave. Our lifeboat - her lifeboat, she gave it us - went down off the ice edge in the first storm. Its locker had the good knives. Somebody braver than us can dive for them.
+note whalecavechest Whalers' pots | The whalers' pots, rimed with old fat: hooks, a harpoon head, rope.
+loot whalecavechest Rope*3;Scrap*2;Leather*2
+prop whalecavechest loot.refill=0
+note whalelist Whalers' winter list | WINTER LIST - SIGRUN, THE WHALERS' COOK\n\nPots to the cave. Boat to the ice edge, if it floats, which it will not.\nFish salted: twenty barrels. Lamp oil: four. Patience: none.\nThe old crane on the ridge still works. Its hook goes where you point it - the Whale's men used it to knock the frost off her hatches, and paid us in coffee to drive it. Good coffee, too, until the courier stopped bringing any.\nThe men say the Whale will break in spring. I say she will break when she likes, like all ships and all husbands.\nWe go south to Steamvent when the lead opens. Nobody follows the whalers. Nobody ever did.
+note whaleruinchest Whalers' chest | Under the fallen wall: a lamp, a knife, some salt fish.
+loot whaleruinchest Raw_GenericMeat*2;Nail*8;Glass*2
+prop whaleruinchest loot.refill=0
+note lifeboatchest Lifeboat locker | The lifeboat's locker, twelve metres down: flares, knives, the mate's tin.
+loot lifeboatchest MetalIngot*2;CopperIngot*2;TitaniumOre*1
+
+# --- Settings, notes, behaviours, quest -------------------------------------------------------------------------------
+# the generator's rocks that floated over the slope (ground check, 2026-10-23)
+clear at 1.39 34.25 r=1.5 only=TP_BigRock
+
+info title=The Iron Whale - Bow
+info author=Custom Islands
+info description=The front half of a huge icebreaker thrown up on a pressure ridge: a rust-red hull to walk through, a crew mess with a vending machine and a safe, a zipline from the mast to the crane on the ice, and a cargo hatch down to her flooded stern. The fifth island of The Frozen Horizon.
+island on.arrive=message||A ship's bow on a ridge of ice, rust-red, as tall as a house - the Iron Whale. Her stern is gone.
+
+story messcode|The mess safe's code|Placeable_Lantern_Metal|You typed the captain's code into the mess safe's keypad.
+
+note roster Iron Whale: crew roster | ICEBREAKER IRON WHALE - CREW ROSTER\n\nCaptain: H. Brask\nMate: J. Lunde\nRadio: Y. Sund\nEngineers: 4 (aft)\nCook: P. Skarre\nDeck: 9\n\nPosted by the mate, day 1 of the ice. The ridge has us by the nose and will not let go, so here is the rule: all hands sleep aft, by the boilers, where it is warm and where she will float if she breaks. The bow is for work and for meals.\nNobody walks out on the ice alone. Nobody touches the radio but Officer Sund, and she will thank you not to.\nThe cook says his name has two Rs and no E. The cook may write his own roster. - J. Lunde
+note waterplant Water plant | Water plant locker: the water tank's plans, fittings, a frozen gauge.
+note cranebox Crane box | The crane driver's box: the water pipe's plans and a spanner.
+note captainslog1 Captain's log, day 1 | CAPTAIN'S LOG - IRON WHALE\n\nDay 1 of the ice. The pack closed round us in the night and the ridge lifted the bow clear of the water, like a hand lifting a cup. She will break, I think, aft of the funnel. I have sent the crew aft anyway; the boilers are the only warm thing for a hundred miles.\nThe Coldhold's charts and the crew's pay are in the mess safe. I set its lock to the day I took her: the fourth of the twelfth month, in the seventh year. Lunde says that is a terrible code. Lunde is right, and I am keeping it.\nThe vault wants its charts back, and it wants our radio quiet. It may have the first. I have not decided about the second.\nAll hands aft. - H. Brask
+note galley Galley locker | The cook's locker by the kettle: the electric purifier's plans.
+note messsafe Mess safe | The crew's pay in tokens, the Coldhold's charts in oilcloth.
+note orrinpost Post for H. Brask | POST - FOR CAPTAIN H. BRASK, IRON WHALE\n\nCaptain,\nTwo letters from the Steamvent folk, a tin of tobacco for your mate, and a sealed one from the Coldhold that I am not allowed to read, and so have read no more than twice.\nNo coffee, I am sorry. There is none left north of the vents. If you have a cup to spare when I am back through, I will not say no.\nTuva and Knut send their regards. Knut ate your mate's glove. I have told him it was a fine glove and he should be ashamed, and he is not.\nThe ice below the ridge is rotten this year; go round by the long way if you walk. I will be back on the next run - sooner, maybe, if the Warden has more letters for you. He writes a great deal for a man who wants everyone quiet.\nYours on the runners,\nOrrin Vale, courier
+note skarrnote The cook's complaint | FROM THE GALLEY - P. SKARR, COOK (TWO Rs, NO E)\n\nTo whoever reads this, and to the mate in particular:\nThe roster says Skarre. There is no E. There has never been an E. My mother did not cross the whole Baltic in an open boat to give me an E.\nMenu for the week of the ice. Monday: fish. Tuesday: fish, but warm. Wednesday: the captain's cake, which is fish. On Thursday the stokers asked for something that was not fish, so I boiled their gloves. They went back to fish.\nThe purifier lives by my kettle. It is the only thing on this ship that makes the water taste of water and not of Knut the sledge dog.\nWe are not sinking. I will not cook on a sinking ship. - P. Skarr
+note aerialnote Aerial lead, cut | MATE'S NOTE, DAY 31 - J. LUNDE\n\nOfficer Sund came up shouting this morning: no carrier, no hiss, nothing. I thought the ice had finally pulled the mast over. It has not. The mast stands as straight as a church.\nThe aerial lead is cut, here at the mast's foot, a hand's breadth off the deck. Not frayed, not chafed - cut, clean through the copper in one stroke, the way you split kindling. There is a nick in the deck plate under it where the blade went on.\nNo ice did this. Nobody aboard owns a blade like that; I have been through every man's kit, and the cook's, twice.\nI told the captain. She went very quiet. Then she went aft, down to the engine decks, and took the old hand key with her.
+note cargooffice Cargo office | Cargo office chest: large storage plans, the manifest, the hatch's bolt.
+loot waterplant Blueprint_WaterTank*1;Bolt*2;Plastic*4
+prop waterplant loot.refill=0
+loot cranebox Blueprint_Pipe_Water*1;Scrap*3;MetalIngot*1
+prop cranebox loot.refill=0
+loot galley Blueprint_ElectricPurifier*1;CircuitBoard*1;Plastic*3
+prop galley loot.refill=0
+loot messsafe TradeToken*6;MetalIngot*3;CopperIngot*2
+prop messsafe loot.refill=0
+loot cargooffice Blueprint_Storage_Large*1;Plank*8;Nail*12
+prop cargooffice loot.refill=0
+
+prop rampzone zone.id=ramp
+prop rampzone zone.radius=5
+prop rampzone zone.message=The ramp of packed ice up to her side. Somebody cut steps in it, long ago.
+prop cranezone zone.id=crane
+prop cranezone zone.radius=5
+prop cranezone zone.message=The crane on the ice. The zipline hums behind you.
+prop foredeck zone.id=foredeck
+prop foredeck zone.radius=3
+prop foredeck zone.message=The open foredeck. At the mast's foot the aerial lead hangs loose, cut clean.
+prop hatchzone obj.name=hatchzone
+prop hatchzone zone.id=hatch
+prop hatchzone zone.radius=2
+prop hatchzone zone.message=The cargo hatch: under it, black water and the smell of oil. The Whale's stern is down there.
+prop hatchzone beh.hidden=1
+prop cargooffice on.open=message||Under the cargo chest: the hatch's bolt - but the hatch is frozen shut under a crust of ice. Something heavy could break it: the old dock crane on Crane Ridge.
+
+prop messpad obj.name=messpad
+prop messpad beh.use=Type the mess safe's code
+prop messpad lock.code=4127
+prop messpad on.use=sound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The keypad beeps and the mess safe's bolt slides back.\nsignal||messcode\ngive||story:messcode*1
+prop messpad else.use=message||The safe wants the captain's code. Her log is on the mess table.
+prop messsafe obj.name=messsafe
+prop messsafe if.open=signal|messcode
+prop messsafe else.open=message||The safe is locked. The keypad beside it wants a code.
+
+quest title=Boarding the Whale
+quest intro=A ship's bow on a ridge of ice. Make for the bow and climb the ramp to her side.
+step reach|ramp|1|Make for the ship's bow; climb the ice ramp up to the Whale's side
+step read|Iron Whale: crew roster|1|Read the crew roster by the gangway
+step blueprint|Blueprint_WaterTank|1|Take the water tank's plans from the water plant
+step read|Captain's log, day 1|1|Read the captain's log in the mess above
+step open|Mess safe|1|Open the mess safe (the code is in the log)
+step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier's plans from the galley
+step read|Aerial lead, cut|1|The radio is dead. Find the aerial lead at the mast's foot
+step reach|crane|1|Climb the mast and ride the zipline to the crane on the ice
+step blueprint|Blueprint_Pipe_Water|1|Take the water pipe's plans from the crane box
+step blueprint|Blueprint_Storage_Large|1|Take the large storage's plans from the cargo office
+step reach|crane_foot|1|The cargo hatch is frozen shut. Cross the ice to the tall dock crane on Crane Ridge
+step reach|crane_cab|1|Climb the Crane Ridge and the ladder tower to the crane's cab
+step collect|story:hookdrop|1|Pull the hook's lever: drop the hook on the hatch's ice
+step reach|hatch|1|Go down the cargo hatch
+quest done=Under the hatch: black water and the Whale's broken stern. Her captain is down there.
+quest reward=MetalIngot*3;CopperIngot*2;Rope*3
+
+# RESIZE 10-24 retest: the bigger island's generator rocks that floated over slopes (ground check)
+clear at -71.27 0.96 r=1.5 only=TP_BigRock
+clear at -30.24 -61.34 r=1.5 only=TP_BigRock
+
+# (box agent 10-25: generated rocks left hanging over the ground check - cleared)
+clear at 12.68 -55.34 r=1.5 all body only=SmallBoulder2
+save The Iron Whale - Bow

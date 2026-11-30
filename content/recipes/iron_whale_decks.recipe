@@ -1,0 +1,380 @@
+# The Iron Whale - Engine Decks - the sixth island of the library's plan The Frozen Horizon (storyline SL12, chapter 6)
+# The Whale's stern, broken off at the ridge and sunk 15 m: a dark-red hull of three flooded rooms on the seabed (the
+# engine room, the boiler hall, the propeller shaft) under two cabins (the captain's room, the officers' galley), and
+# the stern mast standing up out of the sea with the Whale's wind turbine on it - the only part above water. Air
+# pockets in the boiler hall, the shaft and the captain's room; anglers in the dark. Captain Hedda Brask sits in a cage
+# in her own sealed room, on her rations. Quest "The Engine Decks" (17 steps; DEEP 10-24: the propeller trench and the funnel at the end): the mast, the wind turbine's plans, the
+# boiler hall's air, the captain's log, three anglers, the advanced battery's and the advanced headlight's plans, the
+# shaft's air, the captain's room (the keycard is in the chief engineer's locker), Hedda's account (the plan's
+# done-when, step 10), the electric grill's plans (the galley), the main breaker (the bow's lights come on).
+#
+# Built by the recipe player (CIRecipe iron_whale_decks) through the editor's own operations. Points (metres over the
+# island's own water line; in the world it all lies 15 m lower): the seabed under the hull at 4.8; the lower rooms'
+# floors at 5 (engine room x -6..0, boiler hall x 0..6, shaft x 6..12, all z -4.5..4.5; broken windows on the south
+# side to swim in by); the cabins' floors at 8 (captain's room x -6..0, galley x 0..6); the mast platform at 17
+# (2 m over the sea) on legs on the galley's roof, x 0..6, its ladder from the water at 3 -5.
+include lib_gravity
+include lib_features
+include lib_sea
+include lib_rt
+include lib_ni34
+include lib_frozen
+include lib_areas
+# RESIZE 10-24: Radius 44 -> 85 (Height 6 -> 6), the island grows round the old content, which stays where it was.
+new
+gen Trees=0 Bushes=0 Rocks=0.3 Harvest=0 BeachThings=0
+gen Seed=12601 Radius=85 Height=6 Roughness=0.4 Peaks=2 Shape=0 Style=1 BeachWidth=0.1 Cliffs=0.4 PeakShape=0.4
+gen Water=0.5 SeaRocks=0.3 SeaFinds=0.4 Sunken=0.5 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+elevation -15
+
+# --- DEEP 10-24 (one-hour pass): the seabed round the stern (local heights; the sea is at 15). The propeller trench
+# south-west: the Whale's screw lies 23 m down (local -8) in the dark - a dark hazard (a headlight helps, it is not
+# needed), its locker and an air pocket. The fallen funnel north-east: a rock mound to local 10 and the funnel's
+# ladder tower out of the sea (3 ladders, top 17.3): the last climb. The stokers' cave north-west, a seabed ridge west,
+# a third buried treasure south-east. Built before the hull so the hull's own brushes win near it.
+call fz_dive x=-48 z=-30 d=8 r=12 yaw=0 obj=PropellerBlade al=propeller chest=trenchchest aid=trench_air aal=trenchairz abub=trenchairb cx=5 cz=2 ax=-5 az=-3
+place PropellerBlade propeller2 at -45 -34 h=-7.7 rot=0,20,60 scale=1.8
+prop propeller2 tint.color=#4a4a50
+prop propeller2 tint.amount=0.4
+call fz_hazard x=-48 z=-30 al=trenchdark kind=dark r=11 dmg=1 safe=wears|HeadLight* y=2 msg="Black water - you can hardly see your hands. A headlight would help."
+call fz_zone x=-48 z=-26 al=trenchzone id=prop_trench r=6 y=1.5 msg="The propeller trench. The Whale's screw lies here, one blade snapped off, where it tore free when she broke."
+# the fallen funnel (north-east): its rock, its ladders, the funnel beside them
+call fz_mount x=42 z=42 h=10 r=5
+# (box agent 10-25: the funnel's base hung 5-6 m over the seabed at its edges - the mound's top widened under all of it)
+brush flatten at 45 40.5 r=16 s=20 frames=400 h=10
+brush smooth at 45 40.5 r=21 s=6 frames=60
+brush flatten at 45 40.5 r=16 s=20 frames=500 h=10
+brush auto at 45 40.5 r=22 s=10 frames=25
+# (UT 11-04: its ladders took hold only from under the platform, where the climber stalled: climbed from outside now)
+call fz_tower x=42 z=44 h=10 n=3 ly=180 al=funnelladder chest=funnelchest zal=funnelzone zid=funnel_top msg="The top of the funnel, out of the sea. The way the Whale's smoke went - and the way out."
+place TP_SeleneReactorChimney funnel at 46 41 h=10 centred sit
+prop funnel tint.color=#5a2a24
+prop funnel tint.amount=0.5
+# the stokers' cave (north-west, its mouth north)
+call ar_cave x=-30 z=50 h=3 yaw=0 al=stokercave chest=stokerchest
+place Note_Paper stokertally at -29.2 55.4 h=3.5 drop yaw=200
+call fz_zone x=-30 z=55 al=stokerzone id=stokers_cave r=3 y=1.4 msg="A cave in the seabed: coal sacks, a kettle, a stoker's tally. The stokers used it before the Whale sank onto it."
+# the seabed ridge (west) and a third treasure (south-east)
+call ar_ridge x1=-70 z1=0 x2=-55 z2=30 h=10 top=6 r=8
+call treasure x=60 z=-40 r=12 n=1 seed=12801
+
+# --- Terrain: the hull's bed at 4.8 on the ridge -------------------------------------------------------------------
+brush flatten at 3 0 r=14 s=20 frames=300 h=4.8
+brush flatten at 5.6 35.6 r=4 s=8 frames=40
+origin
+clear at 5.6 35.6 r=5
+clear at 3 0 r=12
+
+# --- The lower deck at 5 m: the engine room, the boiler hall, the shaft (one hull, doors between) -------------------
+push at 0 0 h=5
+call rt_storey a=whalehull f1=RT_WallWindowBroken r2=RT_WallDoor1
+place "VG_DecorationPrefabBase_Engine Variant" - at -3.5 0.5 y=0.1 sit yaw=90
+place UT_JumpPuzzle_LiftMechanism_Lever mainbreaker at -5.6 3 y=0.1 sit yaw=90
+place Loot_Chest enginestore at -1.2 3.5 y=0.1 sit yaw=180
+place "Pickup_Landmark_Scrap 2_OceanBottom" - at -5 -3 y=0.1 sit
+pop
+push at 6 0 h=5
+call rt_storey a=whalehull l1=none l2=none l3=none f2=RT_WallWindowBroken r2=RT_WallDoor1
+place UT_Generator01 - at -5 3.2 y=0.1 sit yaw=180
+place Loot_Chest chiefslocker at -1.2 3.5 y=0.1 sit yaw=180
+place Note_Paper captainslog40 at -3.8 3.4 y=0.1 drop yaw=20
+place Placeable_Lantern_Metal - at -2.5 3.8 y=0.1 drop
+pop
+call airpocket x=3 z=-0.5 id=boiler_hall al=boilerair bub=boilerbub r=2.5 msg="The boiler hall. Air under the boilers' hood - breathe."
+push at 12 0 h=5
+call rt_storey a=whalehull l1=none l2=none l3=none r2=RT_WallWindowBroken
+place RT_Floor whalehull at 0 4.5 y=3
+place RT_PillarThick - at -3 0 y=1 rot=0,0,90 sy=0.9
+place Loot_Chest shaftbox at -1.5 3.5 y=0.1 sit yaw=180
+place "Pickup_Landmark_Iron 1" - at -4.8 -3.4 y=0.1 sit
+place "Pickup_Landmark_Iron 2" - at -1.2 -3.4 y=0.1 sit
+pop
+call airpocket x=9 z=2 id=shaft al=shaftair bub=shaftbub r=2.2 msg="The shaft tunnel. A pocket of air up against the deckhead."
+place Zone_Atmosphere hulldark at 6 0 h=6.5
+place Creature_AnglerFish anglers at -3 0 h=6.5
+place Zone_Trigger anglerzone at 3 -0.5 ground y=1.6
+prop anglerzone zone.id=engine_room
+prop anglerzone zone.radius=3
+
+# --- The cabins at 8 m: the captain's room (sealed, a keycard door) and the officers' galley -------------------------
+push at 0 0 h=8
+call rt_storey a=whalehull f2=none
+place RT_Floor whalehull at 0 4.5 y=3
+place PlantationDoor captdoor at -1.5 -4.5 y=0.05 sit yaw=0
+place Survivor_Cage heddacage at -4.2 2.4 y=0.1 sit yaw=135
+place Note_Paper heddasaccount at -2.6 3.6 y=0.1 drop yaw=200
+place Loot_Chest captvault at -1.1 3.5 y=0.1 sit yaw=180
+place Placeable_Lantern_Metal deckslights at -5.4 -3.8 y=0.1 drop
+pop
+call airpocket x=-3 z=0 id=captains_room al=captair bub=captbub r=2.5 msg="The captain's room - dry air, stale and cold. Someone has been breathing it."
+push at 6 0 h=8
+call rt_storey a=whalehull l1=none l2=none l3=none f1=RT_WallWindowBroken
+place RT_Floor whalehull at 0 4.5 y=3
+place Placeable_CookingStand_Food_One - at -4.8 3.6 y=0.1 sit yaw=180
+place Loot_Chest galley at -1.2 3.5 y=0.1 sit yaw=180
+# REDO 10-24: the officers' safe - the Bow's mess code (4127) opens it too [optional]
+place Loot_Chest officersafe at -5.4 1.2 y=0.1 sit yaw=90
+# (box agent 10-25: 0.1 m into the wall - moved 0.12 m off it)
+place RT_PowerBox galleypad at -5.83 0 y=1.2 yaw=90
+# story pass 10-24: the radio corner - the chopped cable (the hatchet still in it) and Officer Sund at the switch
+place Placeable_Chair_Basic - at -3.4 -3.4 y=0.1 sit yaw=200
+place UT_ElectricCable01 radiocable at -1.6 -3.6 y=0.1 sit yaw=90
+place Note_Paper sundnote at -3.4 -2.5 y=0.1 drop yaw=160
+place Note_Paper cablenote at -1.6 -2.7 y=0.1 drop yaw=30
+place Zone_Trigger radiozone at -2.5 -3 y=1
+pop
+prop whalehull tint.color=#5a2a22
+prop whalehull tint.amount=0.55
+
+# --- The stern mast: a platform 2 m over the sea on the galley's roof, the wind turbine, the ladder from the water ----
+push at 6 0 h=17
+call rt_storey f1=none f2=none b1=none b2=none l1=none l2=none l3=none r1=none r2=none r3=none
+call rt_railing y=0 fm=none
+call rt_legs d=6
+place Placeable_WindTurbine - at -3 3 y=0 scale=1.5
+place Loot_Chest mastbox at -1.2 -3 sit yaw=0
+place Zone_Trigger mastzone at -3 0 y=1
+place Placeable_Lantern_Metal deckslights at -5.5 -4 drop
+place Placeable_Lantern_Metal deckslights at -0.5 -4 drop
+pop
+call ladders x=3 z=-5 h=12.16 n=2 yaw=180
+# (the ladders' pillars carried on down to the galley's roof under them: hung 7.2 m over it they read "floating" - z32 11-21)
+place Block_Pillar_Wood - at 3 -4.8 h=9.74
+place Block_Pillar_Wood - at 3 -4.8 h=7.32
+place Block_Pillar_Wood - at 3 -4.8 h=4.9
+
+# --- The seabed: a reef round the stern, scrap and iron ore spilled from the hull ------------------------------------
+scatter VP_CoralDigitate01 5 at -14 10 r=5 seed=12611 wet free=1
+scatter VP_CoralBulb04 4 at -14 10 r=5 seed=12612 wet free=1
+scatter SeaVine3_klump 5 at 20 -10 r=6 seed=12613 wet free=1
+scatter VP_CoralDigitate01 3 at 20 -10 r=4 seed=12614 wet free=1
+scatter "Pickup_Landmark_Scrap 1_OceanBottom" 3 at 3 -12 r=6 seed=12615 free=1
+scatter "Pickup_Landmark_Iron 3" 3 at 18 6 r=6 seed=12616 free=1
+scatter "Pickup_Landmark_Copper 1" 2 at -12 -10 r=6 seed=12617 free=1
+call shallows x=0 z=0 r=85 deep=5 n=1 seed=12620
+
+# --- DISCOVERIES 10-24 (optional, no quest needs them): diver's cache + slate + air pocket; TP_SnowVehicle01 + chest; hatch with a chest; buried treasure; viewpoint ---
+place "Box Small" dcampbox at 5.6 35.6 ground sit
+place Note_Paper dnote at 5.6 35.6 ground y=1.6 drop yaw=30
+place Loot_ChestSmall dcamp at 7.6 37.1 ground sit yaw=37
+call airpocket x=3.1 z=33.6 id=iron_whale_decks_dair al=dairzone bub=dairbub r=2.5 msg="Air trapped in a diver's bell-tent. Breathe."
+note dnote Diver's slate | A SLATE TIED TO A BOX - B. EKLUND, SHIP'S DIVER\n\nCold. Too cold for long dives. I tried singing to keep warm and a seal came to listen, which was flattering, and then left, which was honest.\nThere is air in the rooms only - under the boilers' hood, up in the shaft tunnel, in the captain's cabin. Nowhere else. Count your strokes and get out at the first shiver.\nThe captain is still in there. She knocks on the hull at seven every morning, three short and one long, so we know she is alive. I knock back with a spanner.\nIf this slate is still here, I went in after her and did not come out. Leave a lamp on the mast for me anyway.
+note dcamp Diver's cache | A diver's spare kit, wired shut against the current.
+loot dcamp Rope*2;Glass*3;Plastic*4
+prop dcamp loot.refill=0
+place TP_SnowVehicle01 dvan at -6.1 -38.5 ground yaw=157
+prop dvan tint.color=#8a9aa6
+prop dvan tint.amount=0.5
+place Loot_ChestSmall dwreckchest at -10.1 -35.5 ground sit yaw=97
+note dwreckchest Frozen chest | Frozen to the runner: wool, rope, a tin of nails.
+loot dwreckchest Wool*3;Rope*2;Nail*8
+prop dwreckchest loot.refill=0
+call hatchcache x=38.5 z=-6.1 r=15 seed=12691 alias=dhatch chest=dhatchchest items=MetalIngot*2;Wool*3;Bolt*2
+call vinecache x=-6.1 z=-38.5 r=15 seed=12693 chest=dvinechest vines=dvines items=Rope*3;Wool*2;Bolt*3
+call treasure x=-38.5 z=6.1 r=15 n=1 seed=12692
+prop treasure12692 treasure.loot=TitaniumOre*2;MetalOre*2
+# REDO 10-24 TREASURE2: a second buried treasure on the far side for the detector + shovel
+call treasure x=30.8 z=-4.9 r=12 n=1 seed=12742
+prop treasure12742 treasure.loot=TitaniumOre*1;MetalOre*2;TradeToken*2
+place Zone_Trigger dview at 33.4 20.1 ground y=1.5
+prop dview zone.id=iron_whale_decks_view
+prop dview zone.radius=7
+prop dview zone.repeat=never
+prop dview zone.message=The stern lies on the seabed below, dark red, its rooms full of water and silence.
+
+
+# --- DEEP 10-24: the propeller trench, the funnel, the stokers' cave ---
+note trenchchest Propeller locker | The shaft crew's locker, thrown clear: spanners, a lamp, grease.
+loot trenchchest MetalIngot*2;CopperIngot*2;TitaniumOre*1
+note funnelchest Funnel locker | The fireman's locker inside the funnel's lip: dry and untouched.
+loot funnelchest MetalIngot*3;Bolt*3;TradeToken*2
+note stokertally Stoker's tally | STOKER'S TALLY - O. BERG, LEADING STOKER\n\nCoal in: forty sacks. Coal out: thirty-eight. The two good sacks are in the cave, and the Chief does not know, and if the Chief is reading this, hello, Chief, it was the cook.\nWe fed her day and night when the ice came. She drank coal like a sailor drinks on shore leave and she still could not shove the ridge.\nThe stern will go. Every stoker knows the sound a hull makes before it lets go, a long groan like a cow in a cold barn. I heard it twice last night.\nIf she ever goes down, do not swim for the hatches - they jam. Go up the funnel. The funnel always stands. It is the only honest thing on a ship.
+note stokerchest Stokers' stash | Under the coal sacks: a kettle, tins, a flask.
+loot stokerchest Scrap*3;Rope*2;Raw_GenericMeat*2
+prop stokerchest loot.refill=0
+prop treasure12801 treasure.loot=TitaniumOre*1;CopperOre*2;MetalOre*2
+
+# --- Settings, story items, notes, behaviours, quest -----------------------------------------------------------------
+# the generator's rocks that floated over the slope (ground check, 2026-10-23)
+clear at -8.2 -10.57 r=1.5 only=TP_BigRock
+clear at -9.41 29.56 r=1.5 only=TP_BigRock
+clear at 6.38 -15.34 r=1.5 only=TP_BigRock
+
+info title=The Iron Whale - Engine Decks
+info author=Custom Islands
+info description=The Whale's stern, broken off and sunk at the ridge: flooded engine rooms, a boiler hall and a shaft tunnel with air under their deckheads, anglers in the dark - and the stern mast standing out of the sea, a wind turbine on it. The captain is still aboard. The sixth island of The Frozen Horizon.
+island on.arrive=message||A mast standing out of the sea, a turbine on it turning slowly. Under you, deep down, the Whale's stern - and a lamp in one of her ports.
+
+story fuse|A breaker fuse|Placeable_Lantern_Metal|A heavy ceramic fuse from the Whale's spares, three of them sit in the main breaker.
+story galleycode|The officers' safe code|Placeable_Lantern_Metal|The mess code opened the officers' safe too.
+story breaker|The main breaker|Placeable_Lantern_Metal|The Whale's main breaker, thrown: her lights burn again from stern to bow.
+story heddakey|Hedda's cage key|Placeable_Lantern_Metal|The key to the cage in the captain's room, from her strongbox.
+
+note captainslog40 Captain's log, day 40 | THE IRON WHALE - CAPTAIN'S LOG\n\nDay 40. The stern went in the night - she broke at the ridge like a biscuit. The crew went forward over the ice to the bow. I stayed: the charts are here, and the vault's bearings with them, and the hand key, and Ylva.\nLunde shouted at me through the hatch for an hour. He has a good voice for shouting. I told him a captain stays with the part of her ship that still has a radio.\nI've locked myself in my room. There is air, and rations for a while. The keycard is in the chief's locker - whoever comes, come. Bring something hot. Bring anything at all.\n\n- H. Brask
+note heddasaccount Hedda Brask's account | (written small, on the back of a chart)\n\nThe flotilla city went quiet first. Saga Drift - nine ships lashed together, the best radio on the white sea. One day: nothing. Then the Steamvent band, then the relay. The Coldhold said keep silent, and everyone did.\nI did not. Ylva and I tapped short bursts on the hand key - a few seconds, never on the hour - so the vault could not fix us. If you heard a woman reading the ice on the air, that was me. I sent those fragments. I would send them again.\nThe courier came aboard that week. I gave him my last coffee. Two nights later the aerial was cut and the stern cable chopped through.\nGo to Saga Drift, 900. Find out who gave the order.\n\n- Hedda Brask, master of the Iron Whale
+note enginestore Engine store | Engine room store: the advanced battery's plans, cells packed in wax.
+note chiefslocker Chief engineer's locker | Chief's locker: headlight plans, spanners, the captain's keycard on a lanyard.
+note shaftbox Shaft box | Bolted to the shaft wall: stern gland tools, iron for patches.
+note galley Officers' galley | Officers' galley: the grill's plans. Taped inside: SAFE = SAME AS THE MESS.
+note officersafe Officers' safe | The officers' safe: their pay, a spare cell, copper wire.
+note sundnote The radio officer | (on a signal pad, in pencil, by the switch) - Y. SUND, RADIO OFFICER\n\nDay 39. The bow's aerial was cut on the 31st and the stern cable chopped the same night, so I am working the hand key into the stern mast's wire, which is held on with a bootlace and prayer. The captain taps; I keep the battery warm inside my coat. It is the most romantic thing I have ever done with a battery.\nThe hull groans every hour now. The stokers say that means she will go soon. Stokers say a lot of things.\nIf she goes, I will hold this switch down until the last burst is out. Somebody on 900 might still be listening. Somebody on the ice might hear the captain and come.\nTell my sister the cards are in my bunk. All forty-one.
+note cablenote Radio cable, chopped | CHIEF'S TAG, TIED TO THE CABLE - M. DAHL, CHIEF ENGINEER\n\nFound like this the night of the 31st, by the light of my pipe. The stern's radio cable chopped through in two blows, and the hatchet still in it - left behind in a hurry, like a man who heard my boots on the ladder.\nIt is not one of ours. Our axes are red and stamped WHALE. This one is old and loved, its handle carved like a dog's head, ears back, worn smooth by somebody's thumb.\nI have not pulled it out. The captain says leave it, so whoever owns it knows we have seen it.\nThe order to keep silent came on Saga Drift's band, on 900. If you want to know who is behind this, start there.
+prop radiozone zone.id=radio_corner
+prop radiozone zone.radius=2.5
+prop radiozone zone.repeat=never
+prop radiozone zone.message=The radio corner. Officer Sund sits at the switch, her hand still on it, long dead. Beside her, a hatchet in the cable.
+loot officersafe TradeToken*5;Battery*1;CopperIngot*3;Bolt*2
+prop officersafe loot.refill=0
+prop officersafe obj.name=officersafe
+prop officersafe if.open=signal|galleycode
+prop officersafe else.open=message||The officers' safe is locked. The keypad beside it wants a code - the same as the mess, says the card.
+prop galleypad obj.name=galleypad
+prop galleypad beh.use=Type the officers' safe code
+prop galleypad lock.code=4127
+prop galleypad on.use=sound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The keypad beeps. The officers' safe opens.\nsignal||galleycode\ngive||story:galleycode*1
+prop galleypad else.use=message||Four digits. The card in the galley locker says: same as the mess.
+note mastbox Mast box | The mast's box, iced over: the wind turbine's plans.
+loot enginestore Blueprint_BatteryAdvanced*1;story:fuse*1;Battery*1;CopperIngot*2
+prop enginestore loot.refill=0
+loot chiefslocker Blueprint_HeadLight_Advanced*1;story:raft-Tangaroa_KeyCard*1;story:fuse*1;Bolt*3
+prop chiefslocker loot.refill=0
+loot shaftbox story:fuse*1;MetalIngot*3;Scrap*4;Hinge*2
+prop shaftbox loot.refill=0
+loot galley Blueprint_ElectricGrill*1;Raw_GenericMeat*2;Bucket*1
+prop galley loot.refill=0
+loot mastbox Blueprint_WindTurbine*1;CircuitBoard*1;Rope*2
+prop mastbox loot.refill=0
+loot captvault story:heddakey*1;TradeToken*4;MetalIngot*2
+prop captvault loot.refill=0
+prop captvault note.title=Captain's room
+prop captvault beh.hidden=1
+
+prop mastzone zone.id=stern_mast
+prop mastzone zone.radius=4
+prop mastzone zone.message=The stern mast. Below you, green-black, the Whale's stern on the ridge.
+prop hulldark atmo.fog=#05090c
+prop hulldark atmo.fogAmount=0.6
+prop hulldark atmo.light=#1a2a30
+prop hulldark atmo.lightAmount=0.5
+prop hulldark atmo.particles=mist
+prop hulldark zone.radius=14
+prop anglers creature.count=3
+prop anglers creature.respawn=0
+prop anglers creature.zone=engine_room
+
+prop captdoor obj.name=captdoor
+prop captdoor on.use=hide|\nshow|captvault\nmessage||The reader blinks green. The captain's door swings in - air, a lamp, a cage.
+prop heddacage obj.name=heddacage
+prop heddacage survivor.name=Hedda
+prop heddacage survivor.id=frozen_hedda
+prop heddacage survivor.key=heddakey
+prop heddacage survivor.signal=heddafree
+prop heddacage survivor.line=I locked myself in against the anglers and threw the key in my strongbox. Foolish. Thank you. Read what I wrote - Saga Drift first.
+prop mainbreaker obj.name=mainbreaker
+prop mainbreaker beh.use=Throw the main breaker
+prop mainbreaker if.use=quest|14\n!signal|power\ntake|story:fuse|3
+prop mainbreaker else.use=message||The breaker is dead - three fuse holders, all empty. The spares were split up: engine store, chief's locker, shaft box.
+prop mainbreaker on.use=message||A thump through the whole hull - and far off, up on the ridge, the bow's lamps come on one by one.\nsignal||power\ngive||story:breaker*1\nshow|deckslights
+prop deckslights beh.hidden=1
+
+# --- JUMP COURSE iw (U22, 10-24): a kz-style hop course of floor slabs on its own flattened pad -----------------
+# Every gap and rise is within the U22 jump limits (reach_audit/jumps.py checks them). A fall lands on the pad.
+# JUMP iw pad=16.5 at=42 -60
+# (box agent 10-25: the course stood on the seabed 12 m under the sea (the sea is at 15 here) - raised 14 m onto a reef islet)
+push at 42 -60
+clear at 0 0 r=17 all
+brush flatten at 0 0 r=14 s=20 frames=300 h=16.50
+brush smooth at 0 0 r=18 s=4 frames=40
+brush flatten at 0 0 r=12 s=20 frames=300 h=16.50
+brush auto at 0 0 r=18 s=10 frames=25
+clear at 0 0 r=18
+place Block_Foundation_Tier3 jpiw at 0.10 5.64 h=17.10
+place Block_Foundation_Tier3 jpiw at 2.92 5.64 h=17.60
+place Block_Foundation_Tier3 jpiw at 5.93 5.64 h=18.00
+place Block_Foundation_Tier3 jpiw at 5.93 3.03 h=18.90
+place Block_Foundation_Tier3 jpiw at 5.93 -1.21 h=19.40 sx=0.3 sz=3
+place Block_Foundation_Tier3 jpiw at 5.93 -5.64 h=20.20
+place Block_Foundation_Tier3 jpiw at 3.02 -5.64 h=21.10
+place Block_Foundation_Tier3 jpiw at 0.40 -5.64 h=20.10
+place Block_Foundation_Tier3 jpiw at -2.41 -5.64 h=21.05
+place Block_Foundation_Tier3 jpiw at -5.12 -5.64 h=22.00
+place Block_Foundation_Tier3 jpiw at -5.12 -2.02 h=22.90 sx=2 sz=2
+# JUMP from 11
+place Block_Foundation_Tier3 jpiw at 1.30 -2.02 h=23.20 sx=2 sz=2
+place Block_Foundation_Tier3 jpiw at 1.30 3.21 h=23.50
+# JUMP end
+# (10-25: each slab stands on one solid column - a stretched foundation of its own footprint, from 0.6 m under the pad flush up to the slab)
+place Block_Foundation_Tier3 jppiw at 2.92 5.64 h=16.918 sy=1.493
+place Block_Foundation_Tier3 jppiw at 5.93 5.64 h=17.318 sy=2.079
+place Block_Foundation_Tier3 jppiw at 5.93 3.03 h=18.218 sy=3.399
+place Block_Foundation_Tier3 jppiw at 5.93 -1.21 h=18.718 sy=4.132 sx=0.3 sz=3
+place Block_Foundation_Tier3 jppiw at 5.93 -5.64 h=19.518 sy=5.305
+place Block_Foundation_Tier3 jppiw at 3.02 -5.64 h=20.418 sy=6.625
+place Block_Foundation_Tier3 jppiw at 0.40 -5.64 h=19.418 sy=5.158
+place Block_Foundation_Tier3 jppiw at -2.41 -5.64 h=20.368 sy=6.551
+place Block_Foundation_Tier3 jppiw at -5.12 -5.64 h=21.318 sy=7.944
+place Block_Foundation_Tier3 jppiw at -5.12 -2.02 h=22.218 sy=9.264 sx=2 sz=2
+place Block_Foundation_Tier3 jppiw at 1.30 -2.02 h=22.518 sy=9.704 sx=2 sz=2
+place Block_Foundation_Tier3 jppiw at 1.30 3.21 h=22.818 sy=10.144
+prop jpiw tint.color=#6f7378
+prop jpiw tint.amount=0.35
+prop jppiw tint.color=#6f7378
+prop jppiw tint.amount=0.35
+place Loot_Chest jciw at -5.12 -2.02 h=22.90 sit yaw=0
+note jciw Deck crew perch | The whale's deck crew practised boarding jumps on these slabs.
+loot jciw MetalIngot*2;Rope*3;Plank*4
+prop jciw loot.refill=0
+place Loot_ChestSmall jbiw at 1.30 3.21 h=23.50 sit yaw=0
+note jbiw Boarding prize | The crew's prize for the two long jumps - and a tip: something is buried at the foot of the course.
+loot jbiw CopperIngot*2;Glass*2
+prop jbiw loot.refill=0
+place Zone_Trigger jyiw at 1.30 3.21 h=24.50
+prop jyiw zone.id=jump_iw_finale
+prop jyiw zone.radius=1.8
+prop jyiw zone.repeat=never
+prop jyiw zone.message=From the prize slab you spot a patch of turned earth at the course's foot. A metal detector would know.
+call treasure x=0 z=11 r=3 n=1 seed=12951
+prop treasure12951 treasure.loot=TitaniumOre*1;MetalOre*2;CopperOre*2
+pop
+# --- end of jump course iw ---
+
+quest title=The Engine Decks
+quest intro=A mast out of the sea, a stern on the seabed. Climb to the mast's platform.
+step reach|stern_mast|1|Climb the stern mast sticking out of the sea
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine's plans from the mast box
+step reach|boiler_hall|1|Dive into the stern and find the air in the boiler hall
+step read|Captain's log, day 40|1|Read the captain's log
+step kill|Angler fish|3|Deal with the three anglers in the engine room
+step blueprint|Blueprint_BatteryAdvanced|1|Take the advanced battery's plans from the engine store
+step blueprint|Blueprint_HeadLight_Advanced|1|Take the advanced headlight's plans from the chief engineer's locker
+step reach|shaft|1|Swim on into the shaft tunnel's air
+step open|Captain's room|1|Open the captain's room with the chief's keycard
+step read|Hedda Brask's account|1|Read Hedda Brask's account
+step read|The radio officer|1|Find the radio officer at her switch, next door in the officers' galley
+step read|Radio cable, chopped|1|Look at the chopped radio cable beside her
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill's plans from the officers' galley
+step collect|story:fuse|3|Find the three breaker fuses (engine store, chief's locker, shaft box)
+step collect|story:breaker|1|Throw the main breaker in the engine room
+step reach|prop_trench|1|With the lights on, dive into the dark trench beside the stern to the Whale's propeller
+step reach|funnel_top|1|Climb the fallen funnel, the ladder tower out of the sea, to leave the stern
+quest done=The Whale's lights burn again. Hedda says: Saga Drift, 900 - the flotilla city went quiet first.
+quest reward=MetalIngot*3;CopperIngot*2;Battery*1
+
+prop captvault obj.name=captvault
+prop deckslights obj.name=deckslights
+# RESIZE 10-24 retest: the bigger island's generator rocks that floated over slopes (ground check)
+clear at 32.91 -21.96 r=1.5 only=TP_BigRock
+clear at 26.32 -11.11 r=1.5 only=TP_BigRock
+clear at 15.86 19.32 r=1.5 only=TP_BigRock
+clear at -18.41 26.49 r=1.5 only=TP_BigRock
+clear at 31.22 -1.43 r=1.5 only=TP_BigRock
+clear at 4.69 25.80 r=1.5 only=TP_BigRock
+clear at 16.46 -13.99 r=1.5 only=TP_BigRock
+clear at 11.46 9.63 r=1.5 only=TP_BigRock
+clear at 8.04 -26.25 r=1.5 only=TP_BigRock
+clear at 23.50 -21.47 r=1.5 only=TP_BigRock
+clear at -9.92 16.93 r=1.5 only=TP_BigRock
+clear at 12.77 -21.00 r=1.5 only=TP_BigRock
+
+save The Iron Whale - Engine Decks

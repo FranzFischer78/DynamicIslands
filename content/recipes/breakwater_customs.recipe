@@ -1,0 +1,360 @@
+# Breakwater Customs - the first island of the library's plan The City That Never Sank (SL13, Highwater, chapter 1)
+# A low sandy key at the edge of Highwater, the city that lives on the top floors of a drowned metropolis. From its
+# shore a breakwater of concrete slabs on drowned-tower legs runs out to the customs house - a tower's top storey
+# standing out of the sea - and a boom of lashed foundations closes the channel beside it. On the key: the Harbor
+# Authority's watch tower with its spotlight and aerial, palms, the weigh station on the breakwater. Far off on the
+# horizon the city's tallest towers stand out of the sea. Quest "The Rumour Is True" (16 steps): the customs house, the
+# Authority's entry rules, the receiver's plans (the radio desk), the antenna's plans (the watch tower's locker), a
+# trader's permit (weigh your cargo, then stamp the permit), Dobbs's complaint at the boom post, the bonded yard's maze, a friend's tip.
+#
+# Built by the recipe player (CIRecipe breakwater_customs) through the editor's own operations. Points (metres over
+# the sea): the key 0 0 (r about 40) levelled at 2 round 10 -6; the breakwater slabs at 1 m, x -3..3, z -50.5..-32.5;
+# the customs house x -3..3, z -59.5..-50.5 (floor 1, door on the breakwater side, roof 4); the watch tower x 12..18,
+# z -10.5..-1.5 (floor 2); the boom along z -52 from x -34 to -6; the skyline out at -80 140.
+include lib_features
+include lib_sea
+include lib_rt
+include lib_huts
+include lib_highwater
+include lib_areas
+include lib_caves
+# RESIZE 10-24: Radius 40 -> 85 (Height 4 -> 4), the old content moved 0 -24.8 as one frame (push) so its sea side stays at the coast; the island grows behind it.
+# DEEP 10-24: Lantern Crag (climb, dive, signal box) - replaced 10-24 (story pass) by the Bonded Yard, a maze of seized-goods walls.
+# STORY 10-24: voices - Councillor Aldous Crane (the rules, his loop on 500), Nell the night clerk, Osric the old keeper,
+# Wilmer Dobbs's complaint No. 211, and 'a friend' (Ines Marlowe, revealed on Lowstreet). Nell's note starts the tin tram
+# (the little six-forty) and Crane's weighing of things (the Piles' twist).
+new
+gen Trees=0.28 Bushes=0.28 Rocks=0.43 Harvest=0.24 BeachThings=0.3
+gen Seed=13101 Radius=85 Height=4 Roughness=0.25 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.1 BeachWidth=0.8
+gen Water=0.5 SeaRocks=0.3 SeaFinds=0.4 Sunken=0.2 Hostiles=0 Friendly=0.2 SeaLife=0.3
+generate
+push at 0 -24.8
+
+# --- Terrain: the key, levelled for the watch tower; grass sparse (0.1) -----------------------------------------------
+brush flatten at 12 -6 r=10 s=20 frames=300 h=2
+brush grass at 0 0 r=14 s=3 frames=20
+pop
+# --- STORY 10-24 terrain: the template's crag, trail and dive basin are gone (the bonded yard's pad is in its block below)
+brush flatten at -34.1 18.9 r=5 s=8 frames=40
+origin
+clear at -34.1 18.9 r=6
+push at 0 -24.8
+clear at 12 -6 r=9
+clear from 0 -30 to 0 -62 r=6
+# (11-19 cn4: the sand stood 1.5 m over the first slab and 0.6 m over the second - a ramp down from the beach,
+#  then flat sand just under the slabs; the watch tower's floor a hair under the ground)
+brush flatten at 0 -29 r=4 s=20 frames=60 h=1.8
+brush flatten from 0 -34 to 0 -50 r=4 s=20 frames=200 h=0.6
+brush flatten at 15 -6 r=4 s=20 frames=60 h=1.95
+
+# --- The breakwater: two concrete slabs on drowned-tower legs from the shore out to the customs house -----------------
+push at 3 -37 h=1
+call hw_roof d=12 a=concrete bm=none fm=none
+pop
+push at 3 -46 h=1
+call hw_roof d=12 a=concrete bm=none fm=none
+place "Table Office" - at -4.6 0 y=0.05 sit yaw=90
+place RT_Clipboard permitstamp at -4.6 0 y=0.85 drop yaw=90
+place UT_HookRoom_Weight02 weighscale at -1.6 1.5 y=0.05 sit
+place Note_Sign weighsign at -5.4 2.4 y=0.05 sit yaw=180
+pop
+
+# --- The customs house: a drowned tower's top storey, its door on the breakwater side, the radio desk ----------------
+push at 3 -55 h=1
+call hw_penthouse d=12 a=concrete f1=RT_Wall1 f2=RT_Wall1 b1=RT_Wall1 b2=RT_WallDoor1
+place "Table Office" - at -4.5 -3 y=0.1 sit yaw=180
+place RT_CommRadio - at -4.5 -3 y=0.9 drop yaw=180
+place Note_Paper cranewelcome at -3.6 -3.1 y=0.9 drop yaw=160
+place Loot_Chest radiodesk at -1.3 -3.4 y=0.1 sit
+place Note_Board entryrules at -5.9 1.5 y=1.2 yaw=90
+place Placeable_Lantern_Metal - at -3 0 y=0.1 drop
+place Zone_Trigger customszone at -3 2 y=0.1
+place RT_Spotlight - at -0.6 -4 y=3.05 sit yaw=200
+place Placeable_Flag_01 - at -5.5 -4 y=3.05 sit
+pop
+
+# --- The boom: Raft's foundations lashed in a line across the channel, a post at each end ---------------------------
+line Block_Foundation from -34 -52 to -6 -52 step=1.5 h=0.35
+place RT_Pillar - at -35.5 -52 ground sy=0.8
+place RT_Pillar boompost at -4.5 -52 ground sy=0.8
+place Note_Paper dobbs211 at -4.5 -52 h=0.5 drop yaw=30
+
+# --- The Authority's watch tower on the key: a storey with its locker, the spotlight and aerial on its roof ----------
+push at 18 -6 h=2
+call rt_storey a=concrete f1=RT_WallDoor1 r2=RT_WallWindow1 l2=RT_WallWindow1
+place RT_Floor concrete at 0 4.5 y=3
+call rt_railing y=3
+place Loot_Chest towerlocker at -1.2 3.5 y=0.1 sit yaw=180
+place "Table Office" - at -4.8 3 y=0.1 sit yaw=180
+place RT_Spotlight - at -3 0 y=3.05 sit yaw=160
+place Antenna_pole - at -5 3.5 y=3.05 sit
+pop
+place Note_Sign towersign at 10.5 -12 ground sit yaw=200
+
+# --- Highwater on the horizon; palms and coconuts, the shore's finds, two reefs -------------------------------------
+call hw_skyline x=-80 z=140 a=skyline
+scatter "Pickup_Landmark_Tree_Palm 1" 3 at -8 6 r=20 seed=13102 free=3
+scatter "Pickup_Landmark_Tree_Palm 3" 2 at 8 14 r=12 seed=13103 free=3
+scatter Pickup_Landmark_BerryBush 2 at -14 -6 r=10 seed=13104 free=2
+call shallows x=0 z=24.8 r=119 deep=5 n=2 seed=13105
+call hw_reef x=-22 z=-40 r=5 seed=13106
+call hw_reef x=26 z=-30 r=5 seed=13110
+pop
+
+# --- DISCOVERIES 10-24 (optional, no quest needs them): camp + note; Van_2 + chest; hatch with a chest; buried treasure; viewpoint ---
+place campfire_1 - at -34.1 18.9 ground sit
+place Balboa_DecorationPrefabBase_SimpleTent - at -31.1 20.9 ground sit yaw=177
+place "Box Small" - at -36.1 21.4 ground sit
+place Note_Paper dnote at -36.1 21.4 ground y=1.6 drop yaw=20
+note dnote Squatter's note | Moved out of the tower when the water reached the thirtieth floor. My mother cried. I didn't - I'd carried our things down thirty flights of stairs to a boat, and there was nothing left in me to cry with.\n\nIt's quieter out here. No Union men, no Authority men, nobody weighing my fish. The gulls are the only council, and they vote with their feet.\n\nThe city lights still come on at dusk, out on the towers. Nobody knows who pays for them. I like to think somebody keeps a switch on on purpose, so people out here know the city is still there.
+place Van_2 dvan at 34.1 -18.9 ground yaw=297
+prop dvan tint.color=#5a5048
+prop dvan tint.amount=0.5
+place Loot_ChestSmall dwreckchest at 30.1 -15.9 ground sit yaw=237
+note dwreckchest Salvage chest | A salvager's chest: copper, bolts and a coil of rope.
+loot dwreckchest CopperIngot*2;Bolt*2;Rope*2
+prop dwreckchest loot.refill=0
+call hatchcache x=18.9 z=34.1 r=4 seed=13191 alias=dhatch chest=dhatchchest items=MetalIngot*2;CopperIngot*2;Bolt*3
+call treasure x=-36.4 z=-14 r=6 n=1 seed=13192
+prop treasure13192 treasure.loot=CopperOre*3;TitaniumOre*1
+place Zone_Trigger dview at -1.7 8.8 ground
+prop dview zone.id=breakwater_customs_view
+prop dview zone.radius=7
+prop dview zone.repeat=never
+prop dview zone.message=From here the drowned city's roofs go on to the horizon, and Highwater's lights come on one by one.
+
+# --- Areas (10-24: every story island has places all over it and its quest crosses it): Signal Hill and its lookout in the north,
+# the keeper's ruined house in the east, the wreckers' cave in the west shore, the smugglers' boat the Authority seized
+call ar_ridge x1=-22 z1=56 x2=24 z2=63 h=9 top=7 r=9
+call ar_plants_hill x=1 z=60 r=30 seed=13111
+call hw_zone x=1 z=60 al=signalhill id=signal_hill r=7 msg="The top of Signal Hill. Below, the breakwater; all around, the roofs of the drowned city - and on the horizon, Highwater's towers with lights in them."
+call ar_ruin x=54 z=30 h=3 yaw=0 al=keeperhouse
+call hw_note x=56.5 z=25.5 yaw=20 al=keeperlog
+call ar_plants_hill x=60 z=44 r=12 seed=13121
+call ar_cave x=-62 z=24 h=3 yaw=0 al=wreckcave chest=wreckcavechest
+call hw_zone x=-62 z=38 al=wreckcavezone id=wreckers_cave r=4 msg="A cave in the shore rocks. Lamps were hung at its mouth once - wreckers' lamps, to pull boats onto the rocks."
+call hw_wreck x=-64 z=-22 h=2 yaw=80 obj=BoatStranded al=seizedboat crate=seizedcrate r=11
+call ar_plants_hill x=-40 z=50 r=14 seed=13131
+
+# --- STORY 10-24 (the user: own layout per island, no repeated climb-dive-machine template): the Bonded Yard, a maze
+# of seized-goods walls east of the key (8 x 8 cells of 3 m, x 51..75, z -20..4, its gate on the west at z -9.5); the
+# night clerk's lamps mark some of the true turns; its heart (61.5 -0.5) holds the seized-goods strongbox, Nell's last
+# note and the friend's tip; secrets in two dead ends (a buried find, a smuggler's stash); the sunk boat off the south
+# shore stays as an optional dive
+brush flatten at 63 -8 r=17 s=20 frames=300 h=2.5
+clear at 63 -8 r=17
+line Block_Wall_Tier3 from 51 -20 to 75 -20 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 51 4 to 75 4 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 75 -20 to 75 4 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 51 -20 to 51 -11 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 51 -8 to 51 4 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 54 -11 to 54 -5 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 54 1 to 54 4 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 57 -17 to 57 -14 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 57 -11 to 57 -8 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 57 -5 to 57 -2 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 60 -20 to 60 -17 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 60 -8 to 60 -5 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 60 -2 to 60 1 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 63 -17 to 63 -11 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 63 -5 to 63 -2 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 63 1 to 63 4 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 66 -14 to 66 -5 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 66 -2 to 66 1 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 69 -11 to 69 -5 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 72 -14 to 72 -11 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 72 -5 to 72 -2 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 54 -17 to 57 -17 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 63 -17 to 72 -17 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 57 -14 to 63 -14 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 69 -14 to 72 -14 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 57 -11 to 63 -11 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 69 -11 to 72 -11 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 54 -8 to 57 -8 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 60 -8 to 66 -8 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 72 -8 to 75 -8 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 57 -5 to 60 -5 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 69 -5 to 72 -5 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 51 -2 to 57 -2 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 60 -2 to 72 -2 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 57 1 to 60 1 step=1.5 y=-0.15
+line Block_Wall_Tier3 from 69 1 to 75 1 step=1.5 y=-0.15
+place Note_Sign bw_yardsign at 49.8 -11.6 ground sit yaw=270
+place Placeable_Lantern_Metal - at 52.5 -9.5 ground sit
+place Placeable_Lantern_Metal - at 55.5 -3.5 ground sit
+place Placeable_Lantern_Metal - at 64.5 -9.5 ground sit
+place Placeable_Lantern_Metal - at 73.5 -15.5 ground sit
+place Placeable_Lantern_Metal - at 70.5 -6.5 ground sit
+place Placeable_Lantern_Metal - at 67.5 -0.5 ground sit
+place Placeable_Lantern_Metal - at 61.5 0.6 ground sit
+call hw_zone x=61.5 z=-0.5 al=bw_heartz id=bw_heart r=1.6 msg="The heart of the bonded yard. A lamp, a chair, a strongbox with its lid up."
+place Loot_Chest bw_strongbox at 61.5 -1.6 ground sit
+place PlasticChair_01 - at 62.6 0.4 ground sit yaw=200
+place Note_Paper bw_clerknote at 60.6 0.6 ground y=0.1 drop yaw=20
+place Note_Paper smugglertip at 61.5 -1.6 ground y=1.1 drop yaw=40
+place "Crate_Big_01" - at 47 -15 ground sit yaw=10
+place "Crate_Big_02" - at 47.5 -4 ground sit yaw=80
+place "Crate_Big_01" - at 63 -23.5 ground sit yaw=35
+call treasure x=73.5 z=2.5 r=12 n=1 seed=13178 kind=0
+prop treasure13178 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
+place Loot_ChestSmall bw_ledge at 52.5 2.5 ground sit yaw=90
+note bw_ledge Smuggler's stash | Wedged behind a pallet in a dead end - a smuggler's stash nobody came back for.
+loot bw_ledge Rope*2;Bolt*2;Scrap*2
+prop bw_ledge loot.refill=0
+place Creature_Goat bw_goats at 32.68 -0.99 ground
+prop bw_goats creature.count=2
+place RT_PlasticBoat bw_sunkboat at 40 -70 ground sit yaw=35
+prop bw_sunkboat tint.color=#5a5048
+prop bw_sunkboat tint.amount=0.45
+place Loot_Crate bw_boatcrate at 39 -76 ground sit yaw=10
+prop bw_boatcrate loot.refill=0
+loot bw_boatcrate Plastic*3;Scrap*2;MetalIngot*1
+call hw_reef x=25 z=-67 r=3 seed=13186
+note bw_yardsign Bonded yard notice | HARBOR AUTHORITY - BONDED YARD\nSeized goods, held pending sale.\n\nThe yard is laid out as a maze on purpose, by order of the Council, so that thieves lose themselves in it and are found in the morning, weighed, and fined.\n\nClerks carry the yard plan. Clerks do not lend the yard plan.\n\nTrespassers will be weighed.\n\n(Scratched into the paint underneath, small and neat: I hang a lamp at the turns I trust. Not at all of them. Nobody gets everything for free in this city - N.)
+note bw_strongbox Seized goods strongbox | The seized-goods strongbox, its lid up: whatever the Authority took off the last boats in.
+loot bw_strongbox CopperIngot*2;Bolt*3;TradeToken*2
+prop bw_strongbox loot.refill=0
+note bw_clerknote Clerk's last shift | Six years I was night clerk in this yard, and tonight is my last shift. Tomorrow they send me up to the Crown, to count water instead of crates.\n\nI am leaving the strongbox open. Everything in it was taken off people who were only trying to keep their children's water clean. Filters, mostly. Filters, and one tin tram with a clockwork key - the little six-forty, painted blue - which I gave back to the girl it belonged to. I would do it again.\n\nCouncillor Crane came to the yard once. He did not look at the crates. He stood with his hand flat on the concrete and listened to it, the way a doctor listens to a chest. Then he asked me what the yard weighed. All of it. I said I didn't know. He wrote a number down anyway, and underlined it twice.\n\n- Nell Abernethy, night clerk
+
+# --- Settings, story items, notes, behaviours, quest ------------------------------------------------------------------
+info title=Breakwater Customs
+info author=Custom Islands
+info description=The edge of Highwater, the city on the drowned towers: a breakwater out to a customs house on a tower's top storey, a boom across the channel and the Harbor Authority's watch tower. The first island of The City That Never Sank.
+island on.arrive=message||A breakwater runs out to a building standing in the sea - the top floor of a tower, the rest of it drowned. Beyond it, on the horizon, more towers. The rumour is true.
+
+story weighed|Cargo weighed|Note_Paper|Your cargo, weighed and chalked on the Authority's board.
+story permit|Trader's permit|Note_Paper|A Harbor Authority trader's permit, stamped. Highwater's markets are open to you.
+
+prop concrete tint.color=#9a9a94
+prop concrete tint.amount=0.35
+prop skyline tint.color=#7a8088
+prop skyline tint.amount=0.4
+
+prop weighscale obj.name=weighscale
+prop weighscale beh.use=Weigh your cargo
+prop weighscale if.use=!signal|weighed
+prop weighscale on.use=signal||weighed\ngive||story:weighed*1\nmessage||The beam tips and settles. A clerk's hand has chalked the numbers on the board for years; you chalk your own.
+prop weighscale else.use=message||Your cargo is weighed already.
+prop permitstamp obj.name=permitstamp
+prop permitstamp beh.use=Stamp a trader's permit
+prop permitstamp if.use=signal|weighed\n!signal|permit
+prop permitstamp on.use=signal||permit\ngive||story:permit*1\nsound||event:/raft/radar/lever\nmessage||THUMP. HARBOR AUTHORITY - TRADER - ADMITTED. Under the stamp, the last line in the clerks' ledger: NIGHT CLERK N. ABERNETHY - REASSIGNED TO THE CROWN.
+prop permitstamp else.use=message||No permit without a weighed cargo - the rules say so. Or you have one already.
+
+note entryrules Authority entry rules | HARBOR AUTHORITY - ENTRY RULES\n\n1. Every vessel is weighed. Every cargo is chalked.\n2. Every trader carries a stamped permit.\n3. Water is the Authority's. Filters are the Authority's.\n4. The boom opens at dawn and closes at dusk.\n5. No one sails past Pumpcrown.\n\nThese rules are not cruelty. They are arithmetic. A city standing on drowned towers can carry so many people, so much cargo, so much want - and not one pound more. I have done the sums. Somebody has to.\n\nWelcome to Highwater. Keep to the rules and the city keeps you dry.\n\n- Councillor Aldous Crane, for the Harbor Council
+note weighsign Weigh station | WEIGH STATION\n\nAll cargo on the scale. All numbers on the board.\nThen the permit desk.
+note towersign Watch tower | AUTHORITY WATCH TOWER\nNo entry. The aerial is for official traffic.\n\n(The door is not locked. The guard left for the city a long time ago.)
+note smugglertip A friend's tip | Folded small, in a hurry, tucked under the strongbox lid -\n\nYou got through Nell's yard. Good. Then you can get through a city.\n\nForget the Authority's prices. The bazaar sells what the Authority says doesn't exist: filters, real ones, the kind the Council says nobody makes any more. Raft Row, on band six hundred. Look for the pedlar with the green awning, and don't tell him your permit number.\n\nI can't give you my name yet. Somebody in this city reads every letter that comes past the breakwater, and I would like to go on breathing. I'll leave you notes where I can.\n\n- a friend
+note cranewelcome Councillor Crane's welcome | TRANSCRIPT - the loop on band five hundred, typed out by the duty clerk because she was sick of hearing it.\n\n'This is Councillor Aldous Crane. If you can hear me, you have found Highwater, and Highwater has found you. You will have heard that the city sank. It did not. It will not, while I sit on the Council. Stop at the breakwater. Let the clerks weigh you. Every pound that comes into this city, I must answer for.'\n\n(In pencil, in the margin: He recorded it nine years ago. He says 'every pound' in exactly the same voice every time. I have started saying it along with him. If anyone hears me doing it, I will deny it. - N.)
+note dobbs211 Complaint No. 211 | To the Harbor Council, Water Committee.\nCOMPLAINT No. 211\n\nSirs,\nThe boom squeaks. I reported the boom squeaking in Complaints 87, 140 and 198. It is the third post from the shore end. It squeaks on the ebb tide, in B-flat, and it can be heard at Pumpcrown, which is eleven miles away, which should not be possible, and yet.\n\nI am a pump foreman. I do not maintain booms. But I am the one who cannot sleep.\n\nI enclose a small tin of grease. Please give it to whoever maintains the boom. If nobody maintains the boom, please keep the tin, and think about that.\n\nYours, as ever, in hope,\nWilmer Dobbs, Foreman, Pumpcrown Works\n\n(Nailed to the post. The tin of grease is nailed up beside it.)
+note radiodesk Radio desk | The customs radio desk: the receiver's plans in a drawer, a log of ships turned away.
+note towerlocker Watch tower locker | The watch tower's locker: the aerial's plans, a coil of wire, a cold thermos.
+loot radiodesk Blueprint_Reciever*1;Blueprint_HeadLight*1;CircuitBoard*1;Coconut*2
+prop radiodesk loot.refill=0
+loot towerlocker Blueprint_Antenna*1;Blueprint_Recycler*1;CopperIngot*2;Rope*2
+prop towerlocker loot.refill=0
+
+prop customszone zone.id=customs_house
+prop customszone zone.radius=3
+prop customszone zone.message=The customs house. A radio desk, a board of rules, the sea at every window.
+
+note keeperlog Keeper's log | LIGHTKEEPER'S LOG - the last page\n\nThey took the light off me in the spring. A customs house is cheaper than a lighthouse, Councillor Crane said, and shook my hand as if he was doing me a kindness. Thirty-one years I kept that lamp.\n\nNow the clerks wave boats in to be weighed, and wave the smugglers round the back for a fee. I watch from my porch. Their lamps go into the wreckers' cave in the shore rocks every new moon. I don't blame them. A filter costs a week's catch in the city. The boy two doors down went half blind from the brown water last summer.\n\nWhat the Authority catches goes into the bonded yard behind the hills - walls in a maze, so nobody steals it back. Nell the night clerk knows the way through. Nell knows everything, and tells half.\n\n- Osric Pell, keeper (retired, against his will)
+note wreckcavechest Wreckers' chest | The wreckers' chest: lamp oil, rope, and a dozen stamped permits with no names on them.
+loot wreckcavechest Rope*3;Nail*8;Scrap*3;CopperIngot*1
+prop wreckcavechest loot.refill=0
+note seizedcrate Seized boat's hold | SEIZED BY THE HARBOR AUTHORITY - pending sale.\nThe hold: smuggled glass, plastic sheeting and a crate of nails the Authority forgot to sell.
+loot seizedcrate Glass*3;Plastic*4;Nail*10
+quest title=The Rumour Is True
+quest intro=A city that never sank, the sailors say. Go into the customs house at the end of the breakwater.
+step reach|customs_house|1|Go into the customs house, the tower top at the end of the breakwater
+step read|Authority entry rules|1|Read the Authority's entry rules
+step read|Councillor Crane's welcome|1|Read the transcript of the Councillor's loop by the radio
+step blueprint|Blueprint_Reciever|1|Take the receiver's and head light's plans from the radio desk
+step blueprint|Blueprint_HeadLight|1|Take the head light's plans from the radio desk too
+step blueprint|Blueprint_Antenna|1|Take the antenna's and recycler's plans from the watch tower's locker
+step blueprint|Blueprint_Recycler|1|Take the recycler's plans from the watch tower's locker too
+step collect|story:permit|1|Weigh your cargo on the scale, then stamp a permit at the desk (both on the breakwater)
+step read|Complaint No. 211|1|Read the complaint nailed to the boom post
+step reach|signal_hill|1|Climb Signal Hill, the big hill behind the shore
+step read|Keeper's log|1|Read the lightkeeper's log in his ruined house on the hill by the shore
+step reach|wreckers_cave|1|Find the wreckers' cave in the shore rocks, with lamps at its mouth
+step open|Seized boat's hold|1|Open the crate in the stranded boat the Authority seized, on the shore
+step read|Bonded yard notice|1|Read the notice at the gate of the bonded yard, the maze of walls
+step reach|bw_heart|1|Find your way through the bonded yard's maze to its heart
+step open|Seized goods strongbox|1|Open the seized-goods strongbox
+step read|Clerk's last shift|1|Read the night clerk's last note
+step read|A friend's tip|1|Read the folded note under the strongbox lid
+quest done=The bazaar sells what the Authority says doesn't exist. Raft Row Bazaar - band 600.
+quest reward=Coconut*3;Rope*2
+
+# --- 10-25: the open sand filled - hills where nothing stands, a ruin on the biggest, a wreck, plants over all
+# (plan.py from the built island: every hill at least 8 m clear of anything the recipe placed; frame = the land centre)
+origin
+# hill 1: 40 m across, 15 m over the sea
+brush flatten at -46 -50 r=20 s=20 frames=600 h=5.2
+brush flatten at -46 -50 r=14.4 s=20 frames=600 h=9.8
+brush flatten at -46 -50 r=9.0 s=20 frames=600 h=13.5
+brush flatten at -46 -50 r=6 s=20 frames=500 h=15
+brush smooth at -46 -50 r=23.0 s=5 frames=70
+brush flatten at -46 -50 r=6 s=20 frames=400 h=15
+brush auto at -46 -50 r=24.0 s=10 frames=25
+clear at -46 -50 r=23
+# hill 2: 36 m across, 14 m over the sea
+brush flatten at 54 -48 r=18 s=20 frames=600 h=4.9
+brush flatten at 54 -48 r=13.0 s=20 frames=600 h=9.1
+brush flatten at 54 -48 r=8.1 s=20 frames=600 h=12.6
+brush flatten at 54 -48 r=6 s=20 frames=500 h=14
+brush smooth at 54 -48 r=20.7 s=5 frames=70
+brush flatten at 54 -48 r=6 s=20 frames=400 h=14
+brush auto at 54 -48 r=21.6 s=10 frames=25
+clear at 54 -48 r=21
+# hill 3: 28 m across, 10 m over the sea
+brush flatten at 48 56 r=14 s=20 frames=600 h=3.5
+brush flatten at 48 56 r=10.1 s=20 frames=600 h=6.5
+brush flatten at 48 56 r=6.3 s=20 frames=600 h=9.0
+brush flatten at 48 56 r=6 s=20 frames=500 h=10
+brush smooth at 48 56 r=16.1 s=5 frames=70
+brush flatten at 48 56 r=6 s=20 frames=400 h=10
+brush auto at 48 56 r=16.8 s=10 frames=25
+clear at 48 56 r=17
+# a ruin on hill 1: someone lived up here before the water rose
+call ar_ruin x=-46 z=-50 h=15 yaw=60 w=3 d=2 al=fillbcruin
+# a plane wreck on the open sand, a crate by its door
+call ar_plane x=-8 z=32 h=2.9 yaw=300 al=fillbcplane crate=fillbcplanecrate
+call ar_plants_hill x=-46 z=-50 r=20 seed=5100
+call ar_plants_hill x=54 z=-48 r=18 seed=5110
+call ar_plants_hill x=48 z=56 r=14 seed=5120
+call ar_plants_hill x=30 z=62 r=12 seed=5130
+call ar_plants_hill x=-26 z=50 r=12 seed=5140
+call ar_plants_hill x=-22 z=74 r=12 seed=5150
+call ar_plants_hill x=14 z=80 r=12 seed=5160
+call ar_plants_hill x=-62 z=0 r=12 seed=5170
+call ar_plants_hill x=-22 z=0 r=12 seed=5180
+call ar_plants_hill x=24 z=-56 r=12 seed=5190
+call ar_plants_hill x=18 z=14 r=12 seed=5200
+call ar_plants_hill x=-80 z=18 r=12 seed=5210
+call ar_plants_hill x=70 z=42 r=12 seed=5220
+
+# (hill rocks that stood off a steep slope, CIGroundIslands 10-25)
+clear at 53.16 53.76 r=1.2 only=SmallBoulder4 all
+# --- 11-11 (w04): the wreckers' cave in the shore rocks - optional ---------------------------------------------------
+# The keeper's log names it: a dug tunnel (the Dig brush) from the waterline at hill 2's south foot (started up the
+# slope, its mouth ring stood as a lip over the beach), climbing 10 deg in under the summit to a dry room: the smugglers' store, contraband in a chest. No quest step needs it.
+# cavecheck: 6 m and more from the quest's things; the bonded yard (z -20 up) and the watch tower stay clear of it.
+origin
+clear at 53 -64 r=3.5 only=(?i)boulder|rock|tree|bush|plant|palm
+call kit_dig x=53 z=-65 yaw=0 len=13 flat=0 r=1.75 slope=10 room=1 roomr=2.5 roomlen=4 dirt=0 mush=0 stone=2 vines=0 titanium=0 as=bwsmug
+prop bwsmug cave.rock=plain
+# cavecheck inside bwcontraband
+place Loot_ChestSmall bwcontraband at 53.4 -47.3 h=5.5 drop yaw=200
+prop bwcontraband obj.name=bwcontraband
+prop bwcontraband loot.refill=0
+note bwcontraband Contraband | Crates with the Authority's seal cut off and a tally chalked on the lid:\n\nTWELVE COILS - SOLD AT THE ROW\nFOUR INGOTS - SOLD AT THE ROW\nONE RADIO - KEPT\n\nWhoever ran this cave landed on the beach at new moon and went out to Raft Row Bazaar.
+loot bwcontraband MetalIngot*2;CopperIngot*1;Rope*2;Nail*6
+# (11-13 cavemix, TODO 0f: the world's caves hold rats, a boar, a bear or nothing, so nobody can guess what is inside)
+# a boar in the smugglers' room (r=2.5, 4 m; floor ~3.5-4.4), the tunnel behind it the way out; no quest step here
+# cavecheck inside bwboar
+place Creature_Boar bwboar at 53 -50.8 h=4.0
+prop bwboar creature.count=1
+prop bwboar creature.respawn=0
+save Breakwater Customs

@@ -1,0 +1,340 @@
+# Glacier Station - a very large island of the library (ice)
+# A snowy island at the edge of a glacier: a research station dark since its reactor failed. The station village of
+# Moontown domes on the east shore, a radio mast; Temperance's weather station as the observatory on the glacier
+# peak, its cabin up a ladder; the glacier's crevasse, where the Polar Bear Queen has her den;
+# and in a basin in the north, the reactor's twin chimneys over a dead core. Quest "The Long Night" (20 steps): the village,
+# the station log, the tool crate and its fuse, the domes, the radio mast, the reactor basin and its dead controls, the
+# observatory, its sign and locker (the second fuse), the crevasse's head and its end, the Queen, Petrov's frozen crate
+# (the third fuse), the reactor restarted, its vault, the chimneys breathing. (The two "pages" steps count notes read -
+# a chest's note is read as it opens - and the controls' two journal pages: 3 before the first try, 8 before the restart.)
+# DEEP 10-25 (deep pass, The Long Voyage): Radius 115 kept. New: the station's pump house, slid into the sea 14 m down
+# north-east of the domes (an air pocket, the engineer Hanne Lund's note), and an ice cave on the peak's south flank
+# (the radio operator Mira Sato's diary), both on the quest; a buried treasure below the cave. Their chests carry no
+# note, so the pages counts stay exact: 3 -> 4 and 7 -> 9. Quest 20 -> 24 steps.
+# (Temperance's ice ravine piece is a slab of its snowfield - it only works sunk into ground as high as its top, so the
+# crevasse is cut into the plateau instead.)
+#
+# Built by the recipe player (CIRecipe glacier_station) through the editor's own operations.
+include lib_sea
+include lib_features
+include lib_areas
+include lib_highwater
+include lib_caves
+new
+# (nature: snowy: a few pines and snow drifts over Raft's near-bare Temperance - Raft's islands as the generator's Like Raft has them, CIGenLikeRaft)
+gen Trees=0.08 Bushes=0.15 Rocks=0.25 Harvest=0.05 BeachThings=0.3
+gen Seed=6021 Radius=115 Height=34 Roughness=0.5 Peaks=2 Shape=0 Style=1 BeachWidth=0.4 Cliffs=0.4 PeakShape=0.5
+gen SeaFloor=0 Shelf=0.4 Seabed=1
+# (sea: Raft's finds and corals as dense as around Raft's islands - Like Raft 0.5 - the review, 2026-10-03)
+gen Water=0.2 SeaRocks=0.6 SeaFinds=0.5 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+
+# --- Terrain: the peak's top levelled for the observatory, its south flank eased; the village's terrace on the east
+# shore; the reactor basin in the north; the west plateau where the glacier's ice ravine lies -------------------------
+brush flatten at -12 -6 r=8 s=20 frames=40
+brush smooth from -12 -20 to -12 -50 r=9 s=20 frames=60
+brush flatten at 75 -10 r=18 s=20 frames=50
+brush lower at 15 55 r=16 s=20 frames=4
+brush flatten at 15 55 r=12 s=20 frames=40
+brush flatten from -80 -40 to -80 20 r=12 s=20 frames=60
+# the glacier's crevasse: a cleft down through the west plateau, shallow where it starts in the east, deepest (still
+# above the sea) at the Queen's den in the west
+for i 0 10
+brush lower at {-72-24*$i/10} {8-46*$i/10} r=6 s=20 frames={1+floor($i/2)}
+next
+brush flatten at -96 -38 r=6 s=20 frames=30
+brush smooth from -74 4 to -94 -34 r=5 s=20 frames=60
+# (its banks raised into ice ridges on both sides)
+brush raise from -66.7 5.2 to -90.7 -40.8 r=4 s=20 frames=30
+brush raise from -77.3 10.8 to -101.3 -35.2 r=4 s=20 frames=30
+brush rock from -72 8 to -96 -38 r=5 s=10 frames=40
+# --- DEEP 10-25 terrain (under the sea as it was: the land's centre stays put): the pump house's hole (-14 m); the ice
+# cave's pad comes with its macro (on the south flank, below its own ground)
+call hw_basin x=110 z=50 r=12 h=-14
+origin
+
+# --- Trails through the pines: the village to the peak (up its eased south flank), the peak to the crevasse, the
+# village to the reactor basin --------------------------------------------------------------------------------------
+macro trail x1 z1 x2 z2
+clear from $x1 $z1 to $x2 $z2 r=4
+brush sand from $x1 $z1 to $x2 $z2 r=1.6 s=8 frames=20
+end
+call trail 66 -26 60 -30
+call trail 60 -30 40 -30
+call trail 40 -30 20 -30
+call trail 20 -30 10 -30
+call trail 10 -30 0 -40
+call trail 0 -40 -10 -40
+call trail -10 -40 -10 -20
+call trail -10 -20 -10 -12
+brush smooth from 22 -30 to -2 -41 r=6 s=20 frames=60
+brush smooth from -10 -42 to -10 -16 r=5 s=20 frames=50
+call trail -10 -30 -40 -20
+call trail -40 -20 -60 0
+call trail -60 0 -70 8
+call trail 72 -2 70 10
+call trail 70 10 60 30
+call trail 60 30 40 45
+call trail 40 45 25 50
+clear at 12 54 r=18
+
+# --- The observatory on the peak: Temperance's weather station, its foot on the levelled top -------------------------
+clear at -12 -6 r=12
+place TP_WeatherStation observatoryhut at -12 -6 centred h=22.5
+place TP_Moontown_TarpCrate02 - at -4 -12 ground sit yaw=30
+place Loot_Crate obslocker at -6 -13 ground sit yaw=200
+place Note_Sign obssign at -9 -15 ground yaw=190
+place Zone_Trigger observatory at -10 -12 y=1.5
+place TP_SnowDrift01 - at -18 -14 ground sit yaw=40
+place TP_SnowDrift02 - at -2 -4 ground sit
+
+# --- The station village on the east shore: domes (dark until the reactor runs), crates and barrels, the radio mast, the station log -------
+clear at 75 -10 r=22
+place TP_Igloo_Large_1 dome at 81 -1 centred sit yaw=200
+place TP_Igloo_Medium_1 - at 90 14 centred sit yaw=150
+place TP_Igloo_Small_1 - at 89 -26 centred sit yaw=-30
+place TP_TelephoneAntenna mast at 60 12 centred sit
+place Note_Board stationlog at 70 -12 ground yaw=80
+place Loot_Crate toolcrate at 72.5 -17 ground sit yaw=10
+place TP_Moontown_TarpCrate03 - at 68 -4 ground sit yaw=15
+place TP_Moontown_SealedCrate03 - at 74 -20 ground sit yaw=-20
+place TP_Moontown_Barrel01 - at 66.5 -14 ground sit
+place TP_Moontown_Barrel03 - at 67.2 -15 ground sit
+place TP_Moontown_Barrel04 - at 66.4 -15.8 ground sit
+place Placeable_Lantern_Metal - at 70.6 -12.4 ground sit
+place Zone_Trigger village at 72 -10 y=1.5
+# (between the domes on the village's north side, and at the radio mast: quest steps)
+place Zone_Trigger domes at 86 12 y=1.5
+place Zone_Trigger mast at 62 14 y=1.5
+
+# --- The glacier's crevasse: ice pillars along its floor, a snow crag closing its west end - the Polar Bear Queen's den --
+clear from -72 8 to -96 -38 r=10
+place TP_IcePillar04_Snow - at -79.5 -1 ground sit yaw=20
+place TP_IcePillar04_Snow - at -78.2 -10 ground sit
+place TP_IcePillar04_Snow - at -88.8 -17 ground sit yaw=70
+# (at the den floor's west edge, its back in the crevasse wall: at -100 -33 it stood up the wall, set down at its foot and
+# its top 0.45 m under the slope above, CIGroundIslands)
+place TP_IcePillar01 - at -99 -37 ground sit yaw=40
+place TP_IcePillar02 - at -89 -42 ground sit yaw=10
+place TP_BigRock02 - at -104 -44 ground sit scale=0.6 yaw=30
+place TP_SnowDrift01 - at -94 -42 ground sit yaw=10
+place TP_SnowDrift02 - at -98 -35 ground sit
+place Creature_PolarBear queen at -94 -36 ground
+place Loot_Crate frozencrate at -97 -40 ground sit yaw=60
+place Zone_Trigger ravine at -90 -32 y=1.5
+# (the crevasse's shallow east head, where the trail from the peak ends: a quest step)
+place Zone_Trigger crevassehead at -70 8 y=1.5
+# ice pillars along the shore
+place TP_IcePillar01 - at -96 -48 ground sit
+place TP_IcePillar02 - at -100 30 ground sit yaw=40
+place TP_IcePillar04_Snow - at -66 -46 ground sit
+place TP_IcePillar01 - at 90 30 ground sit yaw=70
+place TP_IcePillar02 - at 96 -40 ground sit
+
+# --- The reactor basin in the north: the twin chimneys, the dead core's pool, the controls and the vault -------------
+place TP_SeleneReactorChimney chimneys at 10 64 centred sit
+place TP_SeleneReactor_Water_Radiated reactorglow at 10 49 ground
+place TP_SeleneReactorControls controls at 2 47 ground sit yaw=90
+place Loot_ChestLarge reactorvault at 18 47 ground sit yaw=270
+place Zone_Trigger reactor at 10 50 y=2
+place Zone_Sound reactorhum at 10 52 y=3
+# (at the foot of the chimneys, north of the pool: the quest's last step)
+place Zone_Trigger chimneys at 10 57 y=2
+
+# --- 11-12 (w15 prep): the ice cave (plan 15 row: ST ice cave; stone 2, chest). On the coast in the island's empty quarter
+# behind the peak (off every walk line, 50 m and more from the station, the peak's cave and the queen's den): a straight cave
+# (kit_st, the cave tool, size 0.7, hill=1 raises its own knoll over the den, plain rock) from a mouth on a cut shelf near the
+# shore (-62 78), way in yaw 300 (along the shore, out under the knoll - not into the slope: pieces set into rock stay
+# buried), one tunnel 7.3 m, the den ~22 m on (middle ~-77.8 87.2). The station's lost-supplies chest in the den. 11-12 user:
+# mixed cave monsters - a brown bear has holed up in it (the island's polar bear queen stays the quest's).
+# HEIGHTS guessed: the shelf cut level at 2.5 m (the shore there not known: if the natural ground is much higher the shelf is
+# a notch - move the mouth further out), the den floor ~2.5; the bear at 2.8, the chest dropped from 5, the zone 4.
+# 11-17 w15 (CAVE_LESSONS 11-09 Overpass, 11-17 Temperance): a bear in a kit_st room spawns under its floor (cave pieces
+# carry no NavMesh) and kit_st hill=1 leaves pale skin sheets by the mouth; the store is now a knoll (hw_mount, heart
+# -73.7 84.75, b 12) on the shore with a level adit dug in from the shelf (kit_dig from -62 78, way in yaw 300, 3 m flat,
+# 8 m on, the room 11-16 m in at the knoll's heart). The bear waits in the room (creature.zone gs_wake 5 m in).
+brush flatten at -62 78 r=4 s=20 frames=60 h=2.5
+brush smooth at -59 76 r=6 s=6 frames=20
+clear at -62 78 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
+clear at -73.7 84.75 r=15 all only=(?i)boulder|tree|bush|palm|bamboo
+call hw_mount x=-73.7 z=84.75 b=12 h=14
+brush smooth at -79.8 88.25 r=8 s=5 frames=80
+brush auto at -79.8 88.25 r=10 s=10 frames=25
+call kit_dig x=-62 z=78 yaw=300 len=8 flat=3 r=1.75 slope=0 room=1 roomr=3.5 roomlen=5 dirt=0 mush=0 stone=2 vines=0 titanium=0 light=0 as=gsice
+prop gsice cave.rock=plain
+prop gsice tint.color=#d6e4ee
+prop gsice tint.amount=0.35
+place Note_Sign gsicesign at -55 72 ground yaw=300
+note gsicesign (a station marker, half buried) | SUPPLY CACHE 3 - ICE CAVE. Bear seen at the cache 12th. Do not go in alone. - Station
+# cavecheck inside gsbear gsicechest gsicez gswake
+place Creature_Bear gsbear at -74.1 85 h=2.3
+prop gsbear creature.count=1
+prop gsbear creature.respawn=0
+place Zone_Trigger gswake at -66.3 80.5 h=2.2
+prop gswake obj.name=gswake
+prop gswake zone.id=gs_wake
+prop gswake zone.radius=2.5
+prop gsbear creature.zone=gs_wake
+place Loot_ChestSmall gsicechest at -74.7 87 h=4 drop yaw=300
+prop gsicechest obj.name=gsicechest
+prop gsicechest loot.refill=0
+note gsicechest Supply cache 3 | The station's lost supply cache: a battery, tins, a coil of cable and spare filters for the purifier.
+loot gsicechest Battery*1;CopperIngot*2;Plastic*3;Rope*2
+place Zone_Trigger gsicez at -69.8 82.5 h=2.3
+prop gsicez obj.name=gsicez
+prop gsicez zone.id=gs_icecave
+prop gsicez zone.radius=4
+prop gsicez zone.message=An ice cave under the shore knoll. Frost on every wall, a torn tarp over the old supply crates - and claw marks in the ice.
+
+# --- Settings, notes, behaviours, quest ---------------------------------------------------------------------
+# --- Things to gather, as suits the island (the user, 2026-10-05): pines, berries, flowers ----------
+scatter "Pickup_Landmark_Tree_Pine" 6 at 0 0 r=80.5 seed=4270 free=5
+scatter "Pickup_Landmark_BerryBush" 6 at 0 0 r=80.5 seed=4280 free=3
+scatter "Pickup_Landmark_Flower_White" 4 at 0 0 r=80.5 seed=4290 free=3
+scatter "Pickup_Landmark_Flower_Blue" 4 at 0 0 r=80.5 seed=4291 free=3
+# --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
+call shallows r=135 deep=5 n=3
+
+# --- DEEP 10-25: the pump house, slid into the sea north-east of the domes: Hanne Lund's note (its chest has no note) ---
+call hw_sunkhouse x=110 z=50 h=-14 yaw=0 a=pumphouse chest=pumpchest air=pumpair bub=pumpbub dal=pumpdoor
+call hw_zone x=110 z=50 al=pumpzone id=pumphouse r=7 h=1 msg="The station's pump house, 14 m down, its intake pipe still running up the slope towards the shore. Its front room still holds air."
+place Note_Paper hannenote at 110.6 47.8 h=-13.7 drop yaw=20
+loot pumpchest Battery*1;CircuitBoard*1;Wool*3;OxygenBottle*1
+place Creature_PufferFish pumppuffers at 104 58 h=-9
+prop pumppuffers creature.count=2
+call hw_reef x=101 z=46 r=3 seed=32037
+call hw_reef x=118 z=56 r=3 seed=32038
+# --- DEEP 10-25: the ice cave on the peak's south flank: Mira Sato's diary (its chest has no note) -----------------------
+call ar_cave x=-30 z=-64 h=8 yaw=180 al=icerock chest=icebox
+call hw_zone x=-30 z=-69 al=icecavez id=icecave r=4 msg="A cave on the peak, its floor swept clean. A sleeping bag, a radio with its back off, and a mug frozen to the rock."
+place Note_Paper miranote at -28.5 -69.5 h=8.45 drop yaw=0
+loot icebox Wool*3;Rope*2;Battery*1;Jar_Honey*1
+prop icebox loot.refill=0
+call treasure x=-29 z=-93 r=12 n=1 seed=32036 kind=0
+prop treasure32036 treasure.loot=MetalIngot*2;CopperIngot*2;Bolt*3
+
+info title=Glacier Station
+info author=Custom Islands
+info description=A research station at the edge of a glacier, dark since its reactor failed: a pump house sunk off the shore, an ice cave on the peak's flank, cold domes on the shore (they light up when the power is back), an observatory on the peak, a crevasse where the Polar Bear Queen dens, and the reactor's twin chimneys in a basin of snow. Inspired by Raft's Temperance.
+island on.arrive=message||A glacier island: dark domes on the shore, a mast on the peak, two chimneys cold in the snow.
+
+note hannenote Engineer Hanne Lund's note | (Pencil on a pump log, dry in the air pocket)\n\nDay 211. The storm took the reactor, and the cold took the pumps. I came down to shut the intake before the pipes froze solid and split.\n\nThe reactor will not start again on its own. It needs three good fuses in the control column in the basin, and the spares are scattered - one in the tool crate, one at the observatory, and Petrov has the third. Put them in and it will catch. It always catches.\n\nThe ground under this hut has been moving since the storm. I can feel it in my boots. I'll finish the valve and go up.\n\nIf you are reading this down here, I didn't go up fast enough. Fit the fuses anyway.
+note miranote Radio operator Mira Sato's diary | M. SATO, RADIO - GLACIER STATION\n\nDay 214. Moved up to the cave on the peak. It's warmer than the domes now, and the radio works better high up. Nobody answers.\n\nDay 216. Petrov came by with the third fuse in his pocket. He says the shortcut to the reactor is down the big crevasse. I told him the Queen dens in the crevasse. He said she sleeps in the day.\n\nDay 217. He hasn't come back.\n\nDay 220. The observatory still has its fuse. I could carry it down. But two fuses do nothing, and I am not going into that crevasse.\n\nI buried my spare kit below the cave, by the shore, in case the snow takes this place. If you are the one who goes after Petrov, it's yours.
+story fuse|Reactor fuse|quest:Tangaroa_GeneratorPart|A heavy ceramic reactor fuse. The station's reactor takes three.
+note stationlog Station log | GLACIER STATION - LOG\n\nDay 210: The reactor tripped in the storm. Three fuses blew; the spares are scattered - one in the tool crate here, one at the observatory, and Petrov took one into the glacier's crevasse when he went after the dogs.\nDay 214: Petrov hasn't come back. Something huge lives at the bottom of the crevasse - the men call her the Queen.\nDay 220: The long night has started. We're leaving on the supply boat.\n\nTo restart the reactor: three fuses in the control column, in the basin under the twin chimneys.
+note obssign Observatory | GLACIER STATION OBSERVATORY\nWeather and aurora recording. The cabin is up the ladder.\nSpare parts in the locker by the mast.
+note toolcrate Tool crate | The station's tool crate: a reactor fuse in its padded case, and the usual spanners.
+loot toolcrate story:fuse*1;Bolt*4;Nail*8
+prop toolcrate loot.refill=0
+note obslocker Observatory locker | The observatory's spare-parts locker, half buried in snow: a reactor fuse and a battery.
+loot obslocker story:fuse*1;Battery*1
+prop obslocker loot.refill=0
+note frozencrate Frozen crate | Petrov's crate, frozen into the crevasse floor beside the Queen's bed of bones: the third fuse - and his notes on the aurora.
+loot frozencrate story:fuse*1;Wool*4;Leather*3
+prop frozencrate loot.refill=0
+note reactorvault Reactor vault | The reactor vault: the station's emergency stores, sealed until the reactor runs again.
+loot reactorvault Blueprint_ElectricPurifier*1;Battery_Advanced*1;TitaniumIngot*3;Glass*4
+prop reactorvault loot.refill=0
+prop reactorvault if.open=signal|reactor
+prop reactorvault else.open=message||The vault is sealed. It opens when the reactor runs.
+
+prop controls obj.name=controls
+prop controls beh.use=Fit the reactor fuses
+prop controls if.use=quest|4\ntake|story:fuse|3
+prop controls on.use=message||Three fuses click home. Deep under the snow the reactor catches - the pool glows, the chimneys breathe, and up on the shore the domes light one by one.\nshow|reactorglow\nshow|reactorhum\nsignal||reactor\nsound||event:/exploring/obstacles/tangaroa/generator_placepart\njournal|The reactor restarted|Three fuses home. The pool glows, the chimneys breathe, and the domes on the shore are lit again.
+prop controls else.use=message||The control column is dead. Three fuse sockets stand empty.\njournal|The dead reactor|The control column in the basin: three fuse sockets, all empty. The log says one fuse is in the tool crate, one at the observatory, one down the crevasse with Petrov.
+prop reactorglow obj.name=reactorglow
+prop reactorglow beh.hidden=1
+prop reactorhum obj.name=reactorhum
+prop reactorhum beh.hidden=1
+prop reactorhum sound.event=event:/exploring/temperence/generator
+prop reactorhum sound.volume=0.7
+prop reactorhum zone.radius=25
+
+prop village zone.id=village
+prop village zone.radius=12
+prop village zone.message=The station village: dark domes in the snow, a radio mast - and nobody about.
+prop observatory zone.id=observatory
+prop observatory zone.radius=9
+prop observatory zone.message=The observatory on the glacier peak. The whole island lies below - and the reactor's chimneys, cold.
+prop ravine zone.id=ravine
+prop ravine zone.radius=10
+prop ravine zone.message=The crevasse ends in a den of ice. Bones on the floor - and a great white shape rising from them: the Queen!
+prop reactor zone.id=reactor
+prop reactor zone.radius=12
+prop reactor zone.message=The reactor basin: two chimneys, a dead pool, a control column with three empty sockets.
+prop domes zone.id=domes
+prop domes zone.radius=5
+prop domes zone.message=Between the domes: doors drifted shut, a dog's bowl frozen to a step. The windows are dark; nobody is home.
+prop mast zone.id=mast
+prop mast zone.radius=5
+prop mast zone.message=The radio mast, furred with rime. Its set hums faintly - not enough power to call anyone.
+prop crevassehead zone.id=crevassehead
+prop crevassehead zone.radius=5
+prop crevassehead zone.message=The head of the crevasse: a cleft in the ice falling away into the dark. Boot prints going down - none coming back.
+prop chimneys zone.id=chimneys
+prop chimneys zone.radius=5
+prop chimneys zone.message=Warm air rolls down from the twin chimneys. For the first time in months, the station breathes.
+prop queen creature.count=1
+prop queen creature.size=2.4
+prop queen creature.health=8
+prop queen creature.damage=2.5
+prop queen creature.respawn=0
+prop queen creature.zone=ravine
+prop queen tint.color=#e8f0ff
+prop queen tint.amount=0.3
+
+quest title=The Long Night
+quest intro=A research station at the edge of a glacier, dark since its reactor failed. Its igloo village stands on the shore below the radio mast - and something big has been taking the station's dogs.
+step reach|village|1|Make for the radio mast and land at the igloo village below it
+step read|Station log|1|Read the station log on the board by the lantern
+step open|Tool crate|1|Open the station's tool crate beside the log
+step collect|story:fuse|1|Take the spare reactor fuse out of the tool crate
+step reach|domes|1|Look in among the domes at the edge of the village
+step reach|mast|1|Climb to the radio mast above the village
+step reach|pumphouse|1|Dive to the station's pump house, slid into the sea below the domes
+step read|Engineer Hanne Lund's note|1|Breathe in the pump house's front room and read the engineer's note
+step reach|reactor|1|Find the reactor basin under the twin chimneys
+step pages||4|Try the dead control column and note what it needs
+step reach|observatory|1|Climb the glacier peak to the observatory
+step read|Observatory|1|Read the sign at the foot of the observatory's ladder
+step open|Observatory locker|1|Dig the spare-parts crate out of the snow at the observatory's foot
+step collect|story:fuse|2|Take the second fuse from the observatory crate
+step reach|icecave|1|Find the radio operator's ice cave low on the glacier peak
+step read|Radio operator Mira Sato's diary|1|Read the radio operator's diary: where Petrov went
+step reach|crevassehead|1|Follow the trail to the head of the glacier's crevasse, the big cleft in the ice
+step reach|ravine|1|Climb down the crevasse to its end, where Petrov went
+step kill|Polar bear|1|Defeat the Polar Bear Queen in her den of bones
+step open|Frozen crate|1|Break open Petrov's crate, frozen into the crevasse floor
+step collect|story:fuse|3|Carry all three reactor fuses out of the crevasse
+step pages||9|Bring the fuses back to the basin and restart the reactor
+step open|Reactor vault|1|Open the reactor vault, unsealed at last
+step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the reactor vault
+step reach|chimneys|1|Stand under the twin chimneys as they breathe again
+quest done=The reactor hums, the pool glows and the domes are lit: the long night at Glacier Station is over.
+quest reward=CircuitBoard*3;Battery*2;Wool*6
+
+# --- A Raft store by the Moontown domes: the station's stores hut, still trading (Raft's goods, and plans the crew missed) --
+store stationshop at 88 -40 ground
+
+# Buried treasure (one of the story line's last islands): titanium ore on top of Raft's own treasure loot - the metal detector finds it, the shovel digs it
+call treasure x=0 z=0 r=55 n=1 seed=8822
+prop treasure8822 treasure.loot=TitaniumOre*3
+
+# --- Raft's vehicles (VI4, 2026-10-23): parked on open ground, clear of paths and quest objects ---
+place TP_SnowVehicle01 - at 80 -14 ground sit yaw=100
+place TP_SnowVehicle02 - at 79 -18 ground sit yaw=110
+# the generator's rocks that floated over the slope (VI4 ground check, 2026-10-24)
+clear at 7.1 -90.31 r=1.5 only=TP_BigRock
+clear at 9.36 -52.96 r=1.5 only=TP_BigRock
+clear at -2.2 -74.51 r=1.5 only=TP_BigRock
+clear at -77.52 40.83 r=1.5 only=TP_BigRock
+clear at 7.05 13.1 r=1.5 only=TP_BigRock
+clear at -4.01 -77.43 r=1.5 only=TP_BigRock
+clear at -9.68 -89.99 r=1.5 only=TP_BigRock
+clear at -79.31 35.23 r=1.5 only=TP_BigRock
+clear at 26.15 13.43 r=1.5 only=TP_BigRock
+clear at -50.16 -42.91 r=1.5 only=TP_BigRock
+clear at -87.97 17.13 r=1.5 only=TP_BigRock
+
+save Glacier Station

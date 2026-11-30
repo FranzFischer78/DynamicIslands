@@ -1,0 +1,228 @@
+# Rootcellar Deep - an island of the library's plan The Gravity Sea (a sunken island, 25 m under the sea)
+# The Upfall Orchard's other half, left on the seabed on Lift Day: the bottom of the same well, the same farmhouse
+# (built to the same plan as the one in the sky, drowned), its cellar hatch, and the orchard's great roots - dead trees
+# and driftwood laid twisting over the seabed - round a root cave in the east. Coral reefs on the walls, kelp, air
+# pockets from the Institute's bells. Quest "The Other Half" (9 steps): the well bottom, Marta's diary, the apples at
+# the cellar hatch, the cellar's air pocket, the machete plans, the puffer fish in the roots, and Balboa's three
+# blueprints in the root cave cache.
+#
+# Built by the recipe player (CIRecipe rootcellar_deep) through the editor's own operations. Points (metres over the
+# island's own water line; in the world it all lies 25 m lower, under the sea): the floor at 3 m (r 13 round 0 0); the
+# drowned farmhouse x -12..-7.5, z -2..2.5 (as the orchard's); the well bottom at 2 2; the cellar hatch at -5.5 4; the
+# root cave round 12 6.
+include lib_sea
+include lib_huts
+include lib_gravity
+include lib_areas
+include lib_features
+include lib_highwater
+include lib_caves
+# RESIZE 10-25 (box agent, older-storyline deep pass): Radius 30 -> 82: the hill's whole root plate on the seabed; the
+# old farmhouse, well and root cave stay in the middle.
+# DEEP 10-25: the Root Stack - the hill's great taproot stands up from the seabed in the north-west and breaks the
+# surface: its dry crown (4 m over the sea) holds the Institute's pump tower, where the cellar's air comes
+# from. The Kristens' barn lies drowned in the south-east (an air pocket, a secret strongbox); the Institute's van that
+# slid off the quay lies in the west. Voices: Marta Kristen, the pump man Sven Aalto, Halvard (a drowned memo).
+new
+gen Trees=0 Bushes=0 Rocks=0.35 Harvest=0 BeachThings=0
+gen Seed=9531 Radius=82 Height=8 Roughness=0.4 Peaks=1 Shape=0 Style=0 BeachWidth=0.1 Cliffs=0.6 PeakShape=0.5
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+elevation -25
+
+# --- Terrain: the seabed floor at 3 m -------------------------------------------------------------------------------
+brush flatten at 0 0 r=13 s=20 frames=200 h=3
+brush flatten at 12 6 r=6 s=20 frames=60 h=3
+brush flatten at -12 -2 r=6 s=20 frames=200 h=3
+origin
+clear at -9.75 0.25 r=5
+clear at 2 2 r=4
+clear at -5.5 4 r=2.5
+clear at 12 6 r=5
+# --- DEEP 10-25 terrain: the Root Stack (north-west, its crown 29 m over the seabed = 4 m over the sea, base r 26) and
+# the path that winds up it, the barn's floor (south-east), the van's pad (west) -------------------------------------
+call hw_mount x=-30 z=40 b=26 h=29
+call hw_trail x=-30 z=40 b=26 h=29 a0=150 turn=300 n=40 h0=4
+brush flatten at 40 -30 r=9 s=20 frames=300 h=3
+clear at 40 -30 r=10
+
+# --- The drowned farmhouse (the orchard's plan) and the cellar hatch beside it ---------------------------------------
+push at -12 -2 h=3
+call hut w=3 d=3 y=0.1
+place "Box Small" - at 1.2 3.4 y=0.1 sit
+place Note_Paper diary at 1.2 3.4 y=1.7 drop yaw=15
+pop
+place TangaroaHatchRoom_Hatch cellardoor at -5.5 4 ground sit yaw=0
+beside Loot_Chest cellarchest cellardoor d=0.01
+call airpocket x=-4 z=0.5 id=cellar al=cellarair bub=cellarbub r=3 msg="The cellar's air pocket - Marta's bell. Breathe."
+
+# --- The well bottom: the same well, its rope coiled on the seabed; an air pocket by it ------------------------------
+place Well - at 2 2 ground sit
+place "Box Small" ropecoil at 3.6 0.6 ground sit yaw=30
+place Zone_Trigger wellzone at 2 -1.5 ground y=1
+call airpocket x=0 z=-4 id=well_air al=wellair bub=wellbub r=2.5
+
+# --- The orchard's roots: dead trees and driftwood twisting over the seabed to the root cave ------------------------
+place DeadTree1 roots at 5 -4 h=2.9 rot=0,30,82 scale=0.9
+place DeadTree2 roots at 7 3 h=2.9 rot=0,-50,80 scale=1.0
+place DeadTree3 roots at 9 -1 h=2.9 rot=0,110,84 scale=0.9
+# (11-20 CP4) these three lay on their branch tips with the cut root end 2-4 m up in the water (`ground` rests a lying
+# tree on its lowest branch: the ground check's "trunk foot floating", and the pictures showed it): the root end set
+# 0.3 m into the seabed instead, as the first three at h=2.9 on the 3 m floor
+place DeadTree1 roots at 14 1 ground y=-0.3 rot=0,200,80 scale=1.1
+place DeadTree2 roots at 15 10 ground y=-0.3 rot=0,260,82 scale=1.0
+# (11-20 second build) 9 11 is on the cave hill's rise: at -0.3 its root end went all but under, a thin rim of the cut showing
+place DeadTree3 roots at 9 11 ground y=0 rot=0,10,80 scale=1.0
+place DeadTree_TreeStumps_1 - at 4 -1 ground sit
+place DeadTree_TreeStumps_2 - at 11 -3 ground sit
+prop roots tint.color=#4e4136
+prop roots tint.amount=0.6
+place Loot_Chest rootcache at 13 7 ground sit yaw=225
+place Zone_Trigger rootcave at 12 6 ground y=1
+place Creature_PufferFish puffers at 10 5 ground y=2
+place Creature_AnglerFish anglers at 13 8 ground y=2
+call airpocket x=8 z=8 id=root_air al=rootair bub=rootbub r=2.5
+
+# --- Reefs on the walls and the floor, kelp ---------------------------------------------------------------------------
+scatter VP_CoralBulb03 5 at -6 -8 r=3 seed=9541 free=1
+scatter VP_CoralFoliose01 4 at -6 -8 r=3 seed=9542 free=1
+scatter VP_CoralDigitate02 5 at 6 -9 r=3 seed=9543 free=1
+scatter VP_CoralBulb06 4 at 6 -9 r=3 seed=9544 free=1
+scatter VP_CoralFoliose02 5 at -8 9 r=3 seed=9545 free=1
+scatter TinyCoral 6 at -8 9 r=3 seed=9546 free=1
+scatter SeaVine3 30 at 0 0 r=24 seed=9547 free=2
+scatter SeaVine3_klump 10 at 0 0 r=24 seed=9548 free=2
+call shallows x=0 z=0 r=90 deep=8 n=2 seed=9549
+scatter SeaVine3 40 at 0 0 r=70 seed=9550 free=2
+scatter SeaVine3_klump 12 at 10 -20 r=60 seed=9551 free=2
+call hw_reef x=-50 z=-40 r=5 seed=9552
+call hw_reef x=30 z=40 r=5 seed=9553
+call hw_reef x=55 z=5 r=4 seed=9554
+
+# --- DEEP 10-25: the Root Stack's crown - the bell keeper's tower, dry over the sea; his log on the crown -----------
+call hw_zone x=-16.5 z=16.6 al=stackfootz id=stackfoot r=5 msg="The Root Stack: the hill's taproot, standing up off the seabed. Something like a path winds up round it - towards the light."
+call hw_zone x=-30 z=40 al=crownz id=crown r=8 h=1 msg="The crown of the Root Stack - dry rock, 4 m over the sea. Air. And a tower with a bell pump on its deck."
+call hw_mast x=-30 z=40 h0=29 lv=3 a=belltower chest=bellbox top=Placeable_Lantern_Metal
+place Note_Paper svenlog at -34 37 h=29.1 drop yaw=20
+place "Box Small" - at -34.6 36 h=29.05 sit yaw=10
+call treasure x=-25 z=44 r=3 n=1 seed=9555 kind=0
+prop treasure9555 treasure.loot=MetalOre*3;CopperOre*2
+loot bellbox OxygenBottle*1;Rope*3;Bolt*2
+prop bellbox loot.refill=0
+note bellbox Pump man's deck box | The pump man's box on the tower deck: a spare air bottle, rope and the pump's spare bolts.
+# --- The drowned barn (south-east): an air pocket and the Kristens' strongbox, a secret ------------------------------
+call hw_sunkhouse x=40 z=-30 h=3 yaw=-30 a=barn chest=barnchest air=barnair bub=barnbub dal=barndoor
+call hw_zone x=40 z=-30 al=barnz id=barn r=7 h=1 msg="The Kristens' barn, drowned with the cellar. Its front room still holds the bell's air."
+loot barnchest CopperOre*2;Battery*1;Scrap*3;Seed_Strawberry*2
+prop barnchest loot.refill=0
+note barnchest Barn strongbox | The Kristens' strongbox: the farm's savings in copper, a battery and a twist of strawberry seed.
+place Note_Paper halvardmemo at 39.7 -31.1 ground drop yaw=60
+# --- The Institute's van that slid off the quay (west): a secret crate -----------------------------------------------
+call hw_wreck x=-48 z=-14 h=3 yaw=70 obj=Van_4 al=instvan crate=vancrate r=7
+loot vancrate MetalIngot*1;Scrap*4;Nail*8;Plastic*2
+note vancrate Institute van's crate | A crate from the Institute's van: field instruments, smashed, and a box of nails.
+place Creature_PufferFish puffers2 at -40 -20 ground y=2
+prop puffers2 creature.count=2
+
+
+# --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+info title=Rootcellar Deep
+info author=Custom Islands
+info description=The orchard's other half on the seabed, 25 m down and as big as Raft's own big islands: the same farmhouse drowned, the bottom of its well, its cellar, the orchard's roots twisting round a cave, a drowned barn, the Institute's lost van - and the Root Stack, the taproot that climbs out of the sea to the pump tower. The third island of The Gravity Sea - dive.
+island on.arrive=message||Down there, 25 m under the keel: a farmhouse. The same one as up in the orchard - drowned.
+
+story cellaropen|Cellar hatch open|Placeable_Lantern_Metal|You gave Marta's apples at the cellar hatch, and it opened.
+
+note diary Cellar diary (the other half) | CELLAR DIARY - M. KRISTEN\n\nThe hill went up and the cellar stayed. Jon is up there with the trees; I am down here with the roots. The Institute's bells give me air.\n\nI have kept the hatch shut against the fish in the roots. I will open it for one thing only: our apples. Jon says he will send them down the well. If you have them, bring them to the hatch.\n\nIf you need air, you will find Sven up on the Root Stack - the old taproot rock that sticks up out of the sea. It is the only bit of our hill that still reaches the surface, and he pumps the bells from its crown. Sven talks too much. Let him: he has nobody else.
+note cellarchest Cellar chest | Marta's cellar chest: Jon's old machete and its maker's plans, wrapped in a feed sack. "For the vines up at the market - they grow over everything."
+note rootcache Root cave cache | The Institute's fuel cache, wedged in the roots: plans for a fuel tank, fuel pipes and a biofuel extractor, in a sealed tin.
+loot cellarchest Blueprint_Machete*1;Machete*1;Rope*2
+prop cellarchest loot.refill=0
+loot rootcache Blueprint_Fueltank*1;Blueprint_Pipe_Fuel*1;Blueprint_BiofuelExtractor*1;MetalIngot*2;Scrap*3
+prop rootcache loot.refill=0
+
+prop cellardoor obj.name=cellardoor
+prop cellardoor beh.use=Knock at the cellar hatch
+prop cellardoor if.use=take|story:upapple|4
+prop cellardoor on.use=hide|\nshow|cellarchest\ngive||story:cellaropen*1\nmessage||You hold up the four baskets of apples. The hatch swings open - Marta's hand takes them, and pushes a chest out to you.\nsound||event:/exploring/obstacles/keypad/keypad_correct
+prop cellardoor else.use=message||A voice through the hatch: "Not without our apples. Four baskets, from the orchard - Jon is sending them down the well."
+prop cellarchest obj.name=cellarchest
+prop cellarchest beh.hidden=1
+
+prop wellzone zone.id=well_bottom
+prop wellzone zone.radius=4
+prop wellzone zone.message=The bottom of the well. The rope from the sky lies coiled here on the seabed.
+prop rootcave zone.id=root_cave
+prop rootcave zone.radius=6
+prop rootcave zone.repeat=never
+prop rootcave zone.message=The roots close round you - and things move in them!
+prop puffers creature.count=3
+prop puffers creature.respawn=0
+prop puffers creature.zone=root_cave
+prop anglers creature.count=2
+prop anglers creature.respawn=0
+prop anglers creature.zone=root_cave
+
+note svenlog Pump man Sven Aalto's log | PUMP LOG - S. AALTO, Halvard Institute, diving section (pump man to Dr. Marn's bells)\n\nI was sent to keep three bells full for one farmer's wife 'for a week'. This is week six.\n\nThe pump on the tower deck feeds them through a hose down the taproot. I work it at dawn and dusk. In between I watch the sky, where her husband's orchard hangs like a lid.\n\nThings I have learned: (1) Marta Kristen sings when the air is low. (2) The fish in the roots do not like the singing. (3) Halvard sent a memo down to the barn the day after the lift and never came to fetch it. I have read it. I wish I had not.\n\nIf you are going down to her: take the spare bottle in my deck box. Be quick at the hatch. She will only open it for apples.
+note halvardmemo Halvard's drowned memo | INSTITUTE MEMO - Director to staff. Day 2 after the lift.\n\nThe field did not stop at the cellar line. It is still pulling, and the plate in the sky is still climbing - one centimetre a day. The roots on the seabed are the anchor. Whatever you do, do not cut them.\n\nThe market went up with it. I am going there next. If the Array can be turned down from its crown, I will find the way.\n- E. Halvard
+quest title=The Other Half
+quest intro=The orchard's roots are down here, 25 m under the sea. Make for the one rock above the sea, then dive to the bottom of the old well.
+step reach|well_bottom|1|Dive to the bottom of the old well, by the drowned farmhouse
+step read|Cellar diary (the other half)|1|Read the diary in the drowned farmhouse
+step reach|stackfoot|1|Swim to the Root Stack, the only rock that reaches the surface
+step reach|crown|1|Climb the Root Stack to its dry crown
+step read|Pump man Sven Aalto's log|1|Read the pump man's log on the crown
+step open|Pump man's deck box|1|Climb the pump tower and take the spare air from its deck box
+step collect|story:cellaropen|1|Bring the four baskets of upfall apples to the cellar hatch
+step reach|cellar|1|Breathe in the cellar's air pocket
+step blueprint|Blueprint_Machete|1|Take the machete plans from the cellar chest
+step kill|Puffer fish|3|Drive the puffer fish out of the roots
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank plans from the root cave cache
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe plans from the root cave cache
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor plans from the root cave cache
+quest done=Marta has her apples. Her radio gives the next band: the market that went up with the hill - Altitude Market, 900.
+quest reward=MetalIngot*3;Bolt*2
+
+# --- 11-11 (w06): the root cellar galleries under the Root Stack (plan 06 row: SYS (big) of root-cellar galleries,
+# two levels; dirt 5, mushrooms 4, stone 2). No quest step. The farm's old cellars ran on under the stack: two ways in
+# at its foot on the side away from the trail, two level galleries joining in a low hall, a ramp (22 degrees) up from
+# the hall to the upper store, where the last air of the drowning is still held under the rock. All dug, not cave-tool
+# pieces: the stack is the generator's own rock and pieces laid in it stay buried (lesson 108), as at Lumen and
+# Rootweave. Flooded (the island is 25 m down): no rats. Mouths 3 m out from the stack's foot (angles 128 and 100 from
+# its middle), 7 m and more from the stack-foot and crown walks, the farmhouse and the root cave (cavecheck).
+origin
+brush smooth at -7.2 22.2 r=5 s=8 frames=60
+brush smooth at -1.4 35 r=5 s=8 frames=60
+clear at -7.2 22.2 r=4 only=(?i)boulder|rock|tree|bush|bamboo
+clear at -1.4 35 r=4 only=(?i)boulder|rock|tree|bush|bamboo
+# (sand painted round both mouths: the dig's rim rock showed as a ragged pale flap on the green seabed, 11-12)
+brush sand at -7.2 22.2 r=4.5 s=20 frames=30
+brush sand at -1.4 35 r=4.5 s=20 frames=30
+# the lower level: gallery A from the south mouth, gallery B from the east mouth, the low hall where they meet
+dig -7.15,22.15 -13.4,28.8 -17.2,34.3 r=1.75 slope=0 as=rcgal
+dig -1.44,34.96 -10.6,35.2 -17.2,34.3 r=1.75 slope=0 as=rcgal
+dig -17.2,34.3 -20.9,35.9 r=3.2 slope=0 as=rcgal
+# the upper level: a ramp up from the hall's far side, bending back west into the upper store (about 10 m from the
+# stack's middle, under the crown's flank)
+# (11-21 cv35: the store moved 4-7 m in toward the stack's middle, 10 m from it: at -16.5 45 to -14.5 46, 14-16 m out, the
+# stack's flank had fallen to under the store's roof - the ground was 21.9 at 12.6 m out but cut at 14.4 m - and the
+# store broke out of its side, a big round hole to open water in its east wall)
+dig -18.5,36.5 -19.2,41 -20.6,44 r=1.75 slope=22 as=rcgal
+dig -20.6,44 -21.6,45.2 r=2.8 slope=0 as=rcgal
+caveloot rcgal dirt=5 mush=4 stone=2 vines=0 titanium=0 wet=1
+prop rcgal cave.rock=plain
+place Zone_Trigger rcgalair at -21.1 44.6 h=8
+prop rcgalair obj.name=rcgalair
+prop rcgalair zone.id=rc_upperstore
+prop rcgalair zone.radius=4.5
+prop rcgalair zone.repeat=1
+prop rcgalair zone.air=1
+prop rcgalair zone.message=The upper store, up the ramp: the last of the farm's air, held under the rock since the drowning. Breathe.
+# cavecheck inside rcgalair rcgalchest
+place Loot_ChestSmall rcgalchest at -21.9 45.9 h=7 drop yaw=240
+prop rcgalchest obj.name=rcgalchest
+prop rcgalchest loot.refill=0
+note rcgalchest Upper store crate | The farm's last crate in the upper store, carried up the ramp when the water came into the cellars. Chalked on the lid: SEED - FOR THE OTHER HALF.
+loot rcgalchest Seed_Pine*2;Seed_Mango*1;Rope*2;Scrap*3
+
+save Rootcellar Deep

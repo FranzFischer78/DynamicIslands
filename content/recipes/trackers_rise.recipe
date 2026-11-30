@@ -1,0 +1,408 @@
+# Tracker's Rise - the fourth island of the library's plan The Last Green World (SL11, Verdance)
+# A grass ridge rising out of the sea to an open meadow 6 m up, goats and llamas grazing on it. The trackers' watch tower
+# stands on four posts at the meadow's edge, a zipline running from it down to the sand cove at the foot. A trail of
+# broken bushes leads across the meadow to a gully, where an injured goat, Burr, is pinned in a cage of fallen branches
+# and a ranger's satchel lies dropped. Quest "Tracks" (12 steps): the meadow, the tracking guide, the engine controls
+# plans in the tower, the broken-bush trail to the gully, Burr freed, the metal detector and firework plans in the
+# satchel, the zipline plans in the anchor box, a llama, Ranger log 5.
+#
+# Built by the recipe player (CIRecipe trackers_rise) through the editor's own operations. Points (metres over the
+# sea): the meadow 6 m round 0 4 (r 22), the cove 1.2 m round 0 -40, the tower x -14..-9.5, z -12..-7.5 (deck 8.6 m),
+# the gully floor 3.5 m round 24 24, the satchel 26 27, Ranger log 5 at 2 -4.
+include lib_sea
+include lib_features
+include lib_huts
+include lib_verdance
+include lib_ni7a
+include lib_ni8
+include lib_caves
+# RESIZE 10-24: Radius 50 -> 85 (Height 11 -> 11), the old content moved 17.7 -7.6 as one frame (push) so its sea side stays at the coast; the island grows behind it.
+new
+gen Trees=0.25 Bushes=0.3 Rocks=0.3 Harvest=0.3 BeachThings=0.3
+gen Seed=11041 Radius=85 Height=11 Roughness=0.3 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.3 BeachWidth=0.5
+gen Water=0.4 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.1 Hostiles=0 Friendly=0.3 SeaLife=0.2
+generate
+push at 17.7 -7.6
+
+# --- Terrain: the meadow on top, the gully cut into its north-east edge, the sand cove at the foot ------------------
+brush flatten at 0 4 r=22 s=20 frames=300 h=6
+brush flatten at 0 -40 r=7 s=20 frames=200 h=1.2
+brush sand at 0 -40 r=9 s=10 frames=30
+brush grass at 0 4 r=22 s=6 frames=30
+pop
+brush flatten at -25.6 20.8 r=5 s=8 frames=40
+origin
+clear at -25.6 20.8 r=6
+push at 17.7 -7.6
+clear at 0 4 r=14
+clear at -11.75 -9.75 r=5
+clear at 0 -40 r=6
+
+# --- The trackers' watch tower on four posts: the tower chest on its deck; the zipline down to the cove ---------------
+# (11-10 w02, REACH: the ground at the ladder's foot is 1.1 m over the push - the ladder stood 1.1 m over the deck, no
+#     floor to step off at its top; the tower 1.1 m up, its posts down to the old foot)
+push at -14 -12 h=7.1
+call stilt_hut y=2.6 foot=1.1
+place Loot_Chest towerchest at 3.6 3.6 y=2.7 sit yaw=180
+# REDO 10-24: the tower's map table (the island's machine) and Oda's map case it opens
+# (c3z37 11-21: "floating 0.92 m" - its feet 4 cm inside the deck's top (2.7, where the chests stand): on the deck's top)
+# (c3z52 11-21: still "floating 1.46 m" - the table's pivot is 12.6 m from its middle (a Tangaroa landmark piece, 4.4 x 2.9 m):
+#     the table stood in the air over the ravine, not on the deck. Centred on the deck at half size, clear of the chest)
+place MapTable maptable at 1.5 3.4 y=2.7 sit centred yaw=0 scale=0.5
+place Loot_ChestSmall mapcase at 3.6 1.0 y=2.7 sit yaw=270
+pop
+# (zip deck beside the tower)
+push at -9 -14 h=6
+call zipdeck y=2.6
+pop
+# (11-10 w02, REACH: the zip deck ladder's foot hung 1.2 m over the ground - a hand could not reach it; a step of ground under it)
+brush flatten at -10.7 -12.3 r=2 s=20 frames=120 h=7.3
+# (c3 round 3 11-21: the zipline's rope cut through the cove terrace (8.4-9.4 m) - a rider dragged through the hill. A ravine
+#     under the line instead, from the tower's foot (6.3 m) down at 16 degrees to the cove pit's floor (1.2 m): the rope
+#     clear over it, and the pit, which had sheer 3-5 m walls and no way out, walked out of up the ravine)
+clear from -2.35 -15.25 to 1.50 -37.16 r=4.5
+brush flatten at -2.35 -15.25 r=3 s=20 frames=250 h=6.30
+brush flatten at -2.12 -16.54 r=3 s=20 frames=250 h=5.92
+brush flatten at -1.90 -17.83 r=3 s=20 frames=250 h=5.55
+brush flatten at -1.67 -19.12 r=3 s=20 frames=250 h=5.17
+brush flatten at -1.44 -20.41 r=3 s=20 frames=250 h=4.80
+brush flatten at -1.22 -21.70 r=3 s=20 frames=250 h=4.42
+brush flatten at -0.99 -22.99 r=3 s=20 frames=250 h=4.05
+brush flatten at -0.76 -24.27 r=3 s=20 frames=250 h=3.67
+brush flatten at -0.54 -25.56 r=3 s=20 frames=250 h=3.30
+brush flatten at -0.31 -26.85 r=3 s=20 frames=250 h=2.92
+brush flatten at -0.08 -28.14 r=3 s=20 frames=250 h=2.55
+brush flatten at 0.14 -29.43 r=3 s=20 frames=250 h=2.17
+brush flatten at 0.37 -30.72 r=3 s=20 frames=250 h=1.80
+brush flatten at 0.60 -32.01 r=3 s=20 frames=250 h=1.42
+brush flatten at 0.82 -33.30 r=3 s=20 frames=250 h=1.2
+brush flatten at 1.05 -34.59 r=3 s=20 frames=250 h=1.2
+brush flatten at 1.28 -35.88 r=3 s=20 frames=250 h=1.2
+brush flatten at 1.50 -37.16 r=3 s=20 frames=250 h=1.2
+# (its sides eased so they are not sheer, then the floor laid again; rock on the cut sides, sand on the floor)
+brush smooth from -2.35 -15.25 to 1.50 -37.16 r=4.5 s=4 frames=6
+brush flatten at -1.22 -21.70 r=1.8 s=20 frames=120 h=4.42
+brush flatten at -0.31 -26.85 r=1.8 s=20 frames=120 h=2.92
+brush flatten at 0.60 -32.01 r=1.8 s=20 frames=120 h=1.42
+brush rock from -2.35 -15.25 to 1.50 -37.16 r=5 s=10 frames=30
+brush sand from -2.12 -16.54 to 1.50 -37.16 r=1.5 s=10 frames=30
+ground -2.12 -16.54 -1.22 -21.70 -0.31 -26.85 0.60 -32.01 1.28 -35.88 3.0 -24.0 -4.0 -24.0
+place ZiplinePath_Landmark towerzip at -2.53 -14.22 h=10.07
+zipto towerzip 2 -40
+# (c3z52 11-21: "zipline line in the ground 1.64 m" 4 m out from the zip deck - the hill there (9.3 m) over the rope (7.6 m),
+#     the save's cut held back by the zip deck's ladder beside it. The ground under the rope's first stretch lowered by hand,
+#     3-7.5 m out along it (the rope about 7.9-6.6 m there), the ladder's foot left; the anchor box off the line, 2.6 m west)
+brush flatten from -7.19 -16.05 to -6.48 -17.92 r=1.8 s=20 frames=150 h=6.7
+brush flatten from -6.48 -17.92 to -5.59 -20.25 r=1.8 s=20 frames=150 h=6.0
+brush rock from -7.19 -16.05 to -5.59 -20.25 r=2.5 s=10 frames=30
+# (c3z59 11-21: the rope 0.47 m over the ground 15.3 m out along it (frame -1.38 -31.33), 0.5 wanted - the rope 3.41 m
+#     there, the ground 2.94 m. That stretch lowered a little more.
+#     c3z61h: 0.28 m over the ground at frame -0.90 -32.60, where the rope is 3.07 m - that flatten, run on to -1.02 -32.26
+#     and reaching 2.7 m past its end, raised the lower ground there to 2.8 m. Now only the stretch at 3.41 m, to 2.5 m,
+#     reaching no further than r)
+brush flatten from -1.74 -30.40 to -1.38 -31.33 r=1.5 s=20 frames=150 h=2.5 line
+clear at -9.15 -18.18 r=2
+place Loot_Crate anchorbox at -9.15 -18.18 ground sit yaw=160
+
+# --- The meadow: the tracking guide, goats and llamas, Ranger log 5 on a crate by the lookout stone ------------------
+place Zone_Trigger meadowzone at 0 4 ground
+place Note_Sign trackguide at 3 -2 ground sit yaw=200
+place Creature_Goat goats at 8 -6 ground
+prop goats creature.count=3
+
+# --- The trail of broken bushes to the gully; Burr's cage of branches; the ranger's satchel -------------------------
+
+# --- Gathering: copper and clay in the cove rocks, berries on the slope; the shallows ------------------------------
+scatter "Pickup_Landmark_Copper 1" 2 at 6 -34 r=8 seed=11042 free=2
+scatter "Pickup_Landmark_Clay 2" 2 at -6 -34 r=8 seed=11043 free=2
+scatter Pickup_Landmark_BerryBush 3 at -16 18 r=10 seed=11044 free=3
+call shallows x=-17.7 z=7.6 r=102 deep=5 n=1 seed=11045
+pop
+
+# --- AREAS 10-24 (explore rule: no dead space, the quest crosses the island) ----------------------------------------
+#     Middle: the meadow and the tower (zipline down to the south cove). North-east: the gully between two rock humps,
+#     Burr and the satchel (the broken-bush trail leads there). West: the old trackers' hut on the lower pasture with the
+#     llamas (Ranger log 5). North: a stony ridge with a bear cave, its stash behind vines (the machete, from the delta).
+#     East: a fishing boat wrecked on the shore.
+clear at 46 50 r=14
+brush raise at 37 51 r=7 s=20 frames=8
+brush raise at 55 47 r=7 s=20 frames=8
+brush flatten at 46 49 r=5 s=20 frames=200 h=3.5
+call trailbush x=24 z=6 yaw=20
+call trailbush x=30 z=16 yaw=70
+call trailbush x=36 z=27 yaw=130
+call trailbush x=41 z=37 yaw=40
+place Zone_Trigger gullyzone at 44 46 ground
+place Creature_Goat burr at 46 49 ground
+prop burr creature.count=1
+prop burr creature.respawn=0
+place Log burrcage at 44.6 48.4 ground sit yaw=20
+place Log burrcage at 47.4 49.8 ground sit yaw=110
+place Log burrcage at 46.2 47 ground sit yaw=160
+place Loot_Crate satchel at 48 51 ground sit yaw=220
+brush flatten at -45 -10 r=7 s=20 frames=200 h=3.4
+clear at -45 -10 r=8
+push at -47.25 -11.5 h=3.4
+call thatchhut w=3 d=2
+place "Box Small" - at 2.25 2.2 y=0.1 sit
+# (REACH 11-09: on the box at the back 1 m short of a spot to read it - on the floor in front of the box now)
+place Note_Paper rangerlog5 at 2.25 1.2 y=0.6 drop yaw=30
+pop
+# REDO 10-24 (optional): Oda's ranger cache by the old hut, locked with her ranger key from Ranger Landing
+clear at -51 -14.5 r=2
+place "Box Big" rangerlock at -51 -14.5 ground sit yaw=20
+beside Loot_ChestSmall rangercache rangerlock d=0.3
+call stonewall x1=-56 z1=-2 x2=-50 z2=4 hgt=1.6 th=1.4
+place Creature_Llama llamas at -38 12 ground
+prop llamas creature.count=2
+clear from -32 60 to 12 64 r=15
+brush raise from -32 60 to 12 64 r=13 s=20 frames=12
+call ni8cave x=-10 z=60 h=3.2 yaw=180 al=ridgecave
+# (11-10 w02: its dome reached 40-60 m and buried the cache cut; cave.dome caps it)
+prop ridgecave cave.dome=18
+# (11-10 w02 k9 REACH: the capped dome's foot left a 2x2 m pocket at -21.6 40.5, 1.5 m down with no way out - filled)
+brush flatten at -21.6 40.5 r=2.2 s=20 frames=150 h=4.8
+brush smooth at -21.6 40.5 r=3.5 s=10 frames=12
+place Loot_ChestSmall dcavechest at -7.5 55 h=3.65 sit yaw=200
+prop dcavechest obj.name=dcavechest
+prop dcavechest beh.hidden=1
+beside ChoppableVines cavevines dcavechest d=1.6
+prop cavevines on.use=hide|\nshow|dcavechest\nmessage||The machete bites through the vines. A trapper's chest was hidden behind them.
+place Placeable_Lantern_Metal - at -12.6 56 h=3.65 sit
+# CAVE 11-08 (content round 11-04, VINE): the trackers' cut - a straight cave-tool tunnel through the ridge's west
+# shoulder, from the pasture to the north shore, machete vines over both mouths, a tracker's cache half way. Optional:
+# a short cut beside the trail; the quest never goes through it, so the island still plays without a machete.
+brush flatten at -36 44 r=5 s=20 frames=120 h=3
+brush flatten at -36 69 r=5 s=20 frames=120 h=3
+clear from -36 42 to -36 71 r=9
+call kit_st x=-36 z=46 yaw=0 len=21 slope=0 end=open dirt=2 mush=0 stone=0 vines=2 gate=1 as=trcut
+# (11-08 fix: the far vines stand in the 6 m passage, not in a narrow mouth - at their own 3.9 m width a player slipped
+# past them at the side; scale 1.6 = 6.2 m closes the whole passage)
+cavegate trcut at=-36,66 as=trcut_vines2 scale=1.6
+# (11-08: the north mouth's floor ramps down to the beach - a 2 m step there kept a player out of the cut from the shore)
+# (11-09 w02, REACH: the hill's skin closes the way in's far end at z=80 and runs 2.2-3.9 m along its west side - the
+#     floor's dip to 0 m made a pit with no way out; it stays level at 2.9 m now, the skin beside it is a step-off west)
+#     (after the cave tool: its open end digs the floor down, so a flatten before it did nothing)
+brush flatten at -35 73 r=3.5 s=20 frames=250 h=3
+brush flatten at -35 75.5 r=3.5 s=20 frames=250 h=3.1
+brush flatten at -35 78 r=3.5 s=20 frames=250 h=3.2
+# (11-10 w02, REACH: the channel still ended 1.8 m under the skin's slope at z=80 - a dead end; its last 6 m ramp up to the
+#     slope's 4.5 m, and from there the slope runs down west to the beach)
+for i 0 6 1
+brush flatten at -35 {74+$i} r=2.5 s=20 frames=250 h={3+0.27*$i}
+next
+brush smooth from -35 73 to -35 80 r=2.5 s=6 frames=6
+brush flatten at -35.5 80 r=3 s=20 frames=250 h=3.3
+brush smooth from -35 71 to -35 80 r=3 s=4 frames=6
+place Loot_ChestSmall trcutcache at -34.6 56 h=4.5 drop yaw=270
+note trcutcache Tracker's cache | TRACKERS - THE CUT. Sten's cache, half way through: rope, leather, dried meat. Cut the vines behind you; the goats find their way in otherwise.
+loot trcutcache Rope*2;Leather*2;Cooked_GenericMeat*1
+prop trcutcache loot.refill=0
+# cavecheck inside trcutcache trcut_vines trcut_vines2
+place BoatStranded dboat at 66 -30 ground sit yaw=150
+place Loot_ChestSmall dboatchest at 60 -24 ground sit yaw=40
+for ga 0 315 45
+brush grass at {52*cos($ga)} {52*sin($ga)} r=18 s=20 frames=20
+next
+
+# --- DISCOVERIES 10-24 (optional, no quest needs them): camp + note; Van_1 + chest; vine-hidden chest; buried treasure; viewpoint ---
+place campfire_1 - at -25.6 20.8 ground sit
+place Balboa_DecorationPrefabBase_SimpleTent - at -22.6 22.8 ground sit yaw=277
+place "Box Small" - at -27.6 23.3 ground sit
+place Note_Paper dnote at -27.6 23.3 ground y=1.6 drop yaw=20
+note dnote Hunter's note | STEN - HUNTING, the wood\n\nBoar sign everywhere. Hyena sign at the edge of the dark trees, which is new; hyenas never came up the rise before. Something is pushing them out of the wood.\n\nI hid the good chest behind the vines. Cut them if you need it more than I do. You probably do. I am old and I mostly need a chair.\n\nThe trackers say the herds have stopped grazing at the tree line. Goats will eat a boot, a hat, a book, my second-best hat. Goats will not eat those leaves.\n\nThink about that before you sit under them.\n\n- Sten
+place Van_1 dvan at -6.1 -38.5 ground yaw=37
+prop dvan tint.color=#5a4a32
+prop dvan tint.amount=0.5
+place Loot_ChestSmall dwreckchest at -10.1 -35.5 ground sit yaw=337
+note dwreckchest Overgrown chest | A chest the green has half swallowed: rope, nails and an old machete's whetstone.
+note dcavechest Trapper's chest | Left in the cave behind the vines: snares, rope and nails.
+loot dcavechest Rope*3;Nail*8;Leather*2
+prop dcavechest loot.refill=0
+note dboatchest Fisher's locker | From the wrecked boat on the shore: nets gone to rope, a few bolts.
+loot dboatchest Rope*2;Bolt*3;Scrap*2;story:mappiece*1
+prop dboatchest loot.refill=0
+loot dwreckchest Rope*3;Nail*8;Stone*3;story:mappiece*1
+prop dwreckchest loot.refill=0
+call vinecache x=29.4 z=25.6 r=15 seed=11131 chest=dvinechest vines=dvines items=Rope*3;Nail*10;Leather*2
+call treasure x=-36.4 z=-14 r=15 n=1 seed=11132
+prop treasure11132 treasure.loot=CopperOre*2;Clay*3
+place Zone_Trigger dview at -0.7 39 ground
+prop dview zone.id=trackers_rise_view
+prop dview zone.radius=7
+prop dview zone.repeat=never
+prop dview zone.message=The meadow, the tower and the zipline's thin line down to the cove - and the herds moving slowly in the grass.
+
+# --- FILL 10-24 (RESIZE rework): the bigger island's whole area at Raft-like density - trees, bushes, rocks; free= keeps them
+#     off the quest's objects and paths
+scatter "Pickup_Landmark_Tree_Palm 1" 10 at 0 0 r=74 seed=11391 free=5
+scatter "Pickup_Landmark_Tree_Palm 2" 10 at 0 0 r=74 seed=11392 free=5
+scatter "Pickup_Landmark_Tree_Palm 4" 6 at 0 0 r=74 seed=11393 free=5
+scatter "Pickup_Landmark_Tree_Mango" 6 at 0 0 r=74 seed=11394 free=5
+scatter "Balboa_Bush_01 Variant" 30 at 0 0 r=74 seed=11395 free=2.5
+scatter "Balboa_Bush_03 Variant" 30 at 0 0 r=74 seed=11396 free=2.5
+scatter CaravanIsland_SmallRock_1 14 at 0 0 r=74 seed=11397 free=3 ground y=-0.6
+scatter "Pickup_Landmark_PineappleLandmark" 6 at 0 0 r=74 seed=11398 free=3
+scatter "Pickup_Landmark_Flower_Red" 8 at 0 0 r=74 seed=11399 free=2
+# (CAVE 11-08: the fill kept off the trackers' cut's two mouths and the ways up to them)
+clear from -36 38 to -36 47 r=3.5 all body only=^(?!.*(Boulder|Rock|Cliff|Stone|Vines|Chest|Cave)).*$
+clear from -36 66 to -36 78 r=3.5 all body only=^(?!.*(Boulder|Rock|Cliff|Stone|Vines|Chest|Cave)).*$
+
+# --- DEEP 10-24 (one-hour pass: a climb, a dive, more to find; RAFT_ISLAND_DESIGN 0b): Antler Peak and its summit tower (climb, zipline back to the meadow), the hunters' trailer off the cove (dive), the tracker's broken carving (M6 + D7), the east bluff lookout
+# the climb: a mountain (trail winding up from bearing 40); on the summit no tower (STORY 10-24: the chain's towers
+# are kept for the Landing and the Delta) but the trackers' notch post, its box and a flag - and the walk back down
+call vd_mount x=-44 z=-53 top=26 r=26 a0=40 turns=1.25 hb=3
+place ReefHuts_Pillar3 trnotch at -44 -53 h=26 sit sy=0.55
+prop trnotch tint.color=#6b4a2e
+prop trnotch tint.amount=0.6
+place Loot_ChestSmall trbox at -42.4 -54.2 h=26 sit yaw=200
+place Placeable_Flag_05 - at -45.6 -51.8 h=26 sit
+call vd_spot x=-44 z=-51.5 al=trtopz id=tr_top r=4 msg="Antler Peak. Every tracker of the rise carved a notch in this post; the last notch is fresh."
+note trbox Summit notch box | TRACKERS - SUMMIT. From up here you read the herds like a page. Carve your notch, then walk down. Nobody carries you off this hill.
+loot trbox Rope*3;Leather*2;Bolt*2
+prop trbox loot.refill=0
+# the dive: Caravan_Blue_01 on the sea floor 11 m down, its crate, an air pocket
+call vd_dive x=8 z=-95 h=-11 yaw=60 obj="Caravan_Blue_01" al=trwreck crate=trcrate zal=trwz zid=tr_wreck msg="The hunters' trailer slid off the cove road in a storm and rolled out to here." air=trair bub=trbub
+note trcrate Trailer's drawer | A hunter's drawer of odds: a carving knife, and a small lamp with a goat painted on its glass.
+loot trcrate story:lamp*1;Scrap*3;Nail*6
+prop trcrate if.open=quest|14
+prop trcrate else.open=message||The drawer is rusted shut. The trackers' notch post on Antler Peak comes first.
+# the tracker's carving in the north clearing (RAFT_QUEST_MECHANICS SL11 5, M6 + D7): a carved post of Burr's
+# likeness with an empty lamp socket; the trailer's lamp lights it, and his journal page shows behind it
+clear at 24 65 r=5
+brush flatten at 24 65 r=4 s=20 frames=150 h=3
+place ReefHuts_Pillar3 carving at 24 65 ground sit sy=0.7
+prop carving tint.color=#6b4a2e
+prop carving tint.amount=0.6
+place Placeable_Lantern_Metal carvinglamp at 24 65 ground y=3.4
+place Log - at 21.5 63.5 ground sit yaw=70 roll=28
+place Log - at 26.6 66.8 ground sit yaw=160 roll=28
+place Loot_ChestSmall journalbox at 25.6 63 ground sit yaw=210
+# the east bluff: a second hill with a hunters' lookout (secret)
+call vd_mount x=68 z=12 top=15 r=18 a0=200 turns=1 n=40 hb=3
+place Loot_ChestSmall trbluff at 68 12 h=15 sit yaw=190
+note trbluff Bluff lookout box | A hunters' lookout box. Inside the lid, tally marks: goats, llamas, boars - and one tick labelled BURR.
+loot trbluff Rope*2;Leather*2;Coconut*2
+prop trbluff loot.refill=0
+call vd_spot x=68 z=13.5 al=trbluffz id=tr_bluff r=3 msg="From the bluff the whole rise lies open: the meadow, the tower, the gully, the dark ridge."
+place Creature_Chicken trhens at -28 -28 ground
+prop trhens creature.count=3
+
+# --- STORY 10-24: Marit's letter by Burr's cage, the trackers' notch log on the summit
+place Note_Paper maritletter at 43.4 46.2 ground y=0.3 drop
+note maritletter Letter by the branches | A letter, folded small and pushed under Burr's collar, the ink run in the wet.\n\nODA -\n\nI am sending Burr down because he eats Teodor's samples and Teodor has started to look at him the way he looks at the samples.\n\nThe lab is beautiful now. Flowers up every balcony. I hang the sample lines and the vines climb them before I am back down. Teodor says we are the last green world, that everything out on the sea is dead and grey and we are the seed.\n\nHe asks every week if anyone new has come ashore. Not you. Not me. "Someone from outside," he says, "who has no reason to love it or hate it."\n\nI do not know why that frightens me. Feed Burr. Not samples.\n\n- Marit
+place Note_Paper notchlog at -45.2 -54.6 h=26.1 drop
+note notchlog Notch log | NOTCH LOG - TRACKERS OF THE RISE\n\nOne notch for every climb. No notch if you got carried. (Sten: two notches, both disputed.)\n\nNotch 212 - Ivar. Saw the herd go round the dark trees, not through.\nNotch 213 - Ivar. Same.\nNotch 214 - Lise. A man with lab gloves on the meadow, taking soil. Polite. Asked if any boats had come in. Gave me a honey sweet.\nNotch 215 - Lise. Team going into the grove to look for the river people. Back by supper.\n\nNotch 216 is fresh, and not signed. Just a little drawing: a goat.
+
+# --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+info title=Tracker's Rise
+info author=Custom Islands
+info description=A grass ridge with a meadow on top: goats and llamas, the trackers' watch tower, and a trail of broken bushes to a gully. The fourth island of The Last Green World.
+# (REACH 11-09: the stilt tower deck is a ladder climb the 1x walker can't judge - the play climbs it and opens the chest)
+island reach.byplay=Tower chest
+island on.arrive=message||A green ridge over the jungle. Something bleats up on the meadow - not like the goats.
+
+story burr|Burr|Note_Paper|Burr, a ranger's goat with a torn ear, freed from a cage of branches in the gully.
+
+note trackguide Tracking guide | TRACKERS' BOARD\n\nA bush pushed flat points the way an animal went.\nTwo flat bushes in a row: it ran.\nThe gully takes everything that falls off the meadow.\n\nTower kit on the deck. Zipline down to the cove.
+note rangerlog5 Ranger log 5 | RANGER LOG 5 - O. FENN\n\nBurr is safe. If you found him first - thank you. He is Marit's goat, really. He went up to the Heart with her and came down on his own, which means he did not like what he saw. Burr likes everything. Burr liked a bucket once for a whole afternoon.\n\nFrom the notch post I saw them: the river people's lights, going in through the hollow trees. Into the trees, not under them. Fourteen little lights, in a line, slow, like a procession.\n\nI carved my notch. Then I sat down and had a small cry, which is allowed on a summit.\n\nHollowtrunk Grove is where the trees are wide enough to live in. The band is 900. I follow tomorrow. Burr will follow me; he always does, bell and all.
+note towerchest Tower chest | The tower chest: plans for an engine's controls, a pair of field glasses, cord.
+note satchel Ranger's satchel | Oda's satchel, dropped in the gully and torn: one piece of her map, and her shovel.
+note anchorbox Zipline anchor box | The zipline's anchor box: the plans for the zipline it was built from.
+loot towerchest Blueprint_EngineControls*1;Blueprint_BatteryCharger*1;Rope*2;Bolt*2
+prop towerchest loot.refill=0
+loot satchel story:mappiece*1;Shovel*1;Battery*1
+prop satchel loot.refill=0
+story mappiece|Map piece|Note_Paper|A torn piece of Oda's tracking map. The tower's map table can join them.
+story trackmap|Oda's tracking map|Note_Paper|Oda's map, whole again on the tower table: the hunters' trail, and her map case's catch.
+prop maptable obj.name=maptable
+prop maptable beh.use=Lay the map pieces on the table
+prop maptable if.use=quest|7\ntake|story:mappiece|3
+prop maptable on.use=message||The three pieces fit. Oda's trail runs off the map's edge, upriver - and the map case under the table clicks open.\ngive||story:trackmap*1\nshow|mapcase
+prop maptable else.use=message||A map table with a torn map's outline pinned on it. The pieces went where Oda went: the gully, the fishing wreck, the cove.
+note mapcase Oda's map case | Oda's map case: the plans she was carrying - a metal detector's and a firework's.
+loot mapcase Blueprint_MetalDetector*1;Blueprint_Firework*1;Bolt*2
+prop mapcase loot.refill=0
+prop mapcase obj.name=mapcase
+prop mapcase beh.hidden=1
+note rangercache Ranger cache | RANGER - STORES. Oda's cache: rope, leather, a lantern and dried meat.
+loot rangercache Rope*4;Leather*3;Placeable_Lantern_Metal*1;Cooked_GenericMeat*2
+prop rangercache loot.refill=0
+prop rangercache obj.name=rangercache
+prop rangercache beh.hidden=1
+prop rangerlock obj.name=rangerlock
+prop rangerlock beh.use=Open the ranger stores
+prop rangerlock if.use=has|story:rangerkey
+prop rangerlock on.use=hide|\nshow|rangercache\nmessage||Oda's key turns the stores lock. The lid comes up on a ranger cache.
+prop rangerlock else.use=message||A locked box stencilled RANGER - STORES. A ranger's key would open it.
+loot anchorbox Blueprint_ZiplineBase*1;Blueprint_ZiplineTool*1;Rope*3;MetalIngot*1
+prop anchorbox loot.refill=0
+
+prop burrcage obj.name=burrcage
+prop burrcage beh.use=Lift the branches off the goat
+prop burrcage if.use=!signal|burr
+prop burrcage on.use=signal||burr\ngive||story:burr*1\nhide|burrcage\nmessage||The branches roll away. The goat limps out, shakes itself, rings the bell on its collar - and a tag on its ear: BURR. IF FOUND RETURN TO M. FENN, HEART LAB. HE IS LYING, HE HAS BEEN FED.
+prop burrcage else.use=message||Burr is free.
+
+prop meadowzone zone.id=meadow
+prop meadowzone zone.radius=8
+prop meadowzone zone.message=The meadow. Goats, llamas, and a tower on four posts at the edge.
+prop gullyzone zone.id=gully
+prop gullyzone zone.radius=5
+prop gullyzone zone.message=The gully. Fallen branches - and a goat pinned under them.
+
+# DEEP 10-24 settings
+story lamp|Painted lamp|Placeable_Lantern_Metal|A small lamp with a goat painted on its glass, from the hunters' trailer.
+story totem|Carving lit|Placeable_Lantern_Metal|The tracker's carving of Burr has its lamp again.
+prop carving obj.name=carving
+prop carving beh.use=Set the lamp in the carving
+prop carving if.use=quest|15\ntake|story:lamp|1
+prop carving on.use=give||story:totem*1\nshow|carvinglamp\nshow|journalbox\nmessage||The lamp sits in the socket and the carved goat's eye glows. Behind the post a little box was waiting.
+prop carving else.use=message||A post carved into a goat with a torn ear - Burr. Where its eye should be there is an empty lamp socket.
+prop carvinglamp obj.name=carvinglamp
+prop carvinglamp beh.hidden=1
+prop journalbox obj.name=journalbox
+prop journalbox beh.hidden=1
+note journalbox Tracker's journal page | Day 40. Told the carving about the boar tracks today. It listened better than the team ever did.\nDay 41. The team has not come back. I tell the carving where I think they went. It nods when the lamp flickers.\nDay 60. I know they are not coming. I keep the lamp lit anyway. The goat in the gully is real; it lets me talk too.
+loot journalbox Leather*2;Rope*1
+prop journalbox loot.refill=0
+quest title=Tracks
+quest intro=Something bleats on the meadow. Make for the tracker tower on the high ground, then climb to the meadow.
+step reach|meadow|1|Climb up to the meadow by the tracker tower
+step read|Tracking guide|1|Read the trackers' board
+step blueprint|Blueprint_EngineControls|1|Take the engine controls plans from the tower chest
+step blueprint|Blueprint_BatteryCharger|1|Take the battery charger plans from the tower chest too
+step reach|gully|1|Follow the broken bushes to the gully
+step collect|story:burr|1|Free the goat caught in the branches in the gully
+step collect|story:mappiece|3|Find three pieces of Oda's map: in the gully crate and the chests at the fishing wreck and the cove
+step collect|story:trackmap|1|Lay the pieces on the tower's map table
+step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans from Oda's map case
+step blueprint|Blueprint_Firework|1|Take the firework plans from Oda's map case
+step blueprint|Blueprint_ZiplineBase|1|Take the zipline plans from the anchor box by the tower
+step blueprint|Blueprint_ZiplineTool|1|Take the zipline tool plans from the anchor box too
+step catch|Llama|1|Catch a llama
+step reach|tr_top|1|Climb Antler Peak to the trackers' notch post
+step collect|story:lamp|1|Dive to the hunters' trailer off the cove and take the lamp from its crate
+step collect|story:totem|1|Set the lamp in the tracker's carving in the clearing
+step read|Tracker's journal page|1|Read the journal page behind the carving
+step read|Ranger log 5|1|Read Ranger log 5 by the lookout stone
+quest done=Into the hollow trees. Their band is 900.
+quest reward=Seed_Pine*2;Feather*4
+
+clear at 38.98 75.17 r=1.5 only=SmallBoulder2 all
+clear at -56.93 -23.17 r=1.5 only=CaravanIsland_SmallRock all
+# (box agent 10-25: names for the guide pictures' snap points)
+prop trnotch obj.name=trnotch
+prop trwreck obj.name=trwreck
+# (11-09 w02, REACH: two pools of sea under the north shore rocks met a 0.6-0.8 m lip - a swimmer got in and not
+# out: a shelf up out of the water at each)
+brush flatten at -39 82 r=1.4 s=20 frames=150 h=-0.2
+brush flatten at -39.9 81 r=1.4 s=20 frames=150 h=0.3
+brush smooth from -38.6 82.5 to -40.4 80.4 r=2 s=10 frames=12
+brush flatten at 21.6 90.7 r=1.2 s=20 frames=150 h=-0.2
+brush flatten at 22.6 90.7 r=1.2 s=20 frames=150 h=0.25
+brush smooth from 20.6 90.7 to 23.6 90.7 r=1.8 s=10 frames=12
+# (c3z43 11-21: CISheetIslands found two bare cliff walls on the open coast, at -52.5 -74.3 (11 m in one step) and
+#     7 -84.8 (14 m): sloped as rock talus to 10 m under the sea, as on the other islands)
+cliffs
+save Tracker's Rise

@@ -1,0 +1,513 @@
+# Old Mine Islet - a small/medium island of the library (a new theme: caves)
+# A wooded islet around a rock mound with an old mine inside: a timbered portal, rails of beams, ore carts and
+# lanterns - pitch dark further in, where a giant boar has dug in. Quest "Down the Old Mine" (6 steps):
+# the mine, its notice, the miner's head lamp, the rails into the deep tunnel, the beast there and the last ore cart.
+# DEEP 10-25 (deep pass, The Long Voyage): grown from radius 34 to about 57 - Prospect Hill, a 13 m hill on the north
+# shore (a cut path up, the first prospector Elias Grey's camp on top, his note, his cache under a hatch - a secret) and
+# his nuggets buried on its north foot. Quest 7 -> 9 steps: the hill after the head lamp. The land's centre moved north
+# with the hill: the plays carry an offset.
+# ABYSS 10-26 (1-hour pass, The Abyss Expedition): grown to Raft's size (r80 about 75) by land added round the core:
+# Copper Knob and its headframe (east), Miners' Row (west: Old Harlan, a lamp puzzle), the flooded quarry and its sunk
+# pump house (south-west), Slag Ridge and the slag stacks jump course (south), the assay plane, an ore barge and
+# Grey's second claim (a hidden cave). Quest 9 -> 15 steps: the winch (winding key + pump fuse) before the hill.
+# Design: _ProjectDocs/plans/storylines_old/ABYSS.md.
+#
+# Built by the recipe player (CIRecipe old_mine_islet) through the editor's own operations.
+include lib_sea
+include lib_features
+include lib_highwater
+include lib_areas
+include lib_abyss
+include lib_caves
+new
+# (nature: forest: Like Raft's Balboa, a little more wooded - Raft's islands as the generator's Like Raft has them, CIGenLikeRaft)
+gen Trees=0.25 Bushes=0.38 Rocks=0.45 Harvest=0.1 BeachThings=0.3
+gen Seed=1117 Radius=34 Height=10 Roughness=0.45 Peaks=1 Shape=0 Style=3 BeachWidth=0.4 Cliffs=0.3 PeakShape=0.3
+gen SeaFloor=0 Shelf=0.35 Seabed=1
+# (sea: Raft's finds and corals as dense as around Raft's islands - Like Raft 0.5 - the review, 2026-10-03)
+gen Water=0.3 SeaRocks=0.4 SeaFinds=0.5 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0
+generate
+
+# --- The mine's ground: the south plateau levelled under the mound, the yard in front cleared ----------------------
+brush flatten from 22 -18 to -16 -18 r=12 s=20 frames=30
+brush flatten from 22 -18 to 4 -10 r=8 s=20 frames=16
+clear at 2 -19 r=22
+clear at 24 -16 r=8
+# (round 4, 11-05, REACH: the mound's west end hung its roof rock out over the south cliff, 12 m of sea under it shut
+# in by the hill's face - a swimmer's pocket with no air: land under it, the shore moved out past the rock)
+brush flatten from -5 -31 to -11 -34 r=5 s=20 frames=500 h=3
+# --- DEEP 10-25 terrain: Prospect Hill on the north shore (summit 13 m, base r 14) and its path from the south
+call hw_mount x=-5 z=42 b=14 h=13
+call hw_trail x=-5 z=42 b=14 h=13 a0=180 turn=300 n=22 h0=3
+brush flatten at -5 42 r=8 s=20 frames=400 h=13
+
+# --- ABYSS 10-26 (1-hour pass): the islet grows to Raft's size by land added round the old core (the core as it was).
+# One ore line ties it together: the headframe on Copper Knob (east), the yard, the mine; the miners' row (west), the
+# flooded quarry (south-west), the slag stacks (south), the assay plane (north-east), an ore barge (south-east) and
+# Grey's second claim (north-west). Land bridges first, then each area.
+brush flatten from 28 -6 to 44 -4 r=10 s=20 frames=500 h=3
+brush flatten from -26 -10 to -40 -10 r=10 s=20 frames=500 h=3.5
+brush flatten from -24 -26 to -36 -38 r=9 s=20 frames=500 h=3.5
+brush flatten from 2 -32 to 14 -48 r=9 s=20 frames=500 h=3
+brush flatten from 20 22 to 34 30 r=9 s=20 frames=500 h=3
+brush flatten from -22 26 to -36 32 r=9 s=20 frames=500 h=3
+brush flatten from 26 -28 to 42 -32 r=8 s=20 frames=500 h=2.5
+# A Copper Knob (east): summit 22 m, base r 22, the trail from its west foot round to the top, the headframe on it
+call hw_mount x=64 z=-4 b=22 h=22
+call hw_trail x=64 z=-4 b=22 h=22 a0=270 turn=300 n=30 h0=3
+brush flatten at 64 -4 r=8 s=20 frames=400 h=22
+call hw_mast x=64 z=-4 h0=22 lv=4 a=headframe chest=windbox top=Placeable_Lantern_Metal deckdrop=0.45
+# B Miners' Row (west): a street of three roofless cottages on a pad, the lamps between them
+brush flatten at -52 -10 r=17 s=20 frames=500 h=4
+brush smooth at -52 -10 r=22 s=4 frames=40
+brush flatten at -52 -11 r=15 s=20 frames=400 h=4
+call ab_ruin x=-45 z=0 h=4 yaw=0 w=3 d=2 al=rowruin
+call ab_ruin x=-59 z=0 h=4 yaw=0 w=3 d=2 al=rowruin
+call ab_ruin x=-52 z=-21 h=4 yaw=180 w=3 d=2 al=rowruin
+# C The flooded quarry (south-west): a rim terrace cut by a pit to 10 m under the sea, the pump house on its floor
+brush flatten at -46 -48 r=21 s=20 frames=500 h=4.5
+brush smooth at -46 -48 r=25 s=4 frames=40
+call hw_basin x=-46 z=-48 r=10 h=-10
+# (the quarrymen's steps cut up the north wall: out of the water onto the rim)
+for k 0 4
+brush flatten at -46 {-37.5+2*$k} r=2.3 s=20 frames=250 h={0.3+1.0*$k}
+clear at -46 {-37.5+2*$k} r=2.6
+next
+# (RA3 11-02, REACH: the pit's walls are sheer and the lowest step stands out of a swimmer's reach - the quarry was a
+# trap: a landing ledge just over the water, pushed out into the pit, and a half step up to the steps)
+brush flatten at -46 -40.0 r=2.0 s=20 frames=600 h=0.35
+clear at -46 -40.0 r=3.0 body
+brush flatten at -46 -38.6 r=1.6 s=20 frames=600 h=0.8
+clear at -46 -38.6 r=2.6 body
+call hw_sunkhouse x=-46 z=-48 h=-10 yaw=45 a=pumphouse chest=pumpbox air=pumpair bub=pumpbub dal=pumpdoor rn=2
+# (RA3 11-02, REACH: two flooded inlets with banks 1.4-1.6 m over the water, too high to climb out of the sea - traps:
+# a notch cut in each bank, a landing just over the water and a step up to the bank)
+brush flatten at -41 -17.8 r=2.0 s=20 frames=600 h=0.4
+clear at -41 -17.8 r=3.0 body
+brush flatten at -41 -16.0 r=1.5 s=20 frames=600 h=0.9
+clear at -41 -16.0 r=2.5 body
+brush flatten at 18.6 -29.7 r=2.0 s=20 frames=600 h=0.4
+clear at 18.6 -29.7 r=3.0 body
+brush flatten at 20.3 -29.7 r=1.5 s=20 frames=600 h=0.95
+clear at 20.3 -29.7 r=2.5 body
+# D Slag Ridge (south) and the slag stacks: a jump course at its west end
+brush flatten from 12 -54 to 40 -48 r=9 s=20 frames=600 h=3
+call hw_mount x=22 z=-55 b=12 h=10
+call hw_mount x=37 z=-48 b=10 h=7
+# --- JUMP COURSE om (Abyss pass 10-26): kz-style hop course of floor slabs on its own pad (the bs course, turned) ---
+# JUMP om pad=4 at=-12 -62
+push at -12 -62
+clear at 0 0 r=17 all
+brush flatten at 0 0 r=14 s=20 frames=300 h=4
+brush smooth at 0 0 r=18 s=4 frames=40
+brush flatten at 0 0 r=12 s=20 frames=300 h=4
+brush auto at 0 0 r=18 s=10 frames=25
+clear at 0 0 r=18
+place Block_Foundation_Tier3 jpom at 0.10 5.64 h=4.60
+place Block_Foundation_Tier3 jpom at 2.92 5.64 h=5.10
+place Block_Foundation_Tier3 jpom at 5.93 5.64 h=5.50
+place Block_Foundation_Tier3 jpom at 5.93 3.03 h=6.40
+place Block_Foundation_Tier3 jpom at 5.93 -1.21 h=6.90 sx=0.3 sz=3
+place Block_Foundation_Tier3 jpom at 5.93 -5.64 h=7.70
+place Block_Foundation_Tier3 jpom at 3.02 -5.64 h=8.60
+place Block_Foundation_Tier3 jpom at 0.40 -5.64 h=7.60
+place Block_Foundation_Tier3 jpom at -2.41 -5.64 h=8.55
+place Block_Foundation_Tier3 jpom at -5.12 -5.64 h=9.50
+place Block_Foundation_Tier3 jpom at -5.12 -2.02 h=10.40 sx=2 sz=2
+# JUMP from 11
+place Block_Foundation_Tier3 jpom at 1.30 -2.02 h=10.70 sx=2 sz=2
+place Block_Foundation_Tier3 jpom at 1.30 3.21 h=11.00
+# JUMP end
+# (each slab on one solid column of its own footprint, from under the pad up to the slab)
+# (the first slab rests on the pad itself: no column)
+place Block_Foundation_Tier3 jppom at 2.92 5.64 h=4.418 sy=1.493
+place Block_Foundation_Tier3 jppom at 5.93 5.64 h=4.818 sy=2.079
+place Block_Foundation_Tier3 jppom at 5.93 3.03 h=5.718 sy=3.399
+place Block_Foundation_Tier3 jppom at 5.93 -1.21 h=6.218 sy=4.132 sx=0.3 sz=3
+place Block_Foundation_Tier3 jppom at 5.93 -5.64 h=7.018 sy=5.305
+place Block_Foundation_Tier3 jppom at 3.02 -5.64 h=7.918 sy=6.625
+place Block_Foundation_Tier3 jppom at 0.40 -5.64 h=6.918 sy=5.158
+place Block_Foundation_Tier3 jppom at -2.41 -5.64 h=7.868 sy=6.551
+place Block_Foundation_Tier3 jppom at -5.12 -5.64 h=8.818 sy=7.944
+place Block_Foundation_Tier3 jppom at -5.12 -2.02 h=9.718 sy=9.264 sx=2 sz=2
+place Block_Foundation_Tier3 jppom at 1.30 -2.02 h=10.018 sy=9.704 sx=2 sz=2
+place Block_Foundation_Tier3 jppom at 1.30 3.21 h=10.318 sy=10.144
+prop jpom tint.color=#5e544c
+prop jpom tint.amount=0.35
+prop jppom tint.color=#5e544c
+prop jppom tint.amount=0.35
+place Loot_Chest jcom at -5.12 -2.02 h=10.40 sit yaw=0
+note jcom Slag tipper's perch | The tippers sat up here on breaks, out of the foreman's sight.
+loot jcom Plank*6;Rope*3;MetalIngot*1
+prop jcom loot.refill=0
+place Loot_ChestSmall jbom at 1.30 3.21 h=11.00 sit yaw=0
+note jbom Slag stack prize | A tin hidden on the last stack - a tipper's winnings.
+loot jbom MetalIngot*2;CopperIngot*2;TitaniumIngot*1
+prop jbom loot.refill=0
+place Zone_Trigger jyom at 1.30 3.21 h=12.00
+prop jyom zone.id=jump_om_finale
+prop jyom zone.radius=1.8
+prop jyom zone.repeat=never
+prop jyom zone.message=The top of the slag stacks. The whole ore line in view: knob, yard, mine.
+pop
+# --- end of jump course om ---
+# E The assay plane (north-east): the company's ore plane, down on the shore field
+call ar_plane x=42 z=34 h=3 yaw=200 al=assayplane crate=assaycrate
+# F The ore barge (south-east): run aground on the beach below the knob
+call hw_wreck x=50 z=-34 h=2 yaw=30 obj=BoatStranded al=orebarge crate=bargecrate r=9
+# G Grey's second claim (north-west): a rock with a hole in it, its mouth to the sea, boulders across it
+call ar_cave x=-48 z=34 h=3 yaw=0 al=greyrock chest=greyclaim
+# (c3z40: the rock's back corner (west, 16 m out) hung 11.3 m over the wet beach past the pad - the ground brought up
+# dry under it so the hill closes round it, CIGroundIslands 11-21)
+# (c3z46 11-21: still a gap under the rock's back corner, 11.5 m: the ground at -1.8, the rock's outer slab's underside 9.7 m - the smooth after the small flatten
+# had taken the mound back down. Now a wider rock mound up under the rock's overhang, smoothed and laid again on top)
+brush flatten at -63 27.1 r=7 s=20 frames=300 h=10.2
+brush smooth at -63 27.1 r=10 s=4 frames=20
+brush flatten at -63 27.1 r=4.5 s=20 frames=300 h=10.2
+brush rock at -63 27.1 r=9 s=20 frames=30
+clear at -63 27.1 r=9
+place SmallBoulder4 - at -49 47 ground yaw=40 scale=0.9
+place SmallBoulder4 - at -45.5 51 ground yaw=110 scale=0.8
+# H Powder Hill (north-east, by the plane): the company's powder store on its top, away from the men
+call hw_mount x=72 z=38 b=16 h=12
+call hw_trail x=72 z=38 b=16 h=12 a0=240 turn=200 n=16 h0=3
+brush flatten at 72 38 r=7 s=20 frames=400 h=12
+call ab_ruin x=72 z=38 h=12 yaw=200 w=3 d=2 al=powderstore
+place Crate_Big_01 - at 74.5 41 h=12 sit yaw=15
+# I Pine Top (north): a wooded rise between Prospect Hill and the plane
+brush flatten from 8 48 to 18 58 r=8 s=20 frames=500 h=3
+call hw_mount x=24 z=64 b=14 h=9
+# J The expedition's camp (west point): Dr. Calder's tents on a low point past Miners' Row
+brush flatten from -66 -6 to -78 4 r=9 s=20 frames=500 h=3
+brush flatten at -84 6 r=13 s=20 frames=500 h=3
+brush smooth at -84 6 r=17 s=4 frames=40
+brush flatten at -84 6 r=9 s=20 frames=400 h=3
+clear at -84 6 r=10
+place Balboa_DecorationPrefabBase_SimpleTent - at -86.5 8.5 h=3 sit yaw=120
+# (11-03 fixC, CIFloatingSweep: the tent's base stood up to 1.26 m over the slope, set on the ground)
+place Balboa_DecorationPrefabBase_SimpleTent - at -81 9 ground sit yaw=200
+place campfire_1 - at -83.5 5 ground sit
+place Placeable_Table_Basic calderdesk at -87 3.5 ground sit yaw=30
+place Crate_Big_01 - at -88.5 6.5 ground sit yaw=70
+# K The slag spit (south): the tip's waste run out into the sea, carts tipped where they stopped
+brush flatten from -6 -77 to 4 -92 r=9 s=20 frames=500 h=2.5
+brush smooth from -6 -78 to 4 -92 r=10 s=4 frames=40
+clear from -8 -74 to 4 -92 r=9
+place SmallBoulder4 - at -3 -81 ground yaw=10 scale=0.7
+place SmallBoulder4 - at 1.5 -88 ground yaw=130 scale=0.6
+place VP_Wagon02 - at -5.5 -77 ground sit yaw=60 tilt=14
+# The new land planted (pines, birches, berries as on the core)
+call ab_plants_forest x=64 z=-4 r=24 seed=26101
+call ab_plants_forest x=-52 z=-10 r=18 seed=26111
+call ab_plants_forest x=-60 z=-40 r=10 seed=26121
+call ab_plants_forest x=27 z=-52 r=14 seed=26131
+call ab_plants_forest x=40 z=30 r=14 seed=26141
+call ab_plants_forest x=-46 z=30 r=14 seed=26151
+call ab_plants_forest x=36 z=-6 r=10 seed=26161
+call ab_plants_forest x=-30 z=-30 r=8 seed=26171
+call ab_plants_forest x=72 z=38 r=16 seed=26197
+call ab_plants_forest x=24 z=64 r=16 seed=26201
+call ab_plants_forest x=-80 z=0 r=12 seed=26211
+
+# --- The mine: Balboa's dead-end cave as the rock mound, its mouth to the east; floor 4.2 m up -----------------
+place BalboaCave_DeadEnd mine at 0 -18 h=11.7 yaw=90
+# (its hill is cut where it would stand over deep sea: the mound closed pools of sea under it at the south shore)
+prop mine cave.seacut=1
+# (fo2 11-19: the sand in front of the mouth lay 2-3 m under its floor (4.25 m): a step no player could climb.
+# cave.foot=dry rounds it up to the floor; dome=6 keeps the hill off the minehead yard (uncapped it spread 50+ m))
+prop mine cave.foot=dry
+prop mine cave.dome=6
+
+# --- The portal: timber posts and a lintel at the mouth, and timbering further in ------------------------------
+for tx -5 6 11
+place Relay_support_beam_wood - at $tx -24.3 h=1 rot=0,0,-90
+place Relay_support_beam_wood - at $tx -14.6 h=1 rot=0,0,-90
+place Relay_support_beam_wood - at $tx -24.6 h=10 rot=0,0,0 yaw=90
+next
+# (the mouth frame at x 17: its south post stood 1.7 m short of the lintel - round 5, CIFloating; raised to meet it)
+# (11-19: on the IG5 ground its foot stood 0.8 m over the ground - CIFloating fix-open; down to the ground, a little longer so its top stays)
+place Relay_support_beam_wood - at 17 -24.3 h=1.85 rot=0,0,-90 sx=1.09
+place Relay_support_beam_wood - at 17 -14.6 h=1 rot=0,0,-90
+place Relay_support_beam_wood - at 17 -24.6 h=10 rot=0,0,0 yaw=90
+
+# --- Inside: rails of beams on the floor, ore carts, lanterns on crates --------------------------------------------
+# (rails of beams every 3.4 m from 14 to -9.8, gaps where the den's room ground is not cut level with its floor. The
+# ground check gives a beam's place by its middle, 3.62 m west and 0.55 m north of its pivot (the beam runs west from
+# it), so c3z46/47 took out the wrong four. The ones it meant, from the saved island: 10.6 -18.9 set up 1.8 m by the
+# save's settle (floating 1.6 m), 7.2 -19.9 0.37 m under the ground, both at 0.4 set up 1.7-1.8 m (floating 1.1-1.3 m);
+# -3 set up 1.0-1.1 m: those five not placed. 7.2 -18.9 and 3.8 -19.9 were never out of place: back in - c3z57)
+place Beam_Long_01 - at 14 -19.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at 14 -18.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at 10.6 -19.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at 7.2 -18.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at 3.8 -19.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at 3.8 -18.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at -6.4 -19.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at -6.4 -18.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at -9.8 -19.9 h=4.25 rot=0,0,0
+place Beam_Long_01 - at -9.8 -18.9 h=4.25 rot=0,0,0
+place VP_Wagon02 - at 9 -19.4 h=4.25 sit yaw=90
+place VP_Wagon02 - at -1 -19.4 h=4.25 sit yaw=90
+place VP_Wagon02 orecart at -11 -19.4 h=4.25 sit yaw=90
+# (the near crate 4 m further in and off the south wall: at 12 -23.6 the den's floor doesn't reach under it by the mouth - it stood 1.24 m over the ground let down under the rock, 2026-10-21; its lantern on its top, 0.433 m up)
+place Crate_Big_01 - at 8 -23.2 h=4.2 sit yaw=10
+place Placeable_Lantern_Metal - at 8 -23.2 h=4.65 sit
+# (c3z47: at 2.5 -23.4 it stood in the den's south wall, its top 0.74 m under the ground; c3z54: 1.2 m further in it was
+# still 0.46 m under - the room's ground rises there to the wall: that crate and its lantern taken out, two crates left)
+place Crate_Big_01 - at -6 -23.6 h=4.2 sit yaw=20
+place Placeable_Lantern_Metal - at -6 -23.6 h=4.65 sit
+place VP_Cable_Roll01 - at 8 -15.2 h=4.2 sit
+place Cableroll_02 - at -3 -24 h=4.2 sit
+# (no ore lying in the tunnels: Raft has its ore under water only - the user, 2026-10-03; the last ore cart holds the mine's ore)
+place Zone_Trigger deep at 0.5 -19.4 h=5.7
+place Creature_Boar burrower at -9 -19.4 h=4.8
+place Zone_Atmosphere minedark at -2 -19.4 h=7.5
+place Zone_Sound minesound at 2 -19.4 h=6
+
+# --- The yard in front: the miner's locker, the notice, a tent and a fire, the spoil heap ------------------------
+place "Balboa_DecorationPrefabBase_SmallLocker" locker at 22.4 -13.2 sit yaw=270
+place Note_Sign notice at 22.5 -24.5 yaw=60
+place Balboa_DecorationPrefabBase_SimpleTent - at 25 -7.5 sit yaw=200
+place campfire_1 - at 22 -8.2 sit
+# (c3z40: its 11 m base stood 0.78 m over the ground falling away at its south-west end - set 0.5 m into the yard)
+place VP_RubblePile_Medium02 - at 27 -17 sit y=-0.5 yaw=40
+# (c3z47: the old line beside it was left in - a second heap 0.64 m in the air there; taken out)
+place Cableroll_01 - at 24.5 -26 sit
+place VP_Wagon02 - at 25.5 -12.5 sit yaw=30 tilt=8
+place Zone_Trigger minehead at 22 -19 y=1.5
+
+# --- Settings, notes, behaviours, quest ---------------------------------------------------------------------
+# --- Things to gather, as suits the island (the user, 2026-10-05): pines, berries, birches ----------
+scatter "Pickup_Landmark_Tree_Pine" 3 at 0 0 r=23.8 seed=4325 free=5
+scatter "Pickup_Landmark_BerryBush" 3 at 0 0 r=23.8 seed=4335 free=3
+scatter "Pickup_Landmark_Tree_Birch" 3 at 0 0 r=23.8 seed=4345 free=5
+# --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
+call shallows r=54 deep=5 n=1
+
+# --- DEEP 10-25: Prospect Hill - Elias Grey's camp on the top, his note, his cache, his nuggets ---------------------
+call hw_zone x=-5.0 z=27.0 al=prospectfootz id=prospectfoot r=5 msg="Steps cut into the hill's side, and an old pick driven in as a marker."
+call hw_zone x=-5 z=42 al=prospecttopz id=prospecttop r=7 h=1 msg="Prospect Hill. A cold camp, a pan and a sieve - and below, the mine's mound across the island."
+place Balboa_DecorationPrefabBase_SimpleTent - at -7 44 h=13 sit yaw=160
+place campfire_1 - at -3 41 h=13 sit
+place Note_Paper greynote at -1.5 39.5 h=13.1 drop yaw=200
+call hatchcache x=-9 z=39 r=2 seed=32059 alias=prospecthatch chest=prospectstash items=Nail*8;Rope*2;CopperIngot*2;MetalIngot*1
+scatter "Pickup_Landmark_Tree_Pine" 3 at -5 42 r=14 seed=32060 free=3
+scatter Bush2 3 at -5 42 r=14 seed=32061
+call treasure x=-8 z=53 r=12 n=1 seed=32058 kind=0
+prop treasure32058 treasure.loot=CopperIngot*2;MetalIngot*2;Nail*6
+
+# --- ABYSS 10-26: the new areas' zones, notes, machine, puzzles and secrets ------------------------------------------
+# Miners' Row: the foreman's note on the first cottage's table, Old Harlan, the three lamps
+place Note_Paper dorseynote at -45.75 0 h=5.45 drop yaw=20
+call hw_zone x=-52 z=-10 al=rowz id=minersrow r=9 h=1 msg="Miners' Row. Three cottages, roofs gone, and lamp-posts down the middle of the street."
+place Story_Islander harlan at -48.5 -14 ground
+prop harlan obj.name=Old Harlan
+prop harlan islander.pose=lean
+prop harlan talk.text=You came for the mine, then. Everyone does.\n---\nThe company lit these lamps every night. Lamp one and lamp three, and the middle one minds itself. Dorsey called it the all-clear.\n---\nMy tin is under the street somewhere. When all three burn I'll remember where.
+place Crate_Big_01 - at -47.5 -15.2 ground sit yaw=20
+call ab_lamp x=-46 z=-10 al=rowlamp1 nm="Row lamp 1" grp="Row lamps" on=0
+call ab_lamp x=-52 z=-10 al=rowlamp2 nm="Row lamp 2" grp="Row lamps" on=1
+call ab_lamp x=-58 z=-10 al=rowlamp3 nm="Row lamp 3" grp="Row lamps" on=0
+prop rowlamp1 on.use=light|Row lamp 2|toggle
+prop rowlamp2 on.use=light|Row lamp 1|toggle\nlight|Row lamp 3|toggle
+prop rowlamp3 on.use=light|Row lamp 2|toggle
+prop rowlamp1 on.alllit=show|harlantin\nmessage||All three lamps burn. Old Harlan points at a loose stone in the street.
+call ab_hidden x=-52 z=-13.5 al=harlantin
+note harlantin Harlan's tin | Old Harlan's tin, under a stone of the street: his pay from the last shift, never spent.
+loot harlantin CopperIngot*3;MetalIngot*2;Battery*1;TradeToken*2
+# Copper Knob: the zone at its foot and on top, the winding key in the headframe's deck box
+call hw_zone x=41 z=-4 al=knobfootz id=knobfoot r=5 msg="Copper Knob. A path cut round the hill to the headframe on its top."
+call hw_zone x=64 z=-4 al=knobtopz id=knobtop r=8 h=1 msg="The top of Copper Knob. The headframe's wheel is rusted still; the whole ore line runs down from here to the mine."
+note windbox Headframe deck box | A box bolted to the headframe's deck: the winding key, a crank as long as your arm, stamped WINCH No. 2.
+loot windbox story:windkey*1;Rope*2;Plank*3
+# The flooded quarry: the rim, the pump house on the pit's floor and its strongbox
+call hw_zone x=-46 z=-30 al=quarryz id=quarry r=6 h=1 msg="The flooded quarry. Steps go down into green water - and a roof shows ten metres under."
+note pumpbox Pump house strongbox | The pump house's strongbox, dry inside: the pump fuse, wrapped in oilcloth, labelled WINCH CIRCUIT.
+loot pumpbox story:pumpfuse*1;CopperOre*3;Battery*1
+# The mine winch in the yard: both parts, and it hauls the cage up - and the cage holds the foreman's last box
+call hw_machine x=27 z=-22 yaw=90 al=minewinch nm="Mine winch" a=windkey b=pumpfuse done=winch rew=winchchest rnote=winchnote msg="The winch turns. Up the shaft comes the cage - and in it, the foreman's box." hint="The winch has no crank and no fuse. Dorsey's note says where they went."
+note winchchest Foreman's box | Foreman Dorsey's box, hauled up in the cage: his lamp oil, spare batteries and the mine's tally book.
+loot winchchest Battery*2;Rope*2;MetalIngot*2;CopperIngot*1
+note winchnote Tally book page | MINE No. 2 - LAST SHIFT\n\nCage up: 6 men. Cage down: 0.\nCart 14 left at the end of Tunnel 3, full.\nThe thing in the burrow does not like light. Go in lit or not at all.\n- D.
+# The expedition's camp: Dr. Calder's field note on her desk
+place Note_Paper caldernote at -87 3.5 ground y=1.1 drop yaw=30
+call hw_zone x=-84 z=6 al=camp1z id=expeditioncamp r=7 msg="Tents of good canvas, newer than anything on the island. A flag: THE ABYSS EXPEDITION."
+# Lamp tallies: five tin tags of the shift's lamps, lost about the island (a set: a secret)
+call ab_piece x=-55 z=-17 al=tally1 set="Lamp tallies" nm="Lamp tally 1"
+call ab_piece x=76 z=4 al=tally2 set="Lamp tallies" nm="Lamp tally 2"
+call ab_piece x=75.5 z=34 al=tally3 set="Lamp tallies" nm="Lamp tally 3"
+call ab_piece x=45 z=-38 al=tally4 set="Lamp tallies" nm="Lamp tally 4"
+call ab_piece x=-62 z=-40 al=tally5 set="Lamp tallies" nm="Lamp tally 5"
+prop tally1 on.set=give||TitaniumIngot*1;CopperIngot*2\nmessage||All five lamp tallies. Every man of the last shift is counted now.
+# The assay plane, the ore barge and Grey's second claim: what's in them
+note assaycrate Assay plane's crate | The assayer's crate: sample bags, a scale, a flask of acid - and the company's best samples, never flown out.
+loot assaycrate CopperOre*3;MetalOre*3;Glass*2
+prop assaycrate loot.refill=0
+note bargecrate Ore barge's crate | A crate from the ore barge's hold: rope, bolts and a ship's lantern.
+loot bargecrate Rope*3;Bolt*3;Scrap*2
+note greyclaim Grey's second claim | Elias Grey's second claim, hidden in a hole at the island's back: the vein he never told the company about.
+loot greyclaim TitaniumOre*3;CopperIngot*2;MetalIngot*2
+prop greyclaim loot.refill=0
+call hw_zone x=-48 z=39 al=greyz id=greyclaim r=4 msg="A hole in the rock, behind boulders. Pick marks on the walls - fresh, for a mine this old."
+call treasure x=-30 z=-50 r=8 n=1 seed=26181 kind=0
+prop treasure26181 treasure.loot=CopperIngot*2;TitaniumOre*1;Nail*8
+
+info title=Old Mine Islet
+info author=Custom Islands
+info description=A wooded mining island as big as Raft's own: a rock mound with an old mine inside, a headframe on Copper Knob, a miners' row, a flooded quarry with a pump house under the water, slag stacks, an assay plane and an ore barge - and a prospector's camp on the wooded hill. Pitch dark in the mine, where something big has dug in. Bring a light.
+# (the slag stacks' hop course: CIReach has no jumps across gaps - old_mine_islet.play goes to these instead)
+island reach.byplay=Slag tipper's perch;Slag stack prize;jump_om_finale
+island on.arrive=message||A rock mound with a timbered mine mouth. Rails run into the dark.
+
+note greynote Prospector Elias Grey's note | E. GREY - FIRST CLAIM, OLD MINE ISLET\n\nI found the vein from up here. You can see the colour in the rock of the mound when the sun is low, a rusty stripe down one face. I staked the claim, and the company built the mine around my stake and paid me a tenth of what it was worth.\n\nThey dug too deep. The lowest tunnel broke into a burrow under the mound, and something big lives in it. It came out of the dark and the men ran, and the last cart was left full at the end of the line.\n\nTake the head lamp from the miner's locker before you go in. It is darker down there than you think.\n\nMy tools are under the hatch by the tent. My nuggets I buried at the foot of the hill on the sea side. The company never saw them.
+note notice Mine notice | ISLET MINE No. 2 - CLOSED\n\nTunnel 3 broke into an old burrow. Something big lives down there now, and it does NOT like lamps going out.\n\nThe last ore cart is still at the end of the line - full. Whoever brings it out keeps half.\n\nTake a head lamp from the locker. - The pit boss
+story windkey|Winding key|Bolt|The mine winch's winding key, from the headframe's deck box on Copper Knob.
+story pumpfuse|Pump fuse|Battery|The winch circuit's fuse, from the strongbox of the pump house under the flooded quarry.
+story winch|Mine winch running|Placeable_Lantern_Metal|You ran the mine winch with its key and fuse: the cage came up.
+note dorseynote Foreman Dorsey's note | FOREMAN H. DORSEY - MINE No. 2\n\nShift's over and the mine is shut. The thing in Tunnel 3 had Pike's lamp off him and nearly Pike.\n\nI have taken the winch apart so no fool goes down the cage after the cart: the winding key is in the deck box on the headframe up Copper Knob, the fuse is in the pump house strongbox. The quarry flooded on us in the spring, so the pump house is under the water now - you'll have to swim for it.\n\nPut both back in the winch in the yard and the cage comes up. My box is in it, with the tally book. Read it before you go down.\n\n- H. Dorsey
+note caldernote Dr. Ruth Calder's field note | THE ABYSS EXPEDITION - FIELD NOTE 1\n\nWe start where the company stopped. Their surveys say the vein under this islet runs down, deeper than any shaft - towards a trench nobody has charted.\n\nOld Harlan will not leave the row. He says the lamps keep the thing in the mine below. I think he keeps the lamps.\n\nNext: a civil-defence atoll still sends a call sign. If the shelter's radio works, we can listen further down.\n\n- R. Calder
+note locker Miner's locker | A miner's locker: a head lamp with a spare battery, gloves worn through at the fingers, a lunch tin (empty).
+loot locker HeadLight*1;Battery*1;Leather*2
+prop locker loot.refill=0
+note orecart Last ore cart | The last ore cart of Islet Mine No. 2, still full: ore, a pit boss's bonus envelope and the blueprint of the detector they used to find the veins.
+loot orecart Blueprint_MetalDetector*1;MetalOre*6;CopperOre*4;TitaniumOre*2
+prop orecart loot.refill=0
+
+prop minehead zone.id=minehead
+prop minehead zone.radius=6
+prop minehead zone.message=The old mine. Rails disappear into the dark - and claw marks on the timbers.
+prop deep zone.id=deep
+prop deep zone.radius=4
+prop deep zone.message=Something huge grunts in the dark at the end of the line!
+prop burrower creature.count=1
+prop burrower creature.size=1.9
+prop burrower creature.health=4
+prop burrower creature.damage=1.6
+prop burrower creature.respawn=0
+prop burrower creature.zone=deep
+prop burrower tint.color=#3d2f26
+prop burrower tint.amount=0.5
+prop minedark atmo.fog=#050403
+prop minedark atmo.fogAmount=0.85
+prop minedark atmo.light=#3a3020
+prop minedark atmo.lightAmount=0.85
+prop minedark atmo.particles=mist
+prop minedark zone.radius=15
+prop minesound sound.event=event:/amb/cave
+prop minesound sound.volume=0.7
+prop minesound zone.radius=18
+
+# --- 11-04 (Abyss caves, G6): the old workings ------------------------------------------------------------------
+# The back drift: the company's first drift into the rock mound, from its back (the side away from the yard), until it
+# broke into a cavern (the cave tool: a den room at its end; it keeps 7 m of rock from the mine's own tunnel). Tunnel 1
+# on Copper Knob: the first workings, dug by hand into the knob's foot by the shore before the company sank the main
+# mine - two adits (the second the man-way out), a drift between them and a side drift to the old powder room, the
+# deepest, where a hewer left his chest and his note. Not as the plan first had it: dug passages can't join the cave
+# tool's pieces or the mine's mound and climb at most 25 degrees (no ladder shaft up to the headframe: the man-way is
+# the second adit), the knob's plateau keeps them 6 m off the headframe, and Grey's old den is across the island.
+call kit_st x=-12 z=22 yaw=180 len=7 end=room size=0.7 dirt=1 mush=1 stone=1 vines=1 as=backdrift
+# (both adits open level with the ground outside: the shore adit off the flat by the knob's foot, climbing to the
+# drift; the man-way along the ledge above the south slope - 11-04 look test: mouths 4 m up a slope had no way in)
+# (11-05: the man-way's ledge - its mouth opened on a 1 m lip of a spur over the deep south inlet, the walk-in slid off
+# it into the sea: a landing level with its floor, and a path along the south shore down to the flat by the knob's foot)
+macro om_ledge x0=0 z0=0 x1=0 z1=0 h0=0 h1=0 n=4
+for k 0 $n
+set t {$k/$n}
+brush flatten at {$x0+($x1-$x0)*$t} {$z0+($z1-$z0)*$t} r=1.8 s=20 frames=300 h={$h0+($h1-$h0)*$t}
+clear at {$x0+($x1-$x0)*$t} {$z0+($z1-$z0)*$t} r=2.2
+next
+end
+# (round 4, 11-05, REACH: the two inlets' notches still left the swimmer under a bank over deep water - out of the sea
+# needs a floor under the swimmer: a ramp from each bank down under the water, 4 m long)
+# (round 4b, 11-05: those ramps were too short and too steep - the flatten stalled half way down, a 1 m step was left
+# at the waterline. Now long ramps at about 0.4 m per m, from the bank top down under the water: om_ramp, stronger)
+macro om_ramp x0=0 z0=0 x1=0 z1=0 h0=0 h1=0 n=4
+for k 0 $n
+set t {$k/$n}
+brush flatten at {$x0+($x1-$x0)*$t} {$z0+($z1-$z0)*$t} r=1.8 s=20 frames=600 h={$h0+($h1-$h0)*$t}
+clear at {$x0+($x1-$x0)*$t} {$z0+($z1-$z0)*$t} r=1.5
+next
+end
+call om_ramp x0=-38 z0=-10.5 x1=-42 z1=-19.5 h0=3.4 h1=-1.2 n=13
+call om_ramp x0=17.5 z0=-26 x1=17.5 z1=-32.5 h0=1.2 h1=-1.4 n=10
+# (the slag spit: steep both sides, the only land to the slag stacks - a ramp down its east side into the sea)
+call om_ramp x0=-1.0 z0=-77 x1=2.2 z1=-84 h0=1.3 h1=-1.2 n=10
+# (a tipped cart on the spit, set down after the ramp so it sits on the ramp's ground; the pond ramp starts 1.7 m clear of
+# the portal post at 17 -24.3 - its clear had taken the post and left the lintel hanging)
+place VP_Wagon02 - at 0.5 -84.5 ground sit yaw=150 tilt=20
+# (the wedge under Grey's den hill: its skin hangs 3-5 m over the slope and closes on the shore side - a drop in, no
+# way out. The ground under it raised to 1 m under the skin, so nobody fits in)
+brush flatten from -36.3 18 to -35.0 18 r=1.2 s=20 frames=600 h=4.1
+brush flatten from -36.3 19.5 to -35.0 19.5 r=1.2 s=20 frames=600 h=5.2
+brush flatten from -36.3 21 to -35.0 21 r=1.2 s=20 frames=600 h=6.4
+brush flatten from -36.3 22.2 to -35.0 22.2 r=1.2 s=20 frames=600 h=7.4
+# (Grey's claim: the bear cave's mouth opens on a shelf 3.4 m up with cliffs into deep sea on three sides - its low
+# east lip raised to the shelf, and a ladder up the east cliff from the water)
+brush flatten from -49.9 51.5 to -49.9 55.5 r=1.2 s=20 frames=600 h=3.3
+place LandmarkLadder_6m greyladder at -46.4 53.5 h=-3.4 yaw=270
+# (the ore barge's yard: boxed in by the wreck and two cliffs - a ladder up the south cliff from the water)
+place LandmarkLadder_6m bargeladder at 52 -41.8 h=-4.4 yaw=0
+brush flatten at 67.2 -20.2 r=2.6 s=20 frames=600 h=5.6
+clear at 67.2 -20.2 r=3.0
+call om_ledge x0=67.2 z0=-20.2 x1=63.2 z1=-22.4 h0=5.6 h1=5.2 n=4
+call om_ledge x0=63.2 z0=-22.4 x1=59.7 z1=-21.8 h0=5.2 h1=4.5 n=4
+call om_ledge x0=59.7 z0=-21.8 x1=55.7 z1=-20.3 h0=4.5 h1=3.8 n=4
+call om_ledge x0=55.7 z0=-20.3 x1=52.2 z1=-18.0 h0=3.8 h1=3.3 n=4
+call om_ledge x0=52.2 z0=-18.0 x1=48.7 z1=-15.0 h0=3.3 h1=2.9 n=4
+dig 44.7,-12.0 54.5,-9.0 r=1.75 slope=12 as=oldwork
+dig 64.7,-19.4 61.2,-19.0 57.5,-13.5 54.5,-9.0 r=1.75 slope=-5 as=oldwork
+dig 54.5,-9.0 54.0,-4.5 r=1.75 slope=-10 as=oldwork
+dig 54.0,-4.5 55.0,1.0 r=3.0 as=oldwork
+# (11-05 user: monsters in caves - two rats in the old work's drift, between the man-way and the chest chamber,
+# 6+ m from both; the shore adit is a second way past them)
+place Creature_Rat oldrats at 59.0 -15.8 h=6.0 drop
+prop oldrats creature.count=2
+prop oldrats creature.respawn=0
+caveloot oldwork dirt=3 mush=2 stone=2 vines=2
+# cavecheck inside minerchest oldrats
+place Loot_ChestSmall minerchest at 53.0 -0.7 h=5.5 drop yaw=240
+prop minerchest obj.name=minerchest
+prop minerchest loot.refill=0
+note minerchest Miner's chest | MINE No. 2 - TUNNEL 1\n\nWe dug this one by hand, before the company came with the winch and the rails. Powder kept in here, dry, away from the lamps.\n\nThe company says Tunnel 1 is played out. It isn't. The copper runs on under the knob, down towards the headframe. They wanted the deep vein and the deep vein only.\n\nIf the roof talks, go out by the man-way, the second adit, not back the way you came.\n\n- T. Pike, hewer
+loot minerchest CopperOre*4;MetalOre*2;Rope*2;Battery*1
+
+quest title=Down the Old Mine
+quest intro=An old mine in a rock mound, closed since a tunnel broke into a burrow. The notice at the mouth says the last ore cart is still down there - and the foreman took the mine winch apart before he left.
+step reach|minehead|1|Head for the big rock mound and find the old mine at its foot
+step read|Mine notice|1|Read the mine notice
+step open|Miner's locker|1|Open the miner's locker by the mine mouth and take the head lamp
+step read|Foreman Dorsey's note|1|Read the foreman's note on the table of a roofless cottage on Miners' Row
+step reach|knobtop|1|Climb Copper Knob to the tall headframe on its top
+step collect|story:windkey|1|Open the box on the headframe's deck and take the winding key
+step reach|quarry|1|Go to the flooded quarry, the big pit full of green water
+step collect|story:pumpfuse|1|Dive to the pump house on the quarry floor and open its strongbox for the fuse
+step collect|story:winch|1|Use the key and the fuse on the mine winch beside the mine mouth
+step reach|prospecttop|1|Climb Prospect Hill, the wooded hill with a campfire on top
+step read|Prospector Elias Grey's note|1|Read the prospector's note: what lies at the bottom of the mine
+step reach|deep|1|Light the lamp and follow the rails into the dark to the deep tunnel
+step kill|Warthog|1|Face the beast at the end of the line
+step open|Last ore cart|1|Bring out the last ore cart
+step blueprint|Blueprint_MetalDetector|1|Take the metal detector plans from the last ore cart
+quest done=The beast is gone and the last ore cart is yours - half of it, anyway.
+quest reward=MetalIngot*3;Nail*10
+
+# Buried treasure (reach audit 10-24: a late island of its story line needs one): the metal detector finds it, the shovel digs it
+call treasure x=0 z=0 r=29 n=1 seed=8951
+prop treasure8951 treasure.loot=TitaniumOre*2
+
+# (generator rock and bushes left standing 1.4-7.4 m over the ground the mine's hill and cuts lowered at its north end - CIFloating fix-open 11-19)
+clear at -7.89 15.77 r=1 only=SmallRock_01
+clear at -6.93 17.71 r=1 only=Balboa_Bush_02
+clear at -6.73 20.76 r=1 only=Balboa_Bush_01
+clear at -5.08 15.18 r=1 only=Balboa_BigBush_01
+# (c3 round 3 11-21: CISheetIslands found bare cliff walls at the waterline here, drawn as stretched sheets. Their feet
+#     sloped as rock talus down to 10 m under the sea - a pit or a dive shaft keeps its depth, a narrow one is left open)
+# (c3z61: the sea channels and inlets between the islet's rocks still sheer 10-50 m walls seen from a raft - 140 faces
+#     between two walls the talus leaves open - so rock stood in their waterline band (rocks=), up to their tops)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+reseat trees
+# (c3z40: eight generator trees north of the mine (12 -1..21 17) stood 1.8-6.2 m deep in the ground round them, past what
+# the save's reseat sets back - taken off, CIGroundIslands 11-21)
+clear at 13 9 r=13 only=(?i)Tree
+
+save Old Mine Islet

@@ -1,0 +1,454 @@
+# Fleetbreak Moorings - the third island of the library's plan The City That Never Sank (SL13, Highwater, chapter 3)
+# The Free Fleet's harbour: a drowned office block whose roof went wild into a jungle garden, and round it a ring of
+# ship hulks moored as a harbour wall, plank gangways between them. The Fleet's chart room stands on the biggest hulk's
+# deck; Balboa-like vines close the stair up to the roof garden, where escaped boars root among mango and banana trees.
+# Puffers drift in the moorings. Quest "The Free Fleet" (22 steps, STORY 10-24: the dive first, Crane's decree, the flagship's log, a friend's signal on the fell; the foghorn lever gone): the chart room, the Fleet's articles, the machete's
+# plans, the vines and the roof garden, three boars, the fuel tank's and the fuel pipe's plans, Teo's log, the biofuel
+# press, the Fleet's strongbox (goo, leather and a forged Authority pass), the contract offer. Contract "Filters Past
+# the Boom" (5): the boom, three filter crates off the hulks, the Rookery's drop, the receipt, the reward (fleetfriend).
+#
+# Points: the roof garden 0 0 (a plateau about 7 m up, r about 18); the stair up its south face at 0 -19; the chart
+# room x -3..3, z -41.5..-32.5 (deck 1 m); hulks round the ring at about r 44; the boom along z 46 from x -12 to 12;
+# the Rookery's drop (a raft of foundations with a flag) at 40 -10.
+include lib_sea
+include lib_rt
+include lib_huts
+include lib_highwater
+include lib_areas
+include lib_features
+# RESIZE 10-24b: Radius 36 -> 85 (Height 8 -> 8), the old content moved 0 -49 as one frame (push) so its sea side stays at
+# DEEP 10-24: Mastback Fell: a forty-metre fell with the Fleet's signal mast, the flagship's deckhouse sunk at the moorings, and a foghorn that wakes the harbour.
+# the coast; the island grows behind it. The ring of hulks, the boom and the Rookery's drop were moved out to the new coast as an arc of moorings (hulks south-east and south-west, the boom off the north shore, the drop in the north-east).
+new
+gen Trees=0.3 Bushes=0.3 Rocks=0.43 Harvest=0.3 BeachThings=0.25
+gen Seed=13301 Radius=85 Height=8 Roughness=0.3 Peaks=1 Shape=0 Style=0 PeakShape=0.2 Cliffs=0.6 BeachWidth=0.3
+gen Water=0.5 SeaRocks=0.2 SeaFinds=0.4 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=0.4
+generate
+push at 0 -49
+
+# --- Terrain: the roof garden a plateau; a level for the stair's foot ----------------------------------------------
+brush flatten at 0 0 r=16 s=20 frames=300 h=7
+brush flatten at 0 -24 r=5 s=20 frames=200 h=1.2
+brush flatten from 0 -25 to 0 -31 r=2.5 s=8 frames=60 h=0.4
+pop
+# --- DEEP 10-24 terrain: Mastback Fell (south-west, summit 40 m, base r 28), its trail, the drowned flagship's deckhouse (-12 m) ------------
+call hw_mount x=-46 z=-42 b=28 h=40
+call hw_trail x=-46 z=-42 b=28 h=40 a0=47.6 turn=300 n=40 h0=3
+brush flatten at -50.26 -55.44 r=2.6 s=20 frames=200 h=21.5
+clear at -50.26 -55.44 r=3
+call hw_basin x=-76 z=26 r=14 h=-12
+brush flatten at -74 -6 r=4 s=8 frames=60
+clear at -74 -6 r=6
+origin
+push at 0 -49
+clear at 0 -21 r=5
+clear from 0 -24 to 0 -44 r=6
+
+# --- The stair up the roof garden's south face, Balboa-like vines across its head --------------------------------------
+ramp Block_Floor_Wood from 0 -24 1.2 to 0 -16.5 7 len=1.5 top=0
+ramp Block_Wall_Fence_Rope from -0.75 -24 1.2 to -0.75 -16.5 7 len=1.5 top=-0.1
+ramp Block_Wall_Fence_Rope from 0.75 -24 1.2 to 0.75 -16.5 7 len=1.5 top=-0.1
+place ChoppableVines gardenvines at 0 -15.5 ground yaw=0
+place ChoppableVines gardenvines2 at -1.6 -15.3 ground yaw=10
+place ChoppableVines gardenvines3 at 1.6 -15.3 ground yaw=-10
+place RT_Wall1 - at -4 -15 ground yaw=0
+place RT_Wall1 - at 4 -15 ground yaw=0
+place Zone_Trigger gardenzone at 0 -6 ground y=1
+
+# --- The roof garden: the biofuel press, boars, fruit --------------------------------------------------------------
+place Loot_Chest presschest at 6 -4 ground sit yaw=200
+place "VG_DecorationPrefabBase_Engine Variant" press at 7.6 -5.6 ground sit yaw=200
+place Placeable_Cropplot_Large - at -6 -6 ground sit
+place Placeable_Cropplot_Large - at -6 -2 ground sit
+place Pickup_Landmark_Tree_Mango - at -8 6 ground sit
+place Pickup_Landmark_MangoTree - at 4 9 ground sit
+place Pickup_Landmark_Tree_Banana - at 10 4 ground sit
+place Pickup_Landmark_Tree_Banana - at -10 -9 ground sit
+place Pickup_Landmark_Tree_Banana - at 0 12 ground sit
+scatter Pickup_Landmark_BerryBush 3 at 0 0 r=14 seed=13302 free=2
+place Creature_Boar boars at -2 4 ground
+
+# --- The chart room on the biggest hulk's deck ---------------------------------------------------------------------------
+place BoatStranded hulkbig at 0 -49 ground sit y=-1.2 yaw=90
+# (1.5 m nearer the middle of the hulk: its door stood 1 m over the narrowing stern, CIGroundIslands 10-25)
+push at 3 -38.5 h=1
+call hw_penthouse d=10 a=hull f1=RT_WallWindow1 f2=RT_Wall1 b1=RT_WallWindow1 b2=RT_WallDoor1 l2=RT_WallDoor1 r2=RT_WallDoor1
+# (the chart table's mesh lies 12.6 m from its pivot: centred)
+place MapTable - at -3 0 y=0.1 sit centred scale=0.6
+place Note_Board articles at -5.9 -3 y=1.2 yaw=90
+place Note_Board decree at -5.9 1 y=1.2 yaw=90
+place Loot_Chest bosunlocker at -5.2 3.4 y=0.1 sit yaw=180
+place Loot_ChestLarge strongbox at -4.8 -3.4 y=0.1 sit
+place Note_Paper teoslog at -3 0 y=1 drop
+place Note_Paper contract at -3.4 -3.4 y=0.1 drop
+place Zone_Trigger chartzone at -3 -1 y=0.1
+place Placeable_Flag_02 - at -5.5 -4 y=3.05 sit
+pop
+# (fin 11-28: the walkways and doorsteps meet the room's three doors again; the 10-25 move had left 2.25 m gaps, CIReach)
+line Block_Floor_Wood from 1.5 -34 to 1.5 -23.5 step=1.5 h=1
+place Block_Floor_Wood - at -3.75 -38.5 h=1
+place Block_Floor_Wood - at 3.75 -38.5 h=1
+# (fin 11-29 finfb4, CIGroundIslands l36_11: the back and right doors' 3 m bases overhang the room's floor by 0.67 m and
+#     only their middles stood on the walkway's end and the doorstep - 1.1 and 2.4 m of air under their ends; a floor
+#     piece beside the walkway's end (back door, x 0..3 at z -34) and one past the doorstep with the fuel walkway's first
+#     piece (right door, z -40..-37 at x 3) now carry each door's whole base, the ways through them unchanged)
+place Block_Floor_Wood - at 0 -33.25 h=1
+place Block_Floor_Wood - at 3 -33.25 h=1
+place Block_Floor_Wood - at 3.75 -40 h=1
+
+# --- The ring of hulks, gangways between them, the fuel store -----------------------------------------------------------
+place BoatStranded hulk2 at 61 -24 ground sit y=-1.2 yaw=40
+place BoatStranded hulk3 at 84 4 ground sit y=-1.2 yaw=100
+place BoatStranded hulk4 at 94.5 39 ground sit y=-1.2 yaw=150
+place BoatStranded hulk5 at -94.5 39 ground sit y=-1.2 yaw=210
+place BoatStranded hulk6 at -84 4 ground sit y=-1.2 yaw=260
+place BoatStranded hulk7 at -61 -24 ground sit y=-1.2 yaw=310
+# (fin 11-28: both fuel roofs moved so their open side meets the end of their walkway, CIReach)
+push at 27 -37 h=1
+call hw_roof d=10 a=hull lm=none
+place Loot_Chest fueltankchest at -3 0 y=0.05 sit yaw=270
+place Reef_Barrel2 - at -5 2.5 y=0.05 sit
+place Reef_Barrel2 - at -4.2 3.2 y=0.05 sit
+place Loot_ChestSmall crate1 at -1 3 y=0.05 sit
+pop
+push at -27 -37 h=1
+call hw_roof d=10 a=hull rm=none
+place Loot_Chest fuelstore at -3 0 y=0.05 sit yaw=90
+place Reef_Barrel4 - at -1.2 -3 y=0.05 sit
+pop
+line Block_Foundation from 90.5 19.5 to 93.5 19.5 step=1.5 h=0.35
+line Block_Foundation from 90.5 21 to 93.5 21 step=1.5 h=0.35
+line Block_Foundation from 90.5 22.5 to 93.5 22.5 step=1.5 h=0.35
+line Block_Foundation from -93.5 19.5 to -90.5 19.5 step=1.5 h=0.35
+line Block_Foundation from -93.5 21 to -90.5 21 step=1.5 h=0.35
+line Block_Foundation from -93.5 22.5 to -90.5 22.5 step=1.5 h=0.35
+# (the filter crates' rafts, unrolled 10-24b)
+
+
+# (fin 11-28: crates dropped onto their rafts, they floated over them, CIFloating)
+place Loot_ChestSmall crate2 at 92 21 h=1.05 sit drop
+place Loot_ChestSmall crate3 at -92 21 h=1.05 sit drop
+# (fin 11-28: a ladder up from the water on each filter raft's shore side, a swimmer could not board them, CIReach)
+# (fin 11-28 (3): a `line` puts its pieces in the middle of each step, so these rafts span 90.5..93.5 and -93.5..-90.5:
+#     each ladder stands against its raft's edge with its back to the raft, its climb trigger (0.25-0.35 m behind a ladder)
+#     on the sea side, 0.4-0.5 m out - clear of the foundations under the climber, the deck within a step at the top)
+place Block_Ladder - at 90.35 21 h=-0.9 yaw=90
+place Block_Ladder - at -90.35 21 h=-0.9 yaw=270
+line Block_Floor_Wood from 3 -37 to 21 -37 step=1.5 h=1
+line Block_Floor_Wood from -3 -37 to -27 -37 step=1.5 h=1
+
+# --- The boom across the north channel; the Rookery's drop -----------------------------------------------------------
+line Block_Foundation from -12 146 to 12 146 step=1.5 h=0.35
+place RT_Pillar - at -13.5 146 ground sy=0.8
+place RT_Pillar - at 13.5 146 ground sy=0.8
+place Zone_Trigger boomzone at 0 146 h=1.5
+line Block_Foundation from 84.7 89.35 to 90.7 89.35 step=1.5 h=0.35
+line Block_Foundation from 84.7 90.85 to 90.7 90.85 step=1.5 h=0.35
+line Block_Foundation from 84.7 92.35 to 90.7 92.35 step=1.5 h=0.35
+# (fin 11-28: a ladder up from the water on the shore side, a swimmer could not board the raft; flag and chest dropped onto it, CIReach + CIFloating)
+# (fin 11-28 (2): the ladders start just under the surface, as on Drifting Relay Buoy: from -1.4 a walker diving 2.8 m took the drop raft's ladder from under the raft and stuck on its foot)
+# (fin 11-28 (3): the raft spans 84.7..90.7 (a `line`'s pieces sit mid-step); facing the sea, the ladder's climb trigger
+#     lay on the raft's edge and the climber was pulled in under the foundations: it now stands against the edge with its
+#     back to the raft, its trigger 0.5 m out on the sea side, the deck within a step at its top, as on the filter rafts)
+place Block_Ladder - at 84.55 90.85 h=-0.9 yaw=90
+place Placeable_Flag_01 - at 90.2 89.35 h=1 sit drop
+place Zone_Trigger dropzone at 87.7 90.85 h=1.5
+place Note_Paper receipt at 86.7 92.35 h=1.05 drop
+place Loot_Chest fleetreward at 89.2 92.35 h=1.05 sit drop yaw=180
+
+# --- Puffers in the moorings; the sea's finds; two reefs ------------------------------------------------------------
+place Creature_PufferFish puffers at 0 -46 h=-3
+call shallows x=0 z=49 r=127.5 deep=6 n=2 seed=13303
+call hw_reef x=40 z=-43 r=4 seed=13304
+call hw_reef x=-40 z=-43 r=4 seed=13308
+
+pop
+
+# --- Areas (10-24: every story island has places all over it and its quest crosses it): Gull Ridge in the north-west, the
+# Fleet's crashed seaplane in the north-east, the harbourmaster's empty house in the west, the bosun's cave in the east
+# (the hulk's gas tanks start the roof garden's old engine; the machete opens a vine cache on the ridge)
+call ar_ridge x1=-46 z1=38 x2=-8 z2=62 h=12 top=6 r=9
+call ar_plants_hill x=-27 z=50 r=30 seed=13311
+call hw_zone x=-27 z=50 al=gullridge id=gull_ridge r=7 msg="Gull Ridge. Below, the Fleet's hulks lie in a ring round the moorings, bows to the sea - a wall made of ships."
+call vinecache x=-27 z=50 r=14 seed=13321 chest=ridgevinechest vines=ridgevines items=Rope*3;Feather*4;Seed_Flower_Red*1
+call ar_plane x=42 z=46 h=8 yaw=200 al=seaplane crate=seaplanecrate
+call hw_note x=36 z=40 yaw=150 al=seaplanelog
+call ar_ruin x=-58 z=-4 h=6 yaw=90 al=harbourhouse
+call hw_note x=-53.5 z=-6.5 yaw=60 al=harbourledger
+call ar_cave x=58 z=-2 h=6 yaw=0 al=bosuncave chest=bosuncavechest
+call hw_zone x=58 z=12 al=bosuncavezone id=bosuns_cave r=4 msg="The bosun's cave: where the Fleet keeps what it would rather the Authority didn't count."
+call ar_plants_hill x=60 z=30 r=12 seed=13331
+call ar_plants_hill x=-50 z=20 r=12 seed=13341
+beside Loot_ChestLarge pressvault press d=2.8 yaw=90
+
+# --- DEEP 10-24 (the user: one hour per island - real height, a big climb, a deep dive): Mastback Fell: a forty-metre fell with the Fleet's signal mast, the flagship's deckhouse sunk at the moorings, and a foghorn that wakes the harbour. ------
+# the climb: the trail spirals up from the north-east foot; on the summit the Fleet's signal mast (10 storeys, a ladder inside), its deck chest
+# and a zipline down to the hub (the shortcut back); the dive: the flagship's deckhouse on a basin floor -12 m down, an air pocket
+# in its front room; the hub: the Foghorn lever that wants both, the notice; secrets: the trail ledge cache, the summit treasure,
+# the sunk boat's crate
+call hw_zone x=-24.58 z=-22.45 al=fb_trailz id=fb_trail r=5 msg="The trail up Mastback Fell starts here - cut into the slope, round and up."
+call hw_zone x=-46 z=-42 al=fb_summitz id=fb_summit r=8 h=1 msg="The top of Mastback Fell. The whole island below, the city beyond it, and the Fleet's signal mast still higher."
+call hw_mast x=-43.54 z=-45.16 h0=40 lv=10 a=fb_mast chest=fb_topchest top=Placeable_Flag_01
+place ZiplinePath_Landmark fb_zip at -44.98 -40.12 h=41.35
+zipto fb_zip -71.54 -9.16
+place Loot_ChestSmall fb_ledge at -50.26 -55.44 ground sit yaw=17.6
+call treasure x=-42.84 z=-39.54 r=5 n=1 seed=13378 kind=0
+prop treasure13378 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
+place Creature_Goat fb_goats at -20.64 -19.38 ground
+prop fb_goats creature.count=2
+place Creature_Goat fb_summitgoat at -48.37 -43.84 ground
+prop fb_summitgoat creature.count=1
+scatter "Pickup_Landmark_Copper 1" 2 at -46 -42 r=24 seed=13382 free=2
+scatter "Pickup_Landmark_Clay 1" 2 at -46 -42 r=26 seed=13383 free=2
+scatter "Pickup_Landmark_Rock 1" 2 at -46 -42 r=22 seed=13384 free=2
+call hw_sunkhouse x=-76 z=26 h=-12 yaw=0 a=fb_sunk chest=fb_deepchest air=fb_air bub=fb_airbub dal=fb_sunkdoor
+call hw_zone x=-76 z=26 al=fb_deepz id=fb_deep r=7 h=1 msg="The flagship's deckhouse, 12 metres down. The front room still holds a pocket of air."
+place RT_PlasticBoat fb_sunkboat at -68 28 ground sit yaw=35
+prop fb_sunkboat tint.color=#5a5048
+prop fb_sunkboat tint.amount=0.45
+place Loot_Crate fb_boatcrate at -69 22 ground sit yaw=10
+prop fb_boatcrate loot.refill=0
+call hw_reef x=-83 z=31 r=3 seed=13386
+place Creature_PufferFish fb_puffers at -82 19 h=-8
+prop fb_puffers creature.count=2
+call hw_note x=-48 z=-40 yaw=120 al=fb_friend
+story fb_top|Signal pennant|Bolt|The Free Fleet's long signal pennant, rolled up at the top of the mast.
+story fb_deep|Flagship's log|Note_Paper|The old flagship's log, wrapped in oilcloth - its last page names Councillor Crane.
+story tape|Insulating tape|Bolt|A roll of the Union linesmen's insulating tape. Three of them would make a dead breaker safe.
+note fb_friend A friend's signal | Tied to the mast's foot with a strip of sailcloth -\n\nYou found the flagship's log, then. Teo told me about the night Crane came for the ballast years ago, and I didn't believe him. A councillor in oilskins, rowing out himself? Crane doesn't row. Crane signs things.\n\nBut I have since seen the Council's own barge lists, and every one of them ends at the same place: the Foundation Piles, under the Crown. Iron, stone, scrap, old engines - all of it going down, none of it coming back. What does a city need with that much weight at the bottom of the sea?\n\nI don't know yet. The Salvagers' Union might. Their cranes lift everything in this city and their foreman, Bram Hask, writes down every ton. Hookline Stack, band eight hundred. Tell Bram the friend sent you - he'll swear, and then he'll help.\n\nBurn this. Or don't - nobody climbs up here but goats.\n\n- a friend
+prop fb_deepchest on.open=message||Inside, wrapped in oilcloth, the flagship's log. The last page in the old captain's hand: COUNCIL LAUNCH ALONGSIDE, 2 BELLS. CRANE HIMSELF. WANTS OUR BALLAST IRON, ALL OF IT, ANY PRICE - 'WHERE THE CITY NEEDS WEIGHT'. TOLD HIM TO GO WEIGH HIMSELF.
+note fb_topchest Fleet's signal mast deck box | A box lashed to the deck rail at the top of the Fleet's signal mast.
+loot fb_topchest story:fb_top*1;Scrap*2;Bolt*2
+note fb_deepchest Flagship's deckhouse strongbox | A strongbox in the back room of the flagship's deckhouse.
+loot fb_deepchest story:fb_deep*1;story:tape*1;MetalIngot*1;Plastic*2
+note fb_ledge Climber's cache | A climber's cache on a ledge off the trail - rope, a flask, a few bolts.
+loot fb_ledge Rope*2;Bolt*2;Scrap*2
+prop fb_ledge loot.refill=0
+loot fb_boatcrate Plastic*3;Scrap*2;MetalIngot*1
+
+# --- Settings, story items, notes, behaviours, quests -----------------------------------------------------------------
+info title=Fleetbreak Moorings
+info author=Custom Islands
+info description=The Free Fleet's harbour: a ring of moored hulks round a drowned office block, its roof gone wild into a jungle garden. Machete, fuel, a forged pass - and a contract to run filters past the Authority's boom. The third island of The City That Never Sank.
+island on.arrive=message||A ring of rusted hulks, moored bow to stern, makes a harbour wall. In the middle an office block's roof has turned into a jungle. A gull flag flies over the biggest hulk.
+
+story authpass|Authority pass|Note_Paper|A Harbor Authority pass - forged by the Fleet, good enough for a guard who doesn't look twice.
+story filtercrate|Filter crate|Placeable_Storage_Small|A crate of water filters off a Fleet hulk, for the Rookery's poor roofs.
+
+prop hull tint.color=#5a4a40
+prop hull tint.amount=0.4
+prop boars creature.count=3
+prop boars creature.respawn=0
+prop puffers creature.count=3
+
+prop gardenzone obj.name=gardenzone
+prop gardenzone beh.hidden=1
+prop gardenvines obj.name=gardenvines
+prop gardenvines on.use=hide|gardenvines\nhide|gardenvines2\nhide|gardenvines3\nshow|gardenzone\nmessage||The machete bites through the vines. The stair to the roof garden is open - and something grunts among the trees.
+prop gardenvines2 obj.name=gardenvines2
+prop gardenvines2 on.use=hide|gardenvines\nhide|gardenvines2\nhide|gardenvines3\nshow|gardenzone\nmessage||The machete bites through the vines. The stair to the roof garden is open.
+prop gardenvines3 obj.name=gardenvines3
+prop gardenvines3 on.use=hide|gardenvines\nhide|gardenvines2\nhide|gardenvines3\nshow|gardenzone\nmessage||The machete bites through the vines. The stair to the roof garden is open.
+
+prop contract obj.name=contract
+prop contract beh.hidden=1
+prop strongbox on.open=show|contract\nmessage||Goo, leather - and a pass with the Harbor Authority's seal, the ink still fresh. Under it a folded offer.
+prop crate1 obj.name=crate1
+prop crate1 beh.hidden=1
+prop crate2 obj.name=crate2
+prop crate2 beh.hidden=1
+prop crate3 obj.name=crate3
+prop crate3 beh.hidden=1
+prop contract on.read=show|crate1\nshow|crate2\nshow|crate3\nshow|dropzone
+prop dropzone obj.name=dropzone
+prop dropzone beh.hidden=1
+prop receipt obj.name=receipt
+prop receipt beh.hidden=1
+prop fleetreward obj.name=fleetreward
+prop fleetreward beh.hidden=1
+prop dropzone on.enter=show|receipt\nshow|fleetreward
+prop dropzone if.enter=has|story:filtercrate|3
+prop dropzone else.enter=message||The Rookery's drop. The Fleet wants three crates here, not fewer.
+prop fleetreward on.open=signal||fleetfriend\nmessage||The Fleet's thanks. Word goes round the moorings: the Fleet owes you one.
+
+note articles Free Fleet articles | ARTICLES OF THE FREE FLEET\n\nThe sea is nobody's.\nWhat floats is shared.\nNo boom, no toll, no permit.\nA captain is chosen and can be unchosen.\nNobody is weighed.\n\nSigned, for the Fleet: Teo Varga, captain.\n\n(Under it, in a child's paint: A CAPTAIN MUST ALSO SHARE BISCUITS. Teo has signed that too. Twice, the second time bigger.)\n\n(And under that, in Teo's hand: Article six was added by my niece, by a vote of forty to one. The one was me. I have since come round. A fleet that shares its biscuits is a fleet that stays together, and a fleet that stays together is the only reason forty families still have a roof that floats. - T.V.)
+note decree Council decree | BY ORDER OF THE HARBOR COUNCIL - DECREE No. 77\n\nThe moorings of the so-called Free Fleet are revoked. Forty-one hulls, chained to the old office block, are a burden the city cannot carry. They are to be broken up and their iron delivered to the Council's barges for the Foundation works.\n\nThis is not malice. It is arithmetic. The city can bear so much and no more.\n\n- Councillor Aldous Crane\n\n(Scrawled across it in tar: FORTY-ONE HULLS THAT FLOAT, COUNCILLOR. WE WEIGH NOTHING ON YOUR PILES. WHY DO YOU WANT OUR IRON SO BADLY? - T.V.)
+note teoslog Teo's log | Teo Varga's log -\n\nRan forty filters past the boom last night. The Authority's lamp swept twice and missed us twice. Old Mags at the tiller laughed so hard she nearly gave us away.\n\nThe bazaar says filters are short. They aren't short. Somebody holds them back, and the Rookery drinks rain.\n\nThe Council's new decree wants our iron. My father had the same visit, the year the Gull's Mother went down off the moorings - he swore Crane came out himself, in the night, and that the flagship sank two days after he said no. Nobody believed him. I was twelve. I believed him.\n\nThe log is still in her deckhouse strongbox, twelve metres down. I can't dive any more - my ears went in the cold years. If the stranger from the bazaar can swim, bring it up. Then we'll talk about trust.\n\n- T.V.
+note contract Fleet contract offer | FROM THE FLEET - A JOB\n\nThree crates of filters wait on our outer hulks.\nTake them past the boom to the Rookery's drop, the raft with our flag just outside the ring.\n\nDo it and the Fleet owes you.\n\nAnd when you're done, go and see Bram Hask at Hookline Stack, band eight hundred. The Union's cranes lift what we can't, and Bram writes down every ton. If anybody knows where the Council's iron goes, it's him. - T.V.
+note receipt Fleet receipt | RECEIVED AT THE DROP: three crates of filters.\nThe Rookery drinks clean tonight.\n\nThe Fleet won't forget. - T.V.
+note bosunlocker Bosun's locker | The bosun's locker: the machete's plans, the bosun's own old machete on a whetstone, a rope.
+note fueltankchest Fuel tank crate | A crate on the hulk's deck: the fuel tank's plans, drums half full.
+note fuelstore Fuel store | The hulk's fuel store: the fuel pipe's plans, a coil of pipe, a leaking can - and two full gas tanks. Old engines all over the city still run on them.
+note presschest Biofuel press | The roof garden's press box: the biofuel extractor's plans, sticky with pulp.
+note strongbox Fleet strongbox | The Fleet's strongbox.
+note crate1 Filter crate | Fleet filters, crated for a run.
+note crate2 Filter crate | Fleet filters, crated for a run.
+note crate3 Filter crate | Fleet filters, crated for a run.
+note fleetreward Fleet reward | The Fleet's thanks, under the gull flag.
+loot bosunlocker Blueprint_Machete*1;Machete*1;Rope*2;Nail*8
+prop bosunlocker loot.refill=0
+loot fueltankchest Blueprint_Fueltank*1;MetalIngot*2
+prop fueltankchest loot.refill=0
+loot fuelstore Blueprint_Pipe_Fuel*1;Plastic*3;story:raft-Vasagatan_GasTank*2
+prop fuelstore loot.refill=0
+loot presschest Blueprint_BiofuelExtractor*1;Mango*2;Banana*2
+prop presschest loot.refill=0
+loot strongbox ExplosiveGoo*2;Leather*2;story:authpass*1
+prop strongbox loot.refill=0
+loot crate1 story:filtercrate*1
+prop crate1 loot.refill=0
+loot crate2 story:filtercrate*1
+prop crate2 loot.refill=0
+loot crate3 story:filtercrate*1
+prop crate3 loot.refill=0
+loot fleetreward ExplosiveGoo*2;Leather*3;TradeToken*2
+prop fleetreward loot.refill=0
+
+prop chartzone zone.id=chart_room
+prop chartzone zone.radius=3
+prop chartzone zone.message=The Fleet's chart room. Charts of the drowned streets, pinned over charts of the open sea.
+prop gardenzone zone.id=roof_garden
+prop gardenzone zone.radius=6
+prop gardenzone zone.message=The roof garden. Once an office block's terrace; now a jungle with boars in it.
+prop boomzone zone.id=boom
+prop boomzone zone.radius=5
+prop boomzone zone.message=The boom. The Authority's lamp sweeps it from Pumpcrown - but not often.
+prop dropzone zone.id=rookery_drop
+prop dropzone zone.radius=3
+prop dropzone zone.repeat=1
+prop dropzone zone.message=The Rookery's drop. You stack the crates under the gull flag.
+
+prop press beh.use=Start the press's old engine
+prop press on.use=message||The old engine coughs on the gas, then roars. The press shakes - and the rusted locker beside it springs open.\nsignal||engine\nshow|pressvault
+prop pressvault obj.name=pressvault
+prop pressvault beh.hidden=1
+note pressvault Press engine locker | The engine's locker, rusted shut for years: the mechanic's spares.
+loot pressvault MetalIngot*3;Bolt*4;CopperIngot*2
+prop pressvault loot.refill=0
+prop ridgevinechest note.title=Gull nest cache
+note seaplanelog Seaplane log | FREE FLEET SEAPLANE 'GULL' - last entry\n\nFlew the Fleet's mail to the far moorings. Authority guns at Pumpcrown fired on us - warning shots, I think, though one of the warnings went through the left float.\n\nNo engine, no radio. Glided in onto the beach with the mail bags as cushions. Nobody hurt except the plane and my pride, and the plane is worse off.\n\nThe filters are still in the crate. Somebody take them where they're needed. The letters too - one of them is from a girl on the Rookery to her gran on Lowstreet, and I promised I'd see it delivered. Lowstreet is under water now. I don't know what you do with a letter like that. I've kept it.\n\n- Ada, pilot, still grounded
+note seaplanecrate Seaplane's crate | The seaplane's cargo crate: water filters and the Fleet's mail, never delivered.
+loot seaplanecrate Plastic*3;Rope*2;Leather*2
+note harbourledger Harbourmaster's ledger | HARBOURMASTER'S LEDGER\n\nThe Fleet's hulks: forty-one boats, moored bow to stern in a ring to break the storms. The Authority wants a mooring fee for each. The Fleet says a wreck pays no fee. The Authority says a wreck with forty families living in it is not a wreck. The Fleet says then it is not a boat either, and the argument has gone on for six years.\n\nLast month the Council sent a new form: TONNAGE OF IRON PER HULL. Not the fee. The iron. I filled it in honestly, then sat up all night wondering why a council needs to know how much a fleet weighs.\n\nI resigned in the morning. Someone has to count the boats nobody owns, and it had better not be someone who answers to Crane.
+note bosuncavechest Bosun's cache | The bosun's cache, under a tarpaulin: goo, rope and a spare compass.
+loot bosuncavechest ExplosiveGoo*1;Rope*3;Scrap*4
+prop bosuncavechest loot.refill=0
+quest title=The Free Fleet
+quest intro=The Free Fleet finds things, the bazaar said. Their chart room is on the biggest hulk - and Teo Varga has a job that starts underwater.
+step reach|chart_room|1|Go into the Fleet's chart room on the biggest hulk
+step read|Free Fleet articles|1|Read the Free Fleet's articles
+step read|Council decree|1|Read the Council's decree nailed up beside them
+step read|Teo's log|1|Read Teo's log on the chart table
+step reach|fb_deep|1|Dive to the sunk flagship's deckhouse, sunk beside the ring of hulks
+step collect|story:fb_deep|1|Bring up the flagship's log from the deckhouse strongbox
+step blueprint|Blueprint_Machete|1|Take the machete's plans from the bosun's locker in the chart room
+step reach|roof_garden|1|Cut the vines on the stair and climb to the roof garden
+step kill|Warthog|3|Drive the three boars out of the roof garden
+step blueprint|Blueprint_BiofuelExtractor|1|Take the biofuel extractor's plans from the press in the roof garden
+step blueprint|Blueprint_Fueltank|1|Take the fuel tank's plans from the chest on an outer hulk, next to the biggest hulk
+step blueprint|Blueprint_Pipe_Fuel|1|Take the fuel pipe's plans from the fuel store chest on the other outer hulk
+step open|Fleet strongbox|1|Open the Fleet's strongbox
+step reach|gull_ridge|1|Climb Gull Ridge, the long ridge above the ring of hulks
+step read|Harbourmaster's ledger|1|Read the harbourmaster's ledger in his house by the shore
+step open|Seaplane's crate|1|Open the crate in the Fleet's crashed seaplane on the beach
+step reach|bosuns_cave|1|Find the bosun's cave in the shore rocks
+step reach|fb_trail|1|Find the foot of the trail up Mastback Fell, the tall fell with the signal mast
+step reach|fb_summit|1|Climb the trail to the top of Mastback Fell
+step collect|story:fb_top|1|Climb the Fleet's signal mast and take the signal pennant from the box on its deck
+step read|A friend's signal|1|Read the note tied to the foot of the mast
+step read|Fleet contract offer|1|Read the Fleet's offer in the chart room
+quest done=The pass is forged and the Fleet trusts you. The Salvagers' Union works the cranes at Hookline Stack - band 800.
+quest reward=Mango*2;Banana*2;Leather*2
+
+quest2 title=Filters Past the Boom
+quest2 intro=Three crates of filters for the Rookery's poor roofs, past the Authority's boom.
+step2 reach|boom|1|Go to the boom, the line of lashed foundations across the channel
+step2 collect|story:filtercrate|3|Take the three filter crates off the outer hulks
+step2 reach|rookery_drop|1|Bring the crates to the Rookery's drop under the gull flag
+step2 read|Fleet receipt|1|Read the Fleet's receipt
+step2 open|Fleet reward|1|Open the Fleet's reward
+quest2 done=The Fleet owes you. When the city breaks, it will remember.
+quest2 reward=ExplosiveGoo*1;Rope*3
+
+# --- 10-25: the open sand filled - hills where nothing stands, a ruin on the biggest, a wreck, plants over all
+# (plan.py from the built island: every hill at least 8 m clear of anything the recipe placed; frame = the land centre)
+origin
+# hill 1: 40 m across, 15 m over the sea
+brush flatten at 54 -44 r=20 s=20 frames=600 h=5.2
+brush flatten at 54 -44 r=14.4 s=20 frames=600 h=9.8
+brush flatten at 54 -44 r=9.0 s=20 frames=600 h=13.5
+brush flatten at 54 -44 r=6 s=20 frames=500 h=15
+brush smooth at 54 -44 r=23.0 s=5 frames=70
+brush flatten at 54 -44 r=6 s=20 frames=400 h=15
+brush auto at 54 -44 r=24.0 s=10 frames=25
+clear at 54 -44 r=23
+# hill 2: 24 m across, 9 m over the sea
+brush flatten at -34 76 r=12 s=20 frames=600 h=3.1
+brush flatten at -34 76 r=8.6 s=20 frames=600 h=5.9
+brush flatten at -34 76 r=5.4 s=20 frames=600 h=8.1
+brush flatten at -34 76 r=6 s=20 frames=500 h=9
+brush smooth at -34 76 r=13.8 s=5 frames=70
+brush flatten at -34 76 r=6 s=20 frames=400 h=9
+brush auto at -34 76 r=14.4 s=10 frames=25
+clear at -34 76 r=15
+# hill 3: 24 m across, 9 m over the sea
+brush flatten at 16 76 r=12 s=20 frames=600 h=3.1
+brush flatten at 16 76 r=8.6 s=20 frames=600 h=5.9
+brush flatten at 16 76 r=5.4 s=20 frames=600 h=8.1
+brush flatten at 16 76 r=6 s=20 frames=500 h=9
+brush smooth at 16 76 r=13.8 s=5 frames=70
+brush flatten at 16 76 r=6 s=20 frames=400 h=9
+brush auto at 16 76 r=14.4 s=10 frames=25
+clear at 16 76 r=15
+# a ruin on hill 1: someone lived up here before the water rose
+call ar_ruin x=54 z=-44 h=15 yaw=0 w=3 d=2 al=fillfmruin
+call ar_plants_hill x=54 z=-44 r=20 seed=5400
+call ar_plants_hill x=-34 z=76 r=12 seed=5410
+call ar_plants_hill x=16 z=76 r=12 seed=5420
+call ar_plants_hill x=4 z=0 r=12 seed=5430
+call ar_plants_hill x=-58 z=56 r=12 seed=5440
+call ar_plants_hill x=-4 z=68 r=12 seed=5450
+call ar_plants_hill x=68 z=-24 r=12 seed=5460
+call ar_plants_hill x=64 z=34 r=12 seed=5470
+call ar_plants_hill x=-14 z=14 r=12 seed=5480
+call ar_plants_hill x=34 z=-58 r=12 seed=5490
+call ar_plants_hill x=-26 z=-60 r=12 seed=5500
+call ar_plants_hill x=-66 z=-26 r=12 seed=5510
+call ar_plants_hill x=-44 z=38 r=12 seed=5520
+
+# (a generator boulder left 0.8 m over a brushed slope, CIGroundIslands 10-25)
+clear at 77.9 19.2 r=1.5 only=SmallBoulder1
+# (fin 11-29 finfb5, fs_fb: the rocks the cliffs step stood at the dive basin's bare walls (finfb4) were 2-5x boulders,
+#     upside down and up to 14 m tall - one hung over the deckhouse at -71 20 (stood on at 14 m, not -12) and four floated
+#     on the rim. The walls' 18 land-side rim points go down to a -1.5 m ledge instead: no face is left 7 m high from 0.5 m
+#     over the sea to 2 m under it, so no rock stands, the -12 m basin keeps its depth and the deckhouse is open from above)
+brush flatten at -82.54 13.60 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -80.59 13.60 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -76.68 11.65 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -72.78 13.60 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -70.82 13.60 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -70.82 40.94 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -68.87 15.55 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -68.87 38.99 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -66.92 37.04 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -64.96 19.46 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -64.96 35.08 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -63.01 21.41 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -63.01 23.36 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -63.01 25.32 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -63.01 29.22 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -63.01 31.18 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -63.01 33.13 r=2 s=20 frames=30 h=-1.5 line
+brush flatten at -61.06 27.27 r=2 s=20 frames=30 h=-1.5 line
+# (the generator's small boulder beside the south rim's ledge would stand 1.1 m over it)
+clear at -74.06 12.07 r=0.6 only=SmallBoulder1
+# (finfb4's rocks stay for any bare face still left there: with the ledge, none)
+cliffs at -76 26 r=18 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-76,26,18
+# (fin 11-29 finfb5, fs_fb reach: the bank at 83 -7 dropped 1.3 m per metre into the water - a player wading there could
+#     not step up it (its way out 0.8 m up in 1 m) and was trapped in a 4x4 m spot. A beach of 0.45 m steps up out of the
+#     water instead: 85.4 to -1.2, 83.5 to -0.3, to the bank's 0.5 at 81.5)
+brush flatten at 85.43 -7.89 r=2 s=20 frames=30 h=-1.2 line
+brush flatten at 85.43 -5.93 r=2 s=20 frames=30 h=-1.2 line
+brush flatten at 83.47 -7.89 r=2 s=20 frames=30 h=-0.3 line
+brush flatten at 83.47 -5.93 r=2 s=20 frames=30 h=-0.3 line
+save Fleetbreak Moorings

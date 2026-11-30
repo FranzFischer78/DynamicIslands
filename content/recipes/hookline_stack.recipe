@@ -1,0 +1,485 @@
+# Hookline Stack - the fourth island of the library's plan The City That Never Sank (SL13, Highwater, chapter 4)
+# The Salvagers' Union: a half-sunk office block's top floor is the Union hall, a crane on its roof; two more cranes
+# stand over the sorting yard - scrap piles, ore crates, potato planters - and a barge of clay and sand lies moored
+# off the yard. A zipline runs from the hall's roof crane to the third crane. A memorial wall names the lost divers; a
+# dive rope hangs off the jetty into the drowned street below. Quest "The Salvagers' Union" (19 steps, STORY 10-24: the climb first, Crane's requisition, Bram's tonnage ledger from the strongroom; the crane console gone): the hall, the
+# Union's charter, the engine controls' plans, the zipline to crane three, the metal detector's plans, the flare
+# store's firework plans, the zipline's plans in the crane cab. Contract "Lost Below" (4): the missing expedition
+# notice, the dive rope, two salvage tags off the street below, the Union's receipt (unionfriend).
+#
+# Points: the yard 0 0 (r about 36, levelled at 2 round 0 -14 and 18 10); the Union hall x -3..3, z -22.5..-13.5
+# (floor 2, roof 5, door north, ramp up its east side); crane three at 24 14; the jetty and dive rope at -34 -20; the
+# barge x 30..36, z -30..-24; the skyline out at 120 -60.
+include lib_sea
+include lib_rt
+include lib_huts
+include lib_highwater
+include lib_areas
+include lib_features
+include lib_caves
+# RESIZE 10-24b: Radius 36 -> 85 (Height 4 -> 5), the old content moved -42.3 -24.9 as one frame (push) so its sea side stays at
+# DEEP 10-24: Scrapjaw Heights: a scrap mountain with an old excavator at the top of a boom ladder, the Union strongroom sixteen metres down, and three cranes woken by one console.
+# the coast; the island grows behind it. The jetty and its drowned street stay on the coast (south-west); the clay barge and the two reefs were moved out to the new south and west coasts.
+new
+gen Trees=0.2 Bushes=0.25 Rocks=0.43 Harvest=0.24 BeachThings=0.35
+gen Seed=13401 Radius=85 Height=5 Roughness=0.2 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.1 BeachWidth=0.6
+gen Water=0.5 SeaRocks=0.2 SeaFinds=0.5 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=0.3
+generate
+push at -42.3 -24.9
+
+# --- Terrain: the hall's and the yard's levels -------------------------------------------------------------------------
+brush flatten at 0 -14 r=11 s=20 frames=300 h=1.94
+brush flatten at 18 10 r=12 s=20 frames=300 h=2
+# (REACH 10-24: the office storey with the flare store stood in the slope - a pad cut for it)
+# (11-19 cn4: at h=2 the sand came 0.04 m over the hall's and the office's slabs: the pads 6 cm lower)
+brush flatten at 2 2 r=8 s=20 frames=300 h=1.94
+pop
+# --- DEEP 10-24 terrain: Scrapjaw Heights (south, summit 36 m, base r 27), its trail, the drowned Union strongroom (-16 m) ------------
+call hw_mount x=-4 z=-52 b=27 h=36
+call hw_trail x=-4 z=-52 b=27 h=36 a0=4.4 turn=300 n=40 h0=3
+brush flatten at 1.88 -64.26 r=2.6 s=20 frames=200 h=19.5
+clear at 1.88 -64.26 r=3
+# (fin 11-29: shelf=1 - the strongroom basin's waterline walls got the cliffs step's rocks, 6 hung 4-15 m over its floor,
+# CIFloating; the ledge keeps the whole wall under the sea, as on Pumpcrown Works and Rookery Stacks)
+call hw_basin x=70 z=-22 r=14 h=-16 shelf=1
+brush flatten at 34 -22 r=4 s=8 frames=60
+clear at 34 -22 r=6
+origin
+push at -42.3 -24.9
+clear at 0 -16 r=10
+clear at 18 10 r=10
+clear from -20 -20 to -36 -20 r=4
+
+# --- The Union hall: an office block's top floor, its roof crane, the ramp up its east side -----------------------------
+push at 3 -18 h=2
+# (fin 11-29 fs2_hs, REACH: RT_WallDoor1's narrow doorway let a player in but the walker only on some grid alignments -
+# with the land centre moved by the basin's shelf the zone, desk chest and charter boards were out of reach from all
+# sides: a 3 m open bay in the north wall where the door stood, as on Pumpcrown Works' boom tower and the flare store)
+# (finhs3 11-29: still sealed on fs2_hs_12714 - the walker reached the west wall's outside (-45.2, z -45.4..-47.3) and
+# the south wall's (-42.3 -49.2) but never the north bay. Open bays where it already stands: the west wall's middle and
+# the front's east third by the desk, the ground outside both level with the floor; the boards onto the l3 wall)
+call rt_storey a=office b1=RT_WallWindow1 b2=none f1=RT_WallWindow2 f2=none l2=none
+place RT_Floor office at 0 4.5 y=3
+call rt_railing y=3 rm=none
+place "Table Office" - at -3 -2.5 y=0.1 sit
+place Loot_Chest hallchest at -1.2 -3.4 y=0.1 sit
+place Note_Board charter at -5.9 2.4 y=1.2 yaw=90
+place Note_Board notice at -5.9 -3 y=1.2 yaw=90
+place Note_Board requisition at -5.9 3.6 y=1.2 yaw=90
+place Note_Paper bramletter at 1.5 -3.4 y=0.1 drop yaw=20
+place Zone_Trigger hallzone at -3 0 y=0.1
+place Placeable_Lantern_Metal - at -3 -2.5 y=0.9 drop
+place UT_ElectricityIsland_Crane02 crane1 at -3.5 3 y=3.05 sit scale=0.25 yaw=225
+# (Raft's zipline brings its floor 5.72 m west, 0.97 m north and 1.35 m under the landmark: that floor on the roof at -2 -1.5)
+# (c3z54: the rope sagged into the roof's floor 2.3 m out from its floor, past the check's end stretch: the floor 1.3 m
+# east, near the roof's edge, so the rope is off the roof within its first 1.5 m)
+place ZiplinePath_Landmark crane1zip at 5.02 -0.53 y=4.4
+pop
+zipto crane1zip 22 12
+# (c3 round 8, 11-21 c3z44: 0.18 m over at -22.9 -16.3, 3 m from the far end: cleared along the line)
+clear from 1.04 -18.83 to 22 12 r=3 body
+ramp Block_Floor_Wood from 4.5 -26 2 to 4.5 -18 5 len=1.5 top=0
+ramp Block_Wall_Fence_Rope from 5.25 -26 2 to 5.25 -18 5 len=1.5 top=-0.1
+
+# --- The memorial wall of lost divers, by the hall's door ------------------------------------------------------------
+place RT_Wall1 memorial at -6 -8 ground yaw=0
+place RT_Wall1 memorial at -9 -8 ground yaw=0
+place Note_Sign memorialsign at -7.5 -7.6 ground sit yaw=180
+place Placeable_Lantern_Basic - at -7.5 -7 ground drop
+
+# --- The sorting yard: two cranes, scrap and ore, potato planters, the flare store ----------------------------------
+place UT_ElectricityIsland_Crane01 crane2 at -18 10 ground sit scale=0.4 yaw=60
+place UT_ElectricityIsland_Crane02 crane3 at 26 16 ground sit scale=0.4 yaw=200
+place Zone_Trigger crane3zone at 22 12 ground y=1
+place Loot_Chest cranecab at 26 12.5 ground sit yaw=180
+place Loot_Chest foremanbox at 19 13 ground sit yaw=90
+place "Table Office" - at 17 11 ground sit yaw=90
+place "Pickup_Landmark_Scrap 1_Land" - at 12 4 ground sit
+place "Pickup_Landmark_Scrap 2_Land" - at 13.5 6 ground sit
+place "Pickup_Landmark_Scrap 3_Land" - at 11 7.5 ground sit
+place "Pickup_Landmark_Scrap 4_Land" - at 14.5 3 ground sit
+place "Pickup_Landmark_Iron 1" - at 20 4 ground sit
+place "Pickup_Landmark_Iron 2" - at 21.5 5 ground sit
+place "Pickup_Landmark_Iron 3" - at 22.5 3.5 ground sit
+place "Box Small" - at 23 6 ground sit
+place "Box Small" - at 23.8 6.8 ground sit
+place Placeable_Cropplot_Medium - at 8 16 ground sit
+place Placeable_Cropplot_Medium - at 11.5 16 ground sit
+place Placeable_Cropplot_Medium - at 15 16 ground sit
+place Loot_ChestSmall potatobox at 6 18.5 ground sit yaw=90
+push at 2 2 h=2
+call rt_storey a=office f2=RT_WallDoor1 l2=none r2=RT_WallWindowBroken
+place Loot_Chest flarestore at -3 3.4 y=0.1 sit yaw=180
+place "Box Small" - at -5 3.4 y=0.1 sit
+place Reef_Barrel2 - at -1 3 y=0.1 sit
+pop
+
+# --- The clay and sand barge moored off the yard -------------------------------------------------------------------
+line Block_Foundation from 20.37 -70.42 to 24.87 -70.42 step=1.5 h=0.35
+line Block_Foundation from 20.37 -68.92 to 24.87 -68.92 step=1.5 h=0.35
+line Block_Foundation from 20.37 -67.42 to 24.87 -67.42 step=1.5 h=0.35
+line Block_Foundation from 20.37 -65.92 to 24.87 -65.92 step=1.5 h=0.35
+# (the barge's deck, unrolled 10-24b; 11-19 cn4: the clay and sand dropped onto it - set 0.1 m over it they touched nothing)
+
+place "Pickup_Landmark_Clay 1" - at 21.12 -69.17 h=1.3 drop
+place "Pickup_Landmark_Clay 2" - at 22.62 -68.17 h=1.3 drop
+place "Pickup_Landmark_Clay 3" - at 24.12 -69.67 h=1.3 drop
+place "Pickup_Landmark_Sand" - at 21.12 -66.67 h=1.3 drop
+place "Pickup_Landmark_Sand" - at 23.12 -66.17 h=1.3 drop
+place RT_Pillar - at 19.12 -68.17 ground sy=0.6
+
+# --- The jetty and the dive rope; the street below and its salvage tags ------------------------------------------------
+line Block_Floor_Wood from -24 -20 to -34.5 -20 step=1.5 h=1
+# (fin 11-28: at -35.6 h=-2 the rope hung 1.1 m off the jetty's end with its top 1 m under the boards - out of the sea
+# no floor at its top, CIReach. Against the jetty's end now, its top at the boards, its foot still in the sea)
+# (fin 11-29: 0.3 m off the end, the walk down to the sea stepped off the boards past the rope's climb trigger, fell in
+# beside its block and the end post and never took hold, CIReach x4. The jetty spans -34.5..-24 (a `line` sits mid-step): the
+# rope stands against its end with its back to the boards, its trigger 0.5 m out on the sea side, its top over the deck, as
+# Fleetbreak's raft ladders)
+place Block_Ladder diverope at -34.65 -20 h=-0.9 yaw=90
+place Zone_Trigger divezone at -34 -20 h=1.5
+place RT_Clipboard tally at -26 -20.6 h=1.05 drop
+place Note_Paper receipt at -27.5 -19.4 h=1.05 drop
+place Loot_ChestSmall tag1 at -40 -24 ground sit
+place Loot_ChestSmall tag2 at -42 -15 ground sit
+place "Pickup_Landmark_Scrap 1_OceanBottom" - at -39 -18 ground sit
+place "Pickup_Landmark_Scrap 3_OceanBottom" - at -43 -21 ground sit
+
+# --- Highwater on the horizon; the sea's finds; two reefs ------------------------------------------------------------
+call hw_skyline x=162.3 z=-35.1 a=skyline
+call shallows x=42.3 z=24.9 r=127.5 deep=6 n=2 seed=13402
+call hw_reef x=-52.7 z=29.9 r=4 seed=13403
+call hw_reef x=72.3 z=-67.1 r=4 seed=13407
+
+pop
+
+# --- Areas (10-24: every story island has places all over it and its quest crosses it): the spoil heap east of the yard (buried
+# salvage for the metal detector), the toppled crane and the excavator in the south-east, the old tally house in the
+# north, the divers' drying cave in the west
+call ar_ridge x1=18 z1=32 x2=55 z2=8 h=9 top=6 r=10
+call ar_plants_hill x=36 z=20 r=28 seed=13411
+call hw_zone x=36 z=20 al=spoilheap id=spoil_heap r=7 msg="The spoil heap: a hill of what the street gave up and nobody wanted. The Union's cranes stand over the yard like herons."
+call treasure x=36 z=20 r=14 n=2 seed=13461
+prop treasure13461 treasure.loot=CopperOre*3;MetalOre*2
+call hw_wreck x=46 z=-38 h=3 yaw=120 obj=UT_ElectricityIsland_Crane02 al=toppledcrane crate=cranewreckcrate r=12
+place VP_Excavator salvagedigger at 28 -58 ground sit yaw=40
+prop salvagedigger tint.color=#5a5048
+prop salvagedigger tint.amount=0.45
+call ar_ruin x=-15 z=56 h=4 yaw=0 al=tallyhouse
+call hw_note x=-12.5 z=51.5 yaw=20 al=tallybook
+place VP_Forklift - at 6 44 ground sit yaw=250
+call ar_cave x=-62 z=26 h=3 yaw=0 al=divercave chest=divercavechest
+# (fin 11-28: the drying cave's dome capped, as coral_observatory's: uncapped it reached 41 m to the side and 63 m back - it
+# roofed the west coast's sea into a 21x64 m trap with no way out and buried the planter box's yard, CIReach)
+prop divercave cave.dome=18
+# (fin 11-29: a 4x6 m hollow at -78 25, 8.6-10.9 m up between the dome's west flank and the bank its pad cut, CIReach trap:
+# in by a 1.1 m drop off the flank, no step back up. Filled level at 11.3, a step under the flank's 12 m - after the cave's pad)
+brush flatten at -78.2 25.4 r=5 s=20 frames=300 h=11.3
+# (fin 11-29 fs2_hs: two corals on the shore west of the fill came out under the sand, CIGroundIslands - cleared;
+# finhs3: the first clears were at the report's coordinates, 0.5 m east and 1.5 m north of the recipe's - moved, wider)
+clear at -88.67 26.91 r=2.5 only=(?i)coral all
+clear at -92.22 26.77 r=2.5 only=(?i)coral all
+call hw_zone x=-62 z=40 al=divercavezone id=divers_cave r=4 msg="The divers' drying cave: wetsuits on hooks, names chalked over each one. Some of the hooks are empty."
+call ar_plants_hill x=-45 z=55 r=14 seed=13421
+call ar_plants_hill x=60 z=40 r=12 seed=13431
+
+# --- DEEP 10-24 (the user: one hour per island - real height, a big climb, a deep dive): Scrapjaw Heights: a scrap mountain with an old excavator at the top of a boom ladder, the Union strongroom sixteen metres down, and three cranes woken by one console. ------
+# the climb: the trail spirals up from the north foot; on the summit the dragline's boom ladder (11 storeys, a ladder inside), its deck chest
+# and a zipline down to the hub (the shortcut back); the dive: the Union strongroom on a basin floor -16 m down, an air pocket
+# in its front room; the hub: the Crane console that wants both, the notice; secrets: the trail ledge cache, the summit treasure,
+# the sunk boat's crate
+call hw_zone x=-1.85 z=-24.08 al=hk_trailz id=hk_trail r=5 msg="The trail up Scrapjaw Heights starts here - cut into the slope, round and up."
+call hw_zone x=-4 z=-52 al=hk_summitz id=hk_summit r=8 h=1 msg="The top of Scrapjaw Heights. The whole island below, the city beyond it, and the dragline's boom ladder still higher."
+# (fin 11-29 fs2_hs, REACH: the deck had one top spot beside the hatch on the last grid and none on this one - the ladder's
+# "no floor to step off onto at its top", the deck box out of reach: the lantern into the deck's far corner, as on the
+# lighthouse and signal masts, so the whole -x +z tile beside the hatch is free to step off onto; finhs3: still none -
+# the tile's edge was 0.8 m from the climb, past the reach's step-off: ladx=2.15 brings the ladder to the tile, see hw_mast)
+call hw_mast x=-7.14 z=-54.48 h0=36 lv=11 a=hk_mast chest=hk_topchest top=Placeable_Lantern_Metal topx=0.35 topz=2.65 topyaw=0 ladx=2.15
+place ZiplinePath_Landmark hk_zip at 1.21 -50.63 h=37.35
+zipto hk_zip 30.86 -24.48
+place Loot_ChestSmall hk_ledge at 1.88 -64.26 ground sit yaw=334.4
+call treasure x=-1.52 z=-55.14 r=5 n=1 seed=13478 kind=0
+prop treasure13478 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
+place Creature_Goat hk_goats at 1.25 -28.01 ground
+prop hk_goats creature.count=2
+place Creature_Goat hk_summitgoat at -5.86 -49.65 ground
+prop hk_summitgoat creature.count=1
+scatter "Pickup_Landmark_Copper 1" 2 at -4 -52 r=23 seed=13482 free=2
+scatter "Pickup_Landmark_Clay 1" 2 at -4 -52 r=25 seed=13483 free=2
+scatter "Pickup_Landmark_Rock 1" 2 at -4 -52 r=21 seed=13484 free=2
+place VP_Excavator hk_dragline at -6.19 -18.59 ground sit yaw=94.4
+prop hk_dragline tint.color=#6a5a48
+prop hk_dragline tint.amount=0.4
+call hw_sunkhouse x=70 z=-22 h=-16 yaw=0 a=hk_sunk chest=hk_deepchest air=hk_air bub=hk_airbub dal=hk_sunkdoor
+call hw_zone x=70 z=-22 al=hk_deepz id=hk_deep r=7 h=1 msg="The Union strongroom, 16 metres down. The front room still holds a pocket of air."
+place RT_PlasticBoat hk_sunkboat at 78 -20 ground sit yaw=35
+prop hk_sunkboat tint.color=#5a5048
+prop hk_sunkboat tint.amount=0.45
+place Loot_Crate hk_boatcrate at 77 -26 ground sit yaw=10
+prop hk_boatcrate loot.refill=0
+call hw_reef x=63 z=-17 r=3 seed=13486
+place Creature_PufferFish hk_puffers at 64 -29 h=-12
+prop hk_puffers creature.count=2
+call hw_note x=33.63 z=-19.11 yaw=-108.29 al=hk_hint
+story hk_top|Strongroom key|Bolt|Bram Hask's key to the old Union strongroom, hung on a nail at the top of the dragline's boom ladder.
+story hk_deep|Bram's tonnage ledger|Note_Paper|Ten years of Council barges, every ton written down - and every one going to the Foundation Piles.
+story tape|Insulating tape|Bolt|A roll of the Union linesmen's insulating tape. Three of them would make a dead breaker safe.
+note hk_hint Bram's tonnage note | Nailed to the post where the old crane console stood, before the Council took its fuses -\n\nStranger. Teo's runner says you can swim and you can keep your mouth shut. Good. I need both.\n\nThirty years I've written down every ton this yard lifts. Ten years ago I started writing down every ton the Council's barges carry away from it, too. They don't like that. So the ledger lives in the old strongroom, sixteen metres down off the yard, where no clerk will ever go to fetch it.\n\nThe key's at the top of the dragline's boom ladder on Scrapjaw Heights. I hung it there when my knees still worked. If you've got it, go down and bring the ledger up. Read the last page. Then tell me I'm a mad old man, because I would very much like to be one.\n\n- Bram Hask, foreman
+prop hk_deepchest on.open=message||Bram's tonnage ledger, in oilcloth. Ten years of Council barges, every line the same: SCRAP AND STONE TO THE FOUNDATION PILES, BY ORDER, A.C. Eleven thousand tons. Not one barge ever came back loaded.
+note hk_topchest Dragline's boom ladder deck box | A box lashed to the deck rail at the top of the dragline's boom ladder.
+loot hk_topchest story:hk_top*1;Scrap*3;Bolt*2
+note hk_deepchest Union strongroom strongbox | A strongbox in the back room of the Union strongroom.
+loot hk_deepchest story:hk_deep*1;story:tape*1;MetalIngot*2
+note hk_ledge Climber's cache | A climber's cache on a ledge off the trail - rope, a flask, a few bolts.
+loot hk_ledge Rope*2;Bolt*2;Scrap*2
+prop hk_ledge loot.refill=0
+loot hk_boatcrate Plastic*3;Scrap*2;MetalIngot*1
+
+# --- Settings, story items, notes, behaviours, quests -----------------------------------------------------------------
+info title=Hookline Stack
+info author=Custom Islands
+info description=The Salvagers' Union's yard on a half-sunk office block: three cranes, a zipline between them, scrap piles and ore, a barge of clay and sand, and a dive rope into the drowned street. The fourth island of The City That Never Sank.
+# (the grid has no jumps: the slab course's two chests and its finale zone are checked by the play, fin 11-28)
+island reach.byplay=Hook crew perch;Long line;jump_hs_finale
+island on.arrive=message||Three cranes stand over a yard of scrap. On the half-sunk office block a banner: SALVAGERS' UNION - WHAT WE BRING UP, WE SHARE.
+
+story salvagetag|Salvage tag|Bolt|A diver's brass salvage tag, stamped with the Union's hook - off the drowned street.
+
+prop office tint.color=#8c8a84
+prop office tint.amount=0.3
+prop skyline tint.color=#7a8088
+prop skyline tint.amount=0.4
+
+prop crane1zip obj.name=crane1zip
+prop receipt obj.name=receipt
+prop receipt beh.hidden=1
+prop tag1 obj.name=tag1
+prop tag1 beh.hidden=1
+prop tag2 obj.name=tag2
+prop tag2 beh.hidden=1
+prop notice on.read=show|tag1\nshow|tag2
+prop tally obj.name=tally
+prop tally beh.use=Hand in the salvage tags
+prop tally if.use=has|story:salvagetag|2\n!signal|tagsin
+prop tally on.use=signal||tagsin\nshow|receipt\nmessage||The tally clerk's board takes two more marks. Next to it a receipt is waiting, already signed.
+prop tally else.use=message||The tally board wants two salvage tags from the street below.
+prop receipt on.read=signal||unionfriend
+
+note charter Union charter | CHARTER OF THE SALVAGERS' UNION\n\nWhat we bring up, we share.\nNo diver goes down alone.\nNo diver is left down.\nThe Authority gets its tenth and not a nail more.\n\nThe hook is our sign. The rope is our oath.\n\n(Below, in chalk, the foreman's hand: Article five, never written, everyone knows it - when the Council's man comes with a form, you count the boots he's wearing and you remember he can't swim. - B.H.)\n\n(And below that, smaller: Article six. Whoever eats the last of the foreman's biscuits refills the tin. This means you, Carver. - B.H.)
+note requisition Council requisition | HARBOR COUNCIL - REQUISITION No. 4412\n\nThe Salvagers' Union will deliver to the Council's barge, at the turn of each month:\n- all iron, steel and concrete raised from Lowstreet;\n- all engines, motors and pumps, whole or broken;\n- all stone.\n\nThese materials are needed for the Foundation works. Their tonnage is to be entered in the barge book and not in the Union's own tally.\n\nCompliance is a condition of the Union's licence.\n\n- Councillor Aldous Crane\n\n(Pencilled on the back: Why does he want stone? Nobody builds with stone any more. He's not building. He's sinking it. - B.)
+note notice Missing expedition notice | MISSING - THE LOWSTREET EXPEDITION\n\nFive divers under Ines Marlowe went down to Lowstreet to map the old pumps. They have not come up.\n\nTheir salvage tags were found on the street below this jetty. Bring them up and hand them in at the tally.\n\nThe Union does not leave its divers down.\n\n(In the foreman's hand, under it: Ines would have my hide for putting her name first. She hated being in charge. She was only ever in charge because she was the one who asked the questions nobody else would. That was the expedition: questions. Who drowned Lowstreet's pumps, and why the Council paid for them to stay drowned. - B.H.)
+note bramletter Bram's letter | On the hall floor, weighed down with a rivet -\n\nSo now you've read it. Eleven thousand tons, and I'm not a mad old man.\n\nI asked at Pumpcrown once where it all goes. Wilmer Dobbs - foreman at the Works, writes complaints the way other men breathe - said the Council's barges tie up at the Works first, every one, and sit low in the water, and leave lower. He said the pumps there make a noise at night like they're running the wrong way. He said a lot of things. Wilmer always does. But Wilmer is never wrong about pumps.\n\nThe Authority's waterworks answers on band nine hundred. You'll want an engine on that raft - you've got the plans from my desk. And if you meet Ines, tell her the Union is still keeping her hook on the wall.\n\n- Bram
+note memorialsign Memorial wall | THE UNION REMEMBERS\n\nA hundred names, scratched into the concrete. The newest are only chalk: MARLOWE. OKONJO. FENN. THE TWO DALY BROTHERS.\n\nSomeone has drawn a small question mark next to MARLOWE, and someone else has rubbed it out, and the first someone has drawn it again, bigger.\n\nAt the bottom, cut deep: WHAT WE BRING UP, WE SHARE. WHO WE LOSE, WE KEEP.
+note receipt Union receipt | RECEIVED: two salvage tags, Marlowe's team.\n\nThey were alive when they dropped them - the cords are cut, not torn. A diver cuts her tag off when she means to be thought dead.\n\nI'm not putting that in the tally. I'm putting it here, for you. If Ines is alive she had a reason to vanish, and the reason is on Lowstreet.\n\nThe Union owes you a diver's debt. - Bram Hask, foreman
+note hallchest Hall desk | The hall's desk: the engine controls' plans, a foreman's whistle - and a spare diver's kit, an oxygen bottle and flippers. No diver goes down alone, and none goes down short of air.
+note foremanbox Foreman's box | The yard foreman's box: the metal detector's plans, a list of what the street gave up this week.
+note flarestore Flare store | The Union's flare store: the firework's plans, flares for divers in trouble.
+note cranecab Crane cab | Crane three's cab: the zipline's plans, a thermos, a view over the yard.
+note potatobox Planter box | Seed potatoes for the yard's planters.
+note tag1 Salvage cache | A diver's cache on the street below, tied to a lamp post.
+note tag2 Salvage cache | A diver's cache on the street below, wedged in a shop door.
+loot hallchest Blueprint_EngineControls*1;MetalIngot*2;Bolt*4;OxygenBottle*1;Flipper*1
+prop hallchest loot.refill=0
+loot foremanbox Blueprint_MetalDetector*1;Scrap*4
+prop foremanbox loot.refill=0
+loot flarestore Blueprint_Firework*1;Rope*2
+prop flarestore loot.refill=0
+loot cranecab Blueprint_ZiplineBase*1;MetalIngot*2;Rope*3
+prop cranecab loot.refill=0
+loot potatobox Raw_Potato*4
+prop potatobox loot.refill=0
+loot tag1 story:salvagetag*1;Scrap*2
+prop tag1 loot.refill=0
+loot tag2 story:salvagetag*1;MetalOre*2
+prop tag2 loot.refill=0
+
+prop hallzone zone.id=union_hall
+prop hallzone zone.radius=3
+prop hallzone zone.message=The Union hall. Hooks on the walls, a board of names, and a desk nobody sits at.
+prop crane3zone zone.id=crane_3
+prop crane3zone zone.radius=4
+prop crane3zone zone.message=Crane three. The zipline's end, and a cab up the ladder.
+prop divezone zone.id=dive_rope
+prop divezone zone.radius=3
+prop divezone zone.message=The dive rope. Below it, in green water, the street lamps of Lowstreet.
+
+note cranewreckcrate Toppled crane's toolbox | Crane five's toolbox. The crane came down in the last storm; the Union never had the parts to stand it up again.
+loot cranewreckcrate Bolt*4;MetalIngot*2;Rope*2
+note tallybook Tally book | UNION TALLY BOOK\n\nShare out: one part to the diver, one to the crane, one to the hall.\nThis week: a fridge, two doors, a tram seat. Lowstreet is picked nearly clean above the shops.\nMarlowe says the store at the far end is untouched. The Authority says it is closed. Why would a drowned shop be closed?\n\n(Carver's hand: A tram driver's cap came up today, off the depot steps on Lowstreet - JONAH PENN on the band, the man who drove the six-forty. Little Pip's dad, from the Rookery. I didn't have the heart to give it to her. Gave it to old Maud Penn instead. Unpaid share, one cap. Bram can dock my wages. - C.)\n\n(Bram's hand: Docked one biscuit. - B.)
+note divercavechest Divers' locker | A diver's locker: a spare mask strap, rope and a tin of grease.
+loot divercavechest Rope*3;Scrap*3;Leather*1
+prop divercavechest loot.refill=0
+# --- JUMP COURSE hs (U22, 10-24): a kz-style hop course of floor slabs on its own flattened pad -----------------
+# Every gap and rise is within the U22 jump limits (reach_audit/jumps.py checks them). A fall lands on the pad.
+# JUMP hs pad=3 at=24 69
+push at 24 69
+clear at 0 0 r=17 all
+brush flatten at 0 0 r=14 s=20 frames=300 h=3
+brush smooth at 0 0 r=18 s=4 frames=40
+brush flatten at 0 0 r=12 s=20 frames=300 h=3
+brush auto at 0 0 r=18 s=10 frames=25
+clear at 0 0 r=18
+place Block_Foundation_Tier3 jphs at 0.10 -5.64 h=3.60
+place Block_Foundation_Tier3 jphs at 2.92 -5.64 h=4.10
+place Block_Foundation_Tier3 jphs at 5.93 -5.64 h=4.50
+place Block_Foundation_Tier3 jphs at 5.93 -3.03 h=5.40
+place Block_Foundation_Tier3 jphs at 5.93 1.21 h=5.90 sx=0.3 sz=3
+place Block_Foundation_Tier3 jphs at 5.93 5.64 h=6.70
+place Block_Foundation_Tier3 jphs at 3.02 5.64 h=7.60
+place Block_Foundation_Tier3 jphs at 0.40 5.64 h=6.60
+place Block_Foundation_Tier3 jphs at -2.41 5.64 h=7.55
+place Block_Foundation_Tier3 jphs at -5.12 5.64 h=8.50
+place Block_Foundation_Tier3 jphs at -5.12 2.02 h=9.40 sx=2 sz=2
+# JUMP from 11
+place Block_Foundation_Tier3 jphs at 1.30 2.02 h=9.70 sx=2 sz=2
+place Block_Foundation_Tier3 jphs at 1.30 -3.21 h=10.00
+# JUMP end
+# (10-25: each slab stands on one solid column - a stretched foundation of its own footprint, from 0.6 m under the pad flush up to the slab)
+place Block_Foundation_Tier3 jpphs at 2.92 -5.64 h=3.418 sy=1.493
+place Block_Foundation_Tier3 jpphs at 5.93 -5.64 h=3.818 sy=2.079
+place Block_Foundation_Tier3 jpphs at 5.93 -3.03 h=4.718 sy=3.399
+place Block_Foundation_Tier3 jpphs at 5.93 1.21 h=5.218 sy=4.132 sx=0.3 sz=3
+place Block_Foundation_Tier3 jpphs at 5.93 5.64 h=6.018 sy=5.305
+place Block_Foundation_Tier3 jpphs at 3.02 5.64 h=6.918 sy=6.625
+place Block_Foundation_Tier3 jpphs at 0.40 5.64 h=5.918 sy=5.158
+place Block_Foundation_Tier3 jpphs at -2.41 5.64 h=6.868 sy=6.551
+place Block_Foundation_Tier3 jpphs at -5.12 5.64 h=7.818 sy=7.944
+place Block_Foundation_Tier3 jpphs at -5.12 2.02 h=8.718 sy=9.264 sx=2 sz=2
+place Block_Foundation_Tier3 jpphs at 1.30 2.02 h=9.018 sy=9.704 sx=2 sz=2
+place Block_Foundation_Tier3 jpphs at 1.30 -3.21 h=9.318 sy=10.144
+prop jphs tint.color=#8a7f70
+prop jphs tint.amount=0.35
+prop jpphs tint.color=#8a7f70
+prop jpphs tint.amount=0.35
+place Loot_Chest jchs at -5.12 2.02 h=9.40 sit yaw=0
+note jchs Hook crew perch | The hook crew dried their lines up here, out of the gulls' reach.
+loot jchs Rope*4;Plank*4;MetalIngot*1
+prop jchs loot.refill=0
+place Loot_ChestSmall jbhs at 1.30 -3.21 h=10.00 sit yaw=0
+note jbhs Long line | The crew's best kept at the end of the long jumps.
+loot jbhs MetalIngot*2;CopperIngot*1;Rope*2
+prop jbhs loot.refill=0
+place Zone_Trigger jyhs at 1.30 -3.21 h=11.00
+prop jyhs zone.id=jump_hs_finale
+prop jyhs zone.radius=1.8
+prop jyhs zone.repeat=never
+prop jyhs zone.message=The end of the long line. Not many crew made it here.
+pop
+# --- end of jump course hs ---
+
+quest title=The Salvagers' Union
+quest intro=The Union works the cranes on the half-sunk block. Find their hall - and their foreman, Bram Hask, who writes down every ton.
+step reach|union_hall|1|Go into the Union hall, the half-sunk block with the crane on its roof
+step read|Union charter|1|Read the Union's charter
+step read|Council requisition|1|Read the Council's requisition pinned beside it
+step blueprint|Blueprint_EngineControls|1|Take the engine controls' plans from the hall's desk
+step reach|hk_trail|1|Find the foot of the trail up Scrapjaw Heights, the big scrap mountain
+step reach|hk_summit|1|Climb the trail to the top of Scrapjaw Heights
+step collect|story:hk_top|1|Climb the dragline's boom ladder and take the strongroom key from the box on its deck
+step reach|crane_3|1|Ride the zipline from the hall's roof crane to crane three
+step blueprint|Blueprint_MetalDetector|1|Take the metal detector's plans from the foreman's box
+step blueprint|Blueprint_Firework|1|Take the firework's plans from the flare store
+step reach|spoil_heap|1|Climb the spoil heap, the rubble hill beside the sorting yard
+step open|Toppled crane's toolbox|1|Open the toolbox crate at the toppled crane wreck on the shore
+step read|Tally book|1|Read the Union's tally book in the old ruined tally house inland
+step reach|divers_cave|1|Find the divers' drying cave in the shore rocks
+step read|Bram's tonnage note|1|Read Bram's note on the post in the sorting yard
+step reach|hk_deep|1|Dive to the Union strongroom, sunk off the yard's shore
+step collect|story:hk_deep|1|Open the strongbox with the key and take Bram's tonnage ledger
+step read|Bram's letter|1|Read the letter Bram left on the hall floor
+step blueprint|Blueprint_ZiplineBase|1|Take the zipline's plans from crane three's cab
+quest done=The Union trusts its own and few others. The Authority's waterworks, Pumpcrown, answers on band 900 - for a raft with an engine.
+quest reward=Scrap*4;MetalOre*3;Clay*3;Sand*3
+
+quest2 title=Lost Below
+quest2 intro=Five divers went down to Lowstreet and did not come up.
+step2 read|Missing expedition notice|1|Read the missing expedition notice in the hall
+step2 reach|dive_rope|1|Go to the dive rope at the end of the jetty
+step2 collect|story:salvagetag|2|Dive to the street below and bring up the two salvage tags from their caches
+step2 read|Union receipt|1|Hand in the tags at the tally and read the Union's receipt
+quest2 done=The Union owes you a diver's debt. When the city breaks, it will remember.
+quest2 reward=MetalIngot*3;Rope*2
+
+# --- 10-25: the open sand filled - hills where nothing stands, a ruin on the biggest, a wreck, plants over all
+# (plan.py from the built island: every hill at least 8 m clear of anything the recipe placed; frame = the land centre)
+origin
+# hill 1: 40 m across, 15 m over the sea
+brush flatten at 56 52 r=20 s=20 frames=600 h=5.2
+brush flatten at 56 52 r=14.4 s=20 frames=600 h=9.8
+brush flatten at 56 52 r=9.0 s=20 frames=600 h=13.5
+brush flatten at 56 52 r=6 s=20 frames=500 h=15
+brush smooth at 56 52 r=23.0 s=5 frames=70
+brush flatten at 56 52 r=6 s=20 frames=400 h=15
+brush auto at 56 52 r=24.0 s=10 frames=25
+clear at 56 52 r=23
+# hill 2: 36 m across, 14 m over the sea
+brush flatten at -32 28 r=18 s=20 frames=600 h=4.9
+brush flatten at -32 28 r=13.0 s=20 frames=600 h=9.1
+brush flatten at -32 28 r=8.1 s=20 frames=600 h=12.6
+brush flatten at -32 28 r=6 s=20 frames=500 h=14
+brush smooth at -32 28 r=20.7 s=5 frames=70
+brush flatten at -32 28 r=6 s=20 frames=400 h=14
+brush auto at -32 28 r=21.6 s=10 frames=25
+clear at -32 28 r=21
+# hill 3: 32 m across, 12 m over the sea
+brush flatten at 8 2 r=16 s=20 frames=600 h=4.2
+brush flatten at 8 2 r=11.5 s=20 frames=600 h=7.8
+brush flatten at 8 2 r=7.2 s=20 frames=600 h=10.8
+brush flatten at 8 2 r=6 s=20 frames=500 h=12
+brush smooth at 8 2 r=18.4 s=5 frames=70
+brush flatten at 8 2 r=6 s=20 frames=400 h=12
+brush auto at 8 2 r=19.2 s=10 frames=25
+clear at 8 2 r=19
+# a ruin on hill 1: someone lived up here before the water rose
+call ar_ruin x=56 z=52 h=15 yaw=300 w=3 d=2 al=fillhlruin
+call ar_plants_hill x=56 z=52 r=20 seed=5700
+call ar_plants_hill x=-32 z=28 r=18 seed=5710
+call ar_plants_hill x=8 z=2 r=16 seed=5720
+call ar_plants_hill x=78 z=16 r=12 seed=5730
+call ar_plants_hill x=-40 z=50 r=12 seed=5740
+call ar_plants_hill x=66 z=-52 r=12 seed=5750
+call ar_plants_hill x=56 z=6 r=12 seed=5760
+call ar_plants_hill x=-10 z=12 r=12 seed=5770
+call ar_plants_hill x=28 z=40 r=12 seed=5780
+call ar_plants_hill x=20 z=-38 r=12 seed=5790
+call ar_plants_hill x=12 z=22 r=12 seed=5800
+call ar_plants_hill x=-66 z=6 r=12 seed=5810
+call ar_plants_hill x=18 z=-74 r=12 seed=5820
+
+# (hill rocks that stood off a steep slope, CIGroundIslands 10-25)
+clear at 56.16 43.4 r=1.2 only=SmallBoulder4 all
+clear at 61.25 46.23 r=1.2 only=SmallBoulder4 all
+# (fin 11-28: one more 1.1 m over a steep slope at the 78,16 hill's west foot, CIFloating)
+clear at 65.98 19.31 r=1.2 only=SmallBoulder4 all
+# --- 11-11 (w04): the cut through the spoil heap's foot - optional, vines (the machete from Fleetbreak) -------------------
+# A straight cave (kit_st, open at both ends) through the base of the spoil heap's south-east end, from the yard's side
+# to the shore: the Union's old barrow cut, grown shut with vines at its yard mouth. A salvager's box halfway along.
+# No quest step needs it (the heap's top zone is 16 m off). No rats. cavecheck: 6 m and more from the quest's things.
+origin
+call kit_st x=42.5 z=0.5 yaw=33 len=28 slope=-2 end=open size=0.7 hill=1 dirt=2 mush=0 stone=0 vines=2 gate=1 as=hkcut
+prop hkcut cave.rock=plain
+# (11-19 cn4: the cut's mound left a palm and two bamboos standing 2 m over the ground east of it)
+clear at 58 14 r=4 only=(?i)palm|bamboo|tree|bush|plant|boulder|rock all
+# (11-19 cn4: CIGroundIslands - a palm 0.46 m and a hill rock 0.85 m over the slope north of the cut)
+clear at 50.75 27.89 r=1 only=(?i)palm all
+clear at 52.53 32.57 r=1 only=SmallBoulder4 all
+# (11-19 cat2: CIGroundIslands - a bamboo 0.46 m over the slope there too)
+clear at 62.14 28.84 r=1 only=(?i)bamboo all
+# (fin 11-29 fs2_hs: CIGroundIslands - two palms 0.96 and 0.49 m over the ground and a bamboo over a 1 m drop, round the
+# cut's mound and the 56,6 hill - cleared)
+clear at 67.09 15.73 r=1.5 only=(?i)palm all
+clear at 49.97 2.12 r=1.5 only=(?i)palm all
+clear at 49.56 -4.8 r=1.5 only=(?i)bamboo all
+# cavecheck inside hkcutbox
+place Loot_ChestSmall hkcutbox at 51.1 11.5 h=3.4 drop yaw=300
+prop hkcutbox obj.name=hkcutbox
+prop hkcutbox loot.refill=0
+note hkcutbox Barrow cut box | A salvager's box left in the cut under the spoil heap: a crowbar's worth of scrap, nails, a roll of tape. Chalked on the lid: CUT CLOSED - VINES. TAKE A BLADE.
+loot hkcutbox Scrap*4;Nail*8;Rope*1;MetalIngot*1
+# (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
+#     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
+#     as on Caisson Yard; a pit or a dive shaft keeps its depth)
+# (keep=, lib 3.5.1 minor fixes 11-23: the talus filled or buried the Union strongroom's dive site - the sunk block, the boat, its crate and the puffers - left as built)
+# (walls=, lib 3.5.1 extra fixes 11-23: the kept walls still showed as bare sheets - no talus there, so the pit keeps its depth, but rock is stood on its faces)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=71,-23,16
+save Hookline Stack

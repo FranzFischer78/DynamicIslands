@@ -1,0 +1,361 @@
+# Telegraph Narrows - an island of the library's plan The Last Post (the Coastal Post's route, the sixth stop)
+# Two rocky headlands with a strait between them and eight sea stacks in a line across it, the old telegraph line: a
+# telegraph pole (Balboa's antenna pole) on every stack, ziplines running downhill stack to stack from the tall west
+# headland to the low east one; the first telegraph hut on the west headland (its generator outside), the wire connector
+# on stack 4, screechers nesting on stack 6, the last hut on the east headland with its keypad, the telegraph cabinet,
+# and the telegraphist Holger locked in a cage.
+# Quest "Down the Line" (22 steps): the first hut, the code sheet, the generator, stack 4 by zipline, its wire connector,
+# the screechers, the last hut, its keypad, the telegraph cabinet (four power blueprints and the cage key), Holger
+# freed, his kit.
+#
+# Built by the recipe player (CIRecipe telegraph_narrows) through the editor's own operations.
+include lib_sea
+include lib_features
+include lib_post
+include lib_areas
+include lib_highwater
+include lib_lastpost
+include lib_caves
+# RESIZE 10-26 (the user: Raft-big, one-hour islands): Radius 70 -> 90
+# POST 10-26: the new land - Wire Hill with repeater mast, Seal Cave, Dagny Ek at the ruined house (a lamp puzzle), a crashed plane, a jump course, a set of five glass insulators
+new
+# (nature: rocky headlands, Like Raft's rock islands)
+gen Trees=0.15 Bushes=0.25 Rocks=0.5 Harvest=0.15 BeachThings=0.25
+gen Seed=4601 Radius=90 Height=12 Roughness=0.55 Peaks=1 Shape=0 Style=4 PeakShape=0.4 Cliffs=0.5 BeachWidth=0.25
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.15 Sunken=0.2 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+
+# --- Terrain: the strait cut north-south through the middle, the headlands, the six stacks in it ---------------------
+brush flatten from 0 -80 to 0 80 r=22 s=20 frames=300 h=-8
+brush flatten at -34 0 r=7 s=20 frames=140 h=20
+brush flatten at 34 0 r=7 s=20 frames=140 h=7
+macro stack x=0 h=10
+brush flatten at $x 0 r=3.5 s=20 frames=120 h=$h
+brush rock at $x 0 r=4.5 s=8 frames=20
+end
+call stack x=-20 h=18
+call stack x=-12 h=16.5
+call stack x=-4 h=15
+call stack x=4 h=13.5
+call stack x=12 h=12
+call stack x=20 h=10
+brush rock at -34 0 r=9 s=6 frames=20
+brush rock at 34 0 r=9 s=6 frames=20
+origin
+# --- POST 10-26 terrain: Wire Hill, the pads of the new areas ---------------------------------------------------
+call hw_mount x=-50 z=-46 b=22 h=24
+call hw_trail x=-50 z=-46 b=22 h=24 a0=-2.66 turn=300 n=40 h0=3
+brush flatten at -54 40 r=4 s=8 frames=60
+clear at -54 40 r=7
+brush flatten from 0 76 to 0 104 r=22 s=20 frames=300 h=-8
+brush flatten from 0 -76 to 0 -104 r=22 s=20 frames=300 h=-8
+clear at -34 0 r=7
+clear at 34 0 r=7
+clear from -22 0 to 22 0 r=4
+
+# --- The first hut on the west headland (stack 1), the generator by it ---------------------------------------------
+push at -36.25 -2.25 h=20
+call posthall w=3 d=3 al=huts
+place "Table Office" - at 2.25 3.2 y=1.3 sit drop yaw=0
+place Note_Paper codesheet at 2.6 3.2 y=2.2 sit drop yaw=-6
+place "Chair Office" - at 2.25 2.3 y=1.3 sit drop yaw=0
+place Placeable_Shelf_Small_Basic - at 0.9 1.6 y=1.3 sit drop yaw=90
+place Zone_Trigger firsthutzone at 2.25 1.5 y=0.8
+pop
+place "VG_DecorationPrefabBase_EmergencyGenerator Variant" generator at -35.6 -4.6 ground sit yaw=0
+
+# --- The line: a pole on every stack, a zipline from each to the next, downhill west to east ---------------------------
+macro pole x=0 z=1.6
+place Antenna_pole - at $x $z ground sit
+end
+call pole x=-31 z=3.5
+call pole x=-20
+call pole x=-12
+call pole x=-4
+call pole x=4
+call pole x=12
+call pole x=20
+call pole x=31 z=3.5
+# (Raft's zipline has no stand: its near floor is 5.72 m west, 0.97 m north of where it is put and 1.35 m under its h -
+# put "ground" it hung in the air; each line is put so its near floor sits on its stack's flat top, 2026-10-23)
+place ZiplinePath_Landmark zip1 at -25.78 -1.97 h=21.35
+zipto zip1 -20 -0.5
+place ZiplinePath_Landmark zip2 at -14.28 -1.47 h=19.35
+zipto zip2 -12 -0.5
+place ZiplinePath_Landmark zip3 at -6.28 -1.47 h=17.85
+zipto zip3 -4 -0.5
+place ZiplinePath_Landmark zip4 at 1.72 -1.47 h=16.35
+zipto zip4 4 -0.5
+place ZiplinePath_Landmark zip5 at 9.72 -1.47 h=14.85
+zipto zip5 12 -0.5
+place ZiplinePath_Landmark zip6 at 17.72 -1.47 h=13.35
+zipto zip6 20 -0.5
+place ZiplinePath_Landmark zip7 at 25.72 -1.47 h=11.35
+zipto zip7 30.5 -1
+place Zone_Trigger stack4zone at -4 0 ground
+place UT_ElectricCableHub01 linehub at -4 2.6 ground sit yaw=180
+place Creature_StoneBird screechers at 12 0 h=15
+
+# --- The last hut on the east headland (stack 8): the keypad, the telegraph cabinet; Holger's cage outside ------------
+push at 31.75 -2.25 h=7
+call posthall w=3 d=3 al=huts
+place RT_PowerBox cabinetpad at 4.35 2.25 y=1.4 yaw=270
+place Loot_Chest cabinet at 2.25 3.9 y=1.3 sit drop yaw=180
+place "Table Office" - at 1.5 2.4 y=1.3 sit drop yaw=90
+place Zone_Trigger lasthutzone at 2.25 1.5 y=0.8
+pop
+place Survivor_Cage holgercage at 35 -5.5 ground yaw=0
+place Loot_ChestSmall holgerkit at 32.4 -5.2 ground sit yaw=0
+
+# --- Nature: the reefs at the stacks' feet, a treasure, a turtle --------------------------------------------------------
+call shallows r=80 deep=5 n=2
+call treasure x=-40 z=12 r=8 n=1 seed=4611 kind=0
+call dirt x=-42 z=-14 r=8 n=2 seed=4612
+place Creature_Turtle turtle at 0 -30 h=-4
+
+# --- POST 10-26 (the user: one hour per island - hills, cliffs, a cave, a house, a wreck, secrets): Wire Hill ------
+# Wire Hill with repeater mast on it, Seal Cave, the ruined house where Dagny Ek waits (four lamps round it: a puzzle), a crashed plane,
+# a jump course, five glass insulators about the island (a set), and at the hub the line repeater that wants the relay coil and the relay key
+call hw_zone x=-51.07 z=-23.02 al=qt_trailz id=qt_trail r=5 msg="The trail up Wire Hill starts here - round and up."
+call hw_zone x=-50 z=-46 al=qt_summitz id=qt_summit r=8 h=1 msg="The top of Wire Hill. The whole island below you."
+call hw_mast x=-53 z=-44 h0=24 lv=5 a=qt_mast chest=qt_topchest top=Placeable_Flag_01
+place ZiplinePath_Landmark qt_zip at -46.8 -48.6 h=25.35
+zipto qt_zip -50.72 34.01
+place Creature_Goat qt_goats at -47.07 -20.02 ground
+prop qt_goats creature.count=2
+call ar_cave x=70 z=24 h=3 yaw=180 al=qt_caverock chest=qt_cavechest
+call hw_zone x=71 z=15 al=qt_cavez id=qt_cave r=4 h=1 msg="Seal Cave. Water drips somewhere in the dark."
+call ar_ruin x=56 z=-40 h=3 yaw=0 w=3 d=2 al=qt_ruin
+call lp_islander x=55 z=-44.5 yaw=200 al=qt_isl nm="Dagny Ek" pose=sit
+prop qt_isl talk.text=Holger's line? I kept the repeater for him, this side of the strait.\n---\nThe repeater takes a weak signal and sends it on strong. When the Post shut the signals stopped, and I took it apart - the coil up the mast on Wire Hill, the key into Seal Cave. I couldn't stand the silence on the tape.\n---\nPut it together. Maybe someone is still sending.\n---\nMy lamps round the house: four, each wakes its neighbour. All four lit, and look behind the back wall. And try Holger's old telescope by the repeater - you can see the whole line from there.
+place Placeable_Chair_Basic - at 55 -44.5 ground sit yaw=200
+call lp_lamp x=49 z=-41 al=qt_lamp1 nm="Line lamp 1" grp="Line lamps" on=0
+call lp_lamp x=55 z=-34 al=qt_lamp2 nm="Line lamp 2" grp="Line lamps" on=1
+call lp_lamp x=62 z=-41 al=qt_lamp3 nm="Line lamp 3" grp="Line lamps" on=0
+call lp_lamp x=55 z=-48 al=qt_lamp4 nm="Line lamp 4" grp="Line lamps" on=1
+prop qt_lamp1 on.use=light|Line lamp 2|toggle
+prop qt_lamp2 on.use=light|Line lamp 3|toggle
+prop qt_lamp3 on.use=light|Line lamp 4|toggle
+prop qt_lamp4 on.use=light|Line lamp 1|toggle
+prop qt_lamp1 on.alllit=show|qt_lampchest\nmessage||All four lamps burn. Behind the back wall a stone has been lifted.
+call lp_hidden x=57 z=-35.4 al=qt_lampchest
+place Creature_Chicken qt_hens at 64 -34 ground
+prop qt_hens creature.count=3
+call ar_plane x=-70 z=6 h=3 yaw=20 al=qt_plane crate=qt_planecrate
+place Note_Paper qt_pilot at -73.07 9.25 ground y=0.1 drop yaw=50
+call hw_zone x=-70 z=6 al=qt_planez id=qt_plane r=6 h=1 msg="A plane, nose down in the grass. Nobody came for it."
+# JUMP qt pad=3 at=44 62
+push at 44 62
+clear at 0 0 r=17 all
+brush flatten at 0 0 r=14 s=20 frames=300 h=3
+brush smooth at 0 0 r=18 s=4 frames=40
+brush flatten at 0 0 r=12 s=20 frames=300 h=3
+brush auto at 0 0 r=18 s=10 frames=25
+clear at 0 0 r=18
+place Block_Foundation_Tier3 jpqt at 4.24 4.24 h=3.6
+place Block_Foundation_Tier3 jpqt at 5.77 1.65 h=4.35
+place Block_Foundation_Tier3 jpqt at 5.85 -1.35 h=5.1
+place Block_Foundation_Tier3 jpqt at 4.46 -4.01 h=5.85
+place Block_Foundation_Tier3 jpqt at 1.95 -5.67 h=6.6
+place Block_Foundation_Tier3 jpqt at -1.04 -5.91 h=7.35
+place Block_Foundation_Tier3 jpqt at -3.78 -4.66 h=8.1
+place Block_Foundation_Tier3 jpqt at -5.56 -2.25 h=8.85
+place Block_Foundation_Tier3 jpqt at -5.96 0.73 h=9.6
+# JUMP from 10
+place Block_Foundation_Tier3 jpqt at -4.85 3.53 h=10.35
+place Block_Foundation_Tier3 jpqt at -2.54 5.44 h=11.1 sx=2 sz=2
+# JUMP end
+place Block_Foundation_Tier3 jppqt at 5.77 1.65 h=3.668 sy=1.861
+place Block_Foundation_Tier3 jppqt at 5.85 -1.35 h=4.418 sy=2.959
+place Block_Foundation_Tier3 jppqt at 4.46 -4.01 h=5.168 sy=4.058
+place Block_Foundation_Tier3 jppqt at 1.95 -5.67 h=5.918 sy=5.157
+place Block_Foundation_Tier3 jppqt at -1.04 -5.91 h=6.668 sy=6.255
+place Block_Foundation_Tier3 jppqt at -3.78 -4.66 h=7.418 sy=7.354
+place Block_Foundation_Tier3 jppqt at -5.56 -2.25 h=8.168 sy=8.453
+place Block_Foundation_Tier3 jppqt at -5.96 0.73 h=8.918 sy=9.552
+place Block_Foundation_Tier3 jppqt at -4.85 3.53 h=9.668 sy=10.650
+place Block_Foundation_Tier3 jppqt at -2.54 5.44 h=10.418 sy=11.749 sx=2 sz=2
+prop jpqt tint.color=#8a7f70
+prop jpqt tint.amount=0.35
+prop jppqt tint.color=#8a7f70
+prop jppqt tint.amount=0.35
+place Loot_Chest jcqt at -1.04 -5.91 h=7.35 sit yaw=0
+prop jcqt loot.refill=0
+place Loot_ChestSmall jbqt at -2.54 5.44 h=11.1 sit yaw=0
+prop jbqt loot.refill=0
+pop
+call hw_zone x=44 z=54 al=qt_jumpz id=qt_jumps r=6 h=1 msg="Stone stacks, one higher than the next. Something at the top."
+call lp_piece x=-36 z=-66 al=qt_piece1 set="Glass insulators"
+call lp_piece x=-62 z=15 al=qt_piece2 set="Glass insulators"
+call lp_piece x=64 z=-2 al=qt_piece3 set="Glass insulators"
+call lp_piece x=30 z=56 al=qt_piece4 set="Glass insulators"
+call lp_piece x=42 z=-24 al=qt_piece5 set="Glass insulators"
+prop qt_piece1 on.set=show|qt_setchest\nmessage||All five glass insulators found.
+call lp_hidden x=-49 z=36 al=qt_setchest kind=Loot_Chest
+call treasure x=-34 z=72 r=10 n=1 seed=27678 kind=0
+prop treasure27678 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
+call shallows x=0 z=0 r=100 deep=5 n=1 seed=27661
+call ar_plants_hill x=74 z=-14 r=14 seed=27691
+call ar_plants_hill x=38 z=-62 r=14 seed=27692
+call ar_plants_hill x=-38 z=54 r=14 seed=27693
+call ar_plants_hill x=-70 z=-18 r=13 seed=27694
+call ar_plants_hill x=-66 z=30 r=12 seed=27695
+call lp_scope x=-60 z=46 yaw=90 al=qt_scope path=qt_view
+call lp_cam x=-70 z=20 h=40 al=qt_cam1 path=qt_view order=1 look=qt_plane speed=9 hold=2
+call lp_cam x=-30 z=70 h=50 al=qt_cam2 path=qt_view order=2 look=qt_caverock speed=9 hold=0
+call lp_cam x=40 z=60 h=50 al=qt_cam3 path=qt_view order=3 look=qt_caverock speed=9 hold=0
+call lp_cam x=80 z=-10 h=45 al=qt_cam4 path=qt_view order=4 look=qt_isl speed=9 hold=0
+call lp_cam x=0 z=-88 h=60 al=qt_cam5 path=qt_view order=5 look=qt_isl speed=9 hold=2
+call hw_machine x=-54 z=40 yaw=126.53 al=qt_machine nm="Line repeater" obj=TP_LaserControlPanel_lever sc=3 a=qt_top b=qt_cave done=qt_fixed rew=qt_rewchest rnote=qt_rewnote msg="It works." hint="It wants the relay coil from Wire Hill and the relay key from Seal Cave."
+call hw_note x=-56.6 z=41.2 yaw=146.53 al=qt_hint
+
+# --- 11-12 (w12 prep): the cable room under the narrows - optional, no quest step (plan 12 row: UW, an ST cable tunnel under the
+# narrows to an air room; a chest, stone 2). The telegraph's old sea cable came ashore through a tunnel cut up from the strait's
+# floor into a rock at the strait's north end, and ended in a dry cable room where the clerks spliced it. The mouth lies on the
+# strait floor (the brush at the top flattened it to 8 m down, x -22..22, past z 100), 9 m east of the middle, 6 m and more
+# from the puffers (0 80); the tunnel climbs 12 degrees south for 7 pieces (size 0.7, 50 m) to the room (kit_uw: the cave tool,
+# the dome is raised from the sea floor, plain rock cave.rock=plain). Room: end z 50.2, den 50.6 -> 28.3, middle z 39.5, x 9; its
+# air zone and chest dropped in. 25 m and more from the walk line (z 0), the stacks and the zipline; 27 m from the jump pad.
+# HEIGHTS guessed: the strait floor -8 (flatten rule), the den floor = -8 + 7 x 1.513 = +2.6 m over the sea (zone h 4, chest drop
+# from 5.5 m, safe for a floor of 1 to 4 m); whether the dome meets the east coast of the strait is not known.
+call kit_uw x=9 z=100 yaw=180 len=50 slope=12 size=0.7 dirt=0 mush=0 stone=2 vines=0 titanium=0 light=0 as=tncable
+prop tncable cave.rock=plain
+# cavecheck inside tncableair tncablechest
+place Zone_Trigger tncableair at 9 39.5 h=4
+prop tncableair obj.name=tncableair
+prop tncableair zone.id=tn_cable
+prop tncableair zone.radius=8
+prop tncableair zone.repeat=1
+prop tncableair zone.air=1
+prop tncableair zone.message=The cable room under the narrows: dry, the air stale but good, the old cable rotted in its clamps.
+place Loot_ChestSmall tncablechest at 10.2 38 h=5.5 drop yaw=180
+prop tncablechest obj.name=tncablechest
+prop tncablechest loot.refill=0
+note tncablechest Cable clerks' box | The clerks' splicing box: spare insulators, a coil of line and a tin of fuse wire. Stencilled on the lid: STRAIT CABLE - SPLICE ROOM.
+loot tncablechest Rope*2;Glass*2;CopperIngot*2;Bolt*3
+
+# --- Settings, notes, behaviours, quest --------------------------------------------------------------------------------
+info title=Telegraph Narrows
+info author=Custom Islands
+info description=Two rocky headlands and eight sea stacks across the strait between them, a telegraph pole on every stack and ziplines running down the line. Power the line, ride it across, and find out who is still at the far end. The sixth stop of The Last Post.
+island on.arrive=message||Two headlands and a line of sea stacks across the strait between them - and on every stack a telegraph pole, wires sagging from one to the next.
+
+prop huts tint.color=#6f5a46
+prop huts tint.amount=0.5
+prop screechers creature.count=2
+prop screechers creature.respawn=0
+prop turtle creature.count=1
+
+story linepower|Line power|Note_Paper|The telegraph line's generator runs again.
+story linewire|Line connected|Note_Paper|Stack 4's connector is joined: the line is live to the far end.
+story cagekey|Cage key|Placeable_Lantern_Metal|The key of the cage outside the last telegraph hut, from the telegraph cabinet.
+note codesheet Telegraph code sheet | COASTAL POST TELEGRAPH - CODE SHEET\n\nThe line runs from this hut down eight stacks to the last hut. Generator first, then the connector on stack 4.\n\nCabinet code, in the line's own numbers:\n--... ..--- ....- .----\n(dashes count from five: --... is 7)\n\nThe screechers nest on stack 6 every spring. Take a spear.
+prop generator obj.name=generator
+prop generator beh.use=Start the generator
+prop generator if.use=!signal|linepower
+prop generator on.use=message||The generator coughs, catches and settles into a hum. Somewhere down the line a relay clicks.\nsignal||power\nsignal||linepower\ngive||story:linepower*1
+prop generator else.use=message||The generator is running.
+prop linehub obj.name=linehub
+prop linehub beh.use=Join the line
+prop linehub if.use=has|story:linepower|1\n!signal|linewire
+prop linehub on.use=open|\nsignal||wire\nsignal||linewire\ngive||story:linewire*1\nmessage||The cable clicks in. Current hums along the wire, down the line to the stacks.
+prop linehub else.use=message||The line is dead - the generator at the first hut is off. Or it is joined already.
+prop cabinetpad obj.name=cabinetpad
+prop cabinetpad beh.use=Type the cabinet code
+prop cabinetpad lock.code=7241
+prop cabinetpad if.use=quest|5\nhas|story:linewire|1
+prop cabinetpad on.use=sound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||The keypad chirps and the telegraph cabinet unlocks.\nsignal||cabinet
+prop cabinetpad else.use=message||The keypad is dark: no current on the line.
+note cabinet Telegraph cabinet | The telegraph cabinet: the line's power plans, and a key on a hook labelled CAGE.
+loot cabinet Blueprint_WindTurbine*1;Blueprint_BatteryAdvanced*1;Blueprint_HeadLight_Advanced*1;Blueprint_ElectricGrill*1;story:cagekey*1;CopperIngot*2
+prop cabinet loot.refill=0
+prop cabinet if.open=signal|cabinet
+prop cabinet else.open=message||The cabinet is locked from the keypad on the wall.
+prop holgercage obj.name=holgercage
+prop holgercage survivor.name=Holger
+prop holgercage survivor.id=lastpost_holger
+prop holgercage survivor.key=cagekey
+prop holgercage survivor.signal=holgerfree
+prop holgercage survivor.line=The line's live? Then the post goes through. I'm Holger - linesman, telegraphist, cage-sitter. The Franking Works is the next stop; I'll show you the way.
+note holgerkit Holger's kit | Holger's kit bag: his tools, his tin mug, and a stamp sheet from the Franking Works.
+loot holgerkit Bolt*3;Rope*2;CopperIngot*1;ExplosiveGoo*3
+prop holgerkit loot.refill=0
+prop holgerkit if.open=signal|holgerfree
+prop holgerkit else.open=message||Holger's kit bag - and Holger is still in the cage beside it.
+
+prop firsthutzone zone.id=first_hut
+prop firsthutzone zone.radius=3
+prop firsthutzone zone.message=The first telegraph hut: a table, a code sheet, and the line running out of the window towards the stacks.
+prop stack4zone zone.id=stack_4
+prop stack4zone zone.radius=3
+prop lasthutzone zone.id=last_hut
+prop lasthutzone zone.radius=3
+prop lasthutzone zone.message=The last hut - and outside it, someone in a cage.
+
+story qt_top|Relay coil|Bolt|The repeater's relay coil, hung up the repeater mast on Wire Hill.
+story qt_cave|Relay key|Bolt|The repeater's brass relay key, in a chest at the back of Seal Cave.
+story qt_fixed|Line repeater working|Bolt|The line repeater, working again.
+note qt_hint Repeater notice | LINE REPEATER DEAD - the signals stop at the strait. Relay coil on the repeater mast up Wire Hill, relay key in Seal Cave over the strait. Dagny at the old house on the far headland keeps the line book.
+note qt_topchest Repeater mast deck box | A box lashed to the deck rail at the top of the repeater mast.
+loot qt_topchest story:qt_top*1;Rope*2;Scrap*2
+note qt_cavechest Seal Cave chest | A chest at the back of Seal Cave, dry under the rock.
+loot qt_cavechest story:qt_cave*1;Nail*6;Plank*3
+note qt_rewnote Repeater tape | The repeater clicks and its paper tape starts to run: dots and dashes from very far away. The first words through in years: IS ANYONE ON THE LINE. Somebody, somewhere, is still sending.
+note qt_rewchest Line repeater reward | What the line repeater kept.
+loot qt_rewchest MetalIngot*2;Bolt*3;Rope*2
+note qt_lampchest Dagny's line book | Dagny's line book under a stone behind the house: every message that ever came through, and her tokens.
+loot qt_lampchest TradeToken*2;CopperIngot*2;Rope*2
+note qt_setchest Insulator crate | The linesmen's crate: all five insulators back, and their kit.
+loot qt_setchest Glass*3;MetalIngot*2;Bolt*4
+note qt_planecrate Line plane's crate | The linesmen's plane crate: wire, insulators and a toolkit.
+loot qt_planecrate Plastic*3;Scrap*3;Nail*6
+prop qt_planecrate loot.refill=0
+note qt_pilot Line patrol log | LINE PATROL - TELEGRAPH NARROWS. Followed the wire across the strait. Wind off the headland, landed hard on the shore. Line is down at stack 4.
+note jcqt Pole climb | Old telegraph poles stood on end and cut short, one higher than the next.
+loot jcqt Rope*3;Plank*4;MetalIngot*1
+note jbqt Top of the pole stack | Somebody's stash at the very top.
+loot jbqt CopperIngot*1;Bolt*2;TradeToken*1
+
+quest title=Down the Line
+quest intro=A telegraph line across the strait. Make for the tall telegraph stacks, then climb to the first hut at the start of the line.
+step reach|first_hut|1|Climb to the first telegraph hut
+step read|Telegraph code sheet|1|Read the telegraph code sheet
+step collect|story:linepower|1|Start the generator by the first hut
+step reach|stack_4|1|Ride the line's zipline to stack 4
+step collect|story:linewire|1|Join the line at stack 4's connector
+step kill|Screecher|2|Drive the screechers off stack 6
+step reach|last_hut|1|Ride the line down to the last hut
+step open|Telegraph cabinet|1|Open the telegraph cabinet with the code from the sheet
+step blueprint|Blueprint_WindTurbine|1|Take the wind turbine plans
+step blueprint|Blueprint_BatteryAdvanced|1|Take the advanced battery plans
+step blueprint|Blueprint_HeadLight_Advanced|1|Take the advanced headlight plans
+step blueprint|Blueprint_ElectricGrill|1|Take the electric grill plans
+step collect|story:cagekey|1|Take the cage key from the cabinet
+step read|Repeater notice|1|Read the repeater notice by the line repeater
+step talk|Dagny Ek|1|Talk to Dagny Ek at the ruined house on the far headland
+step reach|qt_trail|1|Find the foot of the trail up Wire Hill, below the repeater mast
+step reach|qt_summit|1|Climb the trail to the top of Wire Hill
+step collect|story:qt_top|1|Climb the repeater mast and take the relay coil from the box on its deck
+step reach|qt_cave|1|Find Seal Cave in the rocks across the strait
+step collect|story:qt_cave|1|Take the relay key from the chest at the back of the cave
+step read|Repeater tape|1|Bring both to the line repeater and read what it shows
+step open|Holger's kit|1|Free Holger from the cage, then open his kit bag
+quest done=Holger is free and the line is live. Over the wire, faint: the Franking Works, still stamping.
+quest reward=MetalIngot*3;CopperIngot*2;Bolt*4
+
+# Puffer fish off the shore (explosive goo)
+place Creature_PufferFish puffers at 0 80 h=-3
+prop puffers creature.count=3
+
+# (CIGroundIslands 10-26: a gen rock left floating over a slope)
+clear at -39.4 -4.5 r=1.5 all only=CaravanIsland_SmallRock
+# (lib 3.5.1 11-23: CISheetIslands found tall near-black walls along the narrows channel round -3 -4 and two
+#     open-coast walls (31 78, 74 -58) - drawn as the ground's texture stretched down
+#     a wall. Sloped as rock talus where it can be; rock stood in the waterline band where it can't (rocks=))
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# (three of the tall stood rocks reached the zipline's rope along the channel's top - taken off it again, each by its
+#     own middle: the ground check names the rope's points in the land-centre frame, about 4.5 m south of this recipe's)
+clear at -14.16 -2.08 r=0.3 all only=BigBoulder2
+clear at -6.87 -1.08 r=0.3 all only=BigBoulder1
+clear at 6.45 -0.87 r=0.3 all only=BigBoulder2
+save Telegraph Narrows

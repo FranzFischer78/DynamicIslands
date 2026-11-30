@@ -1,0 +1,496 @@
+# Caisson Yard - an island of the library's plan The Sunken Kingdom (sea level; chapter 7, the caisson yard)
+# A construction yard over the trench edge: one rock caisson (the yard proper, with a sand and clay bank, the smelter
+# under a roof on posts, the foreman's board and a Raft store) and three hollow concrete caissons standing on the seabed,
+# their tops at sea level, linked by footbridges of stone on mast poles. Two cranes, one on the south caisson and one on
+# the north, with a zipline between them. The fuel shed on the west caisson; the anchor post and the trench chart on the
+# north one, looking out over the drop. Puffers in the gaps (goo), two reefs, rocks, buried titanium on the yard. Quest
+# "The Caisson Yard" (16 steps).
+#
+# Points (metres over the sea): the yard (rock) round 13 4 at 1.6 (r 6.5); caisson S round -6 -6, W round -6 6, N round
+# 10 16 (4.5 m square each, caps at 1.9, walls from the seabed at -8); bridges S-W along x -6 (z -3.75..3.75), W-yard
+# along z 5 (x -3.75..7), yard-N along x 10 (z 10.5..13.75); crane 1 on S, crane 2 on N; the trench past x 22 (to -25).
+include lib_huts
+include lib_gravity
+include lib_features
+include lib_sea
+include lib_sunken
+# RESIZE 10-24: Radius 30 -> 80 (Height 3 -> 5), the old content moved 23.6 14.1 as one frame (push) so its sea side stays at the coast; the island grows behind it.
+new
+gen Trees=0 Bushes=0.1 Rocks=0.45 Harvest=0.1 BeachThings=0.3
+gen Seed=10701 Radius=80 Height=5 Roughness=0.3 Peaks=1 Shape=0 Style=0 BeachWidth=0.2 Cliffs=0.4 PeakShape=0.4
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.4 Sunken=0.4 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+push at 23.6 14.1
+
+# --- Terrain: the seabed, the yard caisson of rock, the trench ---------------------------------------------------------
+pop
+brush flatten at -29.6 4.7 r=5 s=8 frames=40
+origin
+clear at -29.6 4.7 r=6
+push at 23.6 14.1
+# (origin before the strokes: after them the land's middle had moved 3 m east and 10 m north - the strokes take most of
+# the land under the sea - and every place missed its stroke by that much: the yard stood in the sea, 2026-10-23)
+brush flatten at 0 4 r=26 s=20 frames=240 h=-8
+brush flatten at 13 4 r=6.5 s=60 frames=400 h=1.6
+brush flatten at 13.5 7.5 r=3.5 s=60 frames=400 h=1.6
+# (PQ11 10-27: both footbridges stopped short of the yard's rock - a drop into a gap and a 1.4 m climb out; the rock now
+# reaches under their ends)
+brush flatten at 6.5 5 r=2.5 s=60 frames=300 h=1.6
+brush flatten at 10 10 r=2.5 s=60 frames=300 h=1.6
+# (11-21 c3z27: the forklift by the store stood with its front over the yard rock's south edge, 0.96 m over the ground there -
+# "partly in the air": the rock reaches on under its front)
+brush flatten at 14.4 -0.4 r=2.5 s=60 frames=300 h=1.6
+brush flatten at 10 16 r=5.5 s=40 frames=300 h=-8
+brush flatten at 1 -3 r=5 s=40 frames=300 h=-8
+brush flatten at 34 4 r=12 s=20 frames=240 h=-25
+# (PQ11 10-27: the RESIZE closed the yard's water in with a rim of land past the trench - a channel out to the open sea again)
+brush flatten at 44 4 r=8 s=20 frames=300 h=-5
+brush flatten at 52 4 r=8 s=20 frames=300 h=-5
+brush flatten at 60 4 r=8 s=20 frames=300 h=-5
+brush flatten at 68 4 r=8 s=20 frames=300 h=-5
+brush smooth at 56 4 r=16 s=5 frames=60
+brush sand at 16 7 r=2.5 s=20 frames=20
+clear at 13 4 r=6
+
+# --- The concrete caissons, ladders up their faces, the bridges -------------------------------------------------------
+call caisson x=-6 z=-6 w=3 h0=-8 lv=4 a=caissons
+call caisson x=-6 z=6 w=3 h0=-8 lv=4 a=caissons
+call caisson x=10 z=16 w=3 h0=-8 lv=4 a=caissons
+# (REACH 10-30 G1: a ladder's climb trigger sits 0.3 m behind it - these faced away from the caisson, so the trigger lay
+# inside the wall and Raft never took hold; turned round to face the sea, 0.3 m off the wall like the ladder tower's)
+place Block_Ladder_Tier3 - at -6 -8.55 h=-0.6 yaw=0
+place Block_Ladder_Tier3 - at -8.55 6 h=-0.6 yaw=90
+place Block_Ladder_Tier3 - at 12.55 16 h=-0.6 yaw=270
+call mastbridgez z1=-3.75 z2=3.75 x=-6 h=1.9
+call mastbridge x1=-3.75 x2=7 z=5 h=1.9
+call mastbridgez z1=10.5 z2=13.75 x=10 h=1.9
+# (each mast deck stops 0.75 m short of its ends - at the caisson caps a gap a walker falls through to the sea: a short
+# deck piece closes each caisson end, a 1.5 m one the yard end of the bridge to crane 2 (1.2 m short of the rock), G1 10-31)
+ramp Block_Floor_Tier3 from -6 -3.75 1.9 to -6 -3 1.9 len=1.5 top=0
+ramp Block_Floor_Tier3 from -6 3 1.9 to -6 3.75 1.9 len=1.5 top=0
+ramp Block_Floor_Tier3 from -3.75 5 1.9 to -3 5 1.9 len=1.5 top=0
+ramp Block_Floor_Tier3 from 10 13 1.9 to 10 13.75 1.9 len=1.5 top=0
+ramp Block_Floor_Tier3 from 10 9.75 1.9 to 10 11.25 1.9 len=1.5 top=0
+
+# --- The yard: foreman's board, the smelter under its roof, the sand and clay bank, the store -------------------------
+place Zone_Trigger yardzone at 13 4 h=2.6
+place Note_Board foremanboard at 8.5 3.2 ground yaw=270
+push at 12 6 h=1.45
+place Block_Pillar_Wood - at 0 0 y=0
+place Block_Pillar_Wood - at 3 0 y=0
+place Block_Pillar_Wood - at 0 3 y=0
+place Block_Pillar_Wood - at 3 3 y=0
+roof 2 2 at 0 0 y=0 wood
+place Placeable_CookingStand_Smelter - at 1 1.6 y=0 sit yaw=90
+place Loot_Chest smelterchest at 2.3 2.3 y=0 sit yaw=180
+pop
+place "Pickup_Landmark_Sand" - at 16.5 7.5 ground sit
+place "Pickup_Landmark_Sand" - at 17.5 6.2 ground sit
+place "Pickup_Landmark_Clay 1" - at 15.5 8.8 ground sit
+place "Pickup_Landmark_Clay 2" - at 17.8 8.6 ground sit
+# (11-21 c3z36: at 14 4 the tent (x 11.7..16.8, z 1.9..8.8) stood over the smelter roof, its pillars through the canvas;
+# now south of the roof, its south corners a little over the rock's edge, and the forklift on the yard's west side)
+store yardshop at 14 0.8 ground
+place TP_Moontown_Barrel01 - at 9.5 0.5 ground sit
+place TP_Moontown_Barrel01 - at 10.2 -0.2 ground sit
+# the yard's machines: a forklift between the board and the smelter, the excavator that slid off the yard into the sea
+place VP_Forklift - at 10.4 6 ground yaw=0
+place VP_Excavator - at 1 -3 ground yaw=30
+call treasure x=13 z=4 r=24 n=1 seed=10052
+prop treasure10052 treasure.loot=TitaniumOre*3
+
+# --- The cranes and the zipline (S to N) -------------------------------------------------------------------------------
+place UT_ElectricityIsland_Crane02 crane1 at -7 -7 h=1.9 sit scale=0.25 yaw=45
+# crane 1's stair tower: a one-cell concrete tower two storeys up on the south caisson's cap, ladders up its south face;
+# the zipline from its top down to the yard's rock by the barrels
+# (11-21: its near floor stood in the air over the sea at -0.6 -7.2 h=3.25, off every caisson, and its far end at 9 16 went
+# to the seabed under crane 2's caisson: the rope ran 4.6 m inside the caisson and a rider stopped 18 m short (c3z7). A line
+# from crane 1 to crane 2 crosses the west footbridge's rope fence midway, so it ends on the yard instead)
+call caisson x=-4.75 z=-4.75 w=1 h0=1.9 lv=2 a=caissons
+place Block_Ladder_Tier3 - at -4.75 -5.8 h=1.9 yaw=0
+place Block_Ladder_Tier3 - at -4.75 -5.8 h=4.34 yaw=0
+# (11-21 c3z11: from the roof's middle its rope ran out through the roof's edge and the wall's top - it stands at the roof's
+# edge towards the far end, so the rope leaves over open air)
+place ZiplinePath_Landmark zipcrane at -4.2 -4.51 h=6.96 yaw=0
+zipfrom zipcrane -4.2 -4.51 h=6.96
+zipto zipcrane 8.5 1
+place UT_ElectricityIsland_Crane02 crane2 at 11 17 h=1.9 sit scale=0.25 yaw=225
+place Zone_Trigger crane2zone at 9.5 15.5 h=3
+
+# --- The west caisson's fuel shed; the north caisson's anchor post and chart table ------------------------------------
+push at -7.5 4.5 h=1.9
+call hut w=2 d=2 y=0
+place Loot_Chest fuelchest at 2.2 2.2 y=0 sit yaw=180
+pop
+place Antenna_pole - at 11.5 14.6 h=1.9 sy=0.25
+place Loot_Chest anchorchest at 11.3 15.3 h=1.9 sit yaw=90
+place Placeable_Table_Basic - at 8.7 17.2 h=1.9 sit yaw=0
+place Note_Paper trenchchart at 8.7 17.2 h=2.9 drop yaw=20
+
+# --- The sea: puffers in the gaps, reefs, rocks ------------------------------------------------------------------------
+place Creature_PufferFish puffers at 2 0 h=-5
+prop puffers creature.count=3
+scatter VP_CoralBulb04 5 at -66.27 -46.1 r=3 seed=10702 free=1
+scatter VP_CoralDigitate01 5 at -66.27 -46.1 r=3 seed=10703 free=1
+scatter TinyCoral 6 at -23.6 44.57 r=3 seed=10704 free=1
+scatter VP_CoralFoliose01 4 at -23.6 44.57 r=3 seed=10705 free=1
+scatter SeaVine3 20 at 0 4 r=22 seed=10706 free=2
+call shallows x=-12.93 z=-3.43 r=123 deep=5 n=1 seed=10707
+pop
+
+# --- DISCOVERIES 10-24 (optional, no quest needs them): camp + note; RT_PlasticBoat + chest; hatch with a chest; buried treasure; viewpoint ---
+place campfire_1 - at -29.6 4.7 ground sit
+place Balboa_DecorationPrefabBase_SimpleTent - at -26.6 6.7 ground sit yaw=297
+place "Box Small" - at -31.6 7.2 ground sit
+place Note_Paper dnote at -31.6 7.2 ground y=1.6 drop yaw=20
+note dnote Fisher's note | FISHER'S NOTE, UNDER A STONE\n\nGood fishing off this side - too good. The fish come up here to get away from something, and they do not look back.\nLeft the spare line in the box. Take it if you need it, friend.\nP.S. If you see a diver, a tall one, wet hair, fierce - she went down the trench wall towards the Commons yesterday with a rope and no plan. Tell her the fisher says hello. Tell her the fisher says come back up.
+place RT_PlasticBoat dvan at 31.5 -17.5 ground yaw=57
+prop dvan tint.color=#4a6b7a
+prop dvan tint.amount=0.5
+place Loot_ChestSmall dwreckchest at 27.5 -14.5 ground sit yaw=357
+note dwreckchest Wreck's chest | A small chest from the wreck, its lid swollen shut by the salt: line, nails and scrap.
+loot dwreckchest Rope*3;Nail*8;Scrap*3
+prop dwreckchest loot.refill=0
+call hatchcache x=-11.7 z=-34 r=4 seed=10791 alias=dhatch chest=dhatchchest items=MetalIngot*2;CopperIngot*2;Bolt*2
+call treasure x=-6.9 z=35.3 r=6 n=1 seed=10792
+prop treasure10792 treasure.loot=TitaniumOre*2;CopperOre*2
+place Zone_Trigger dview at -0.9 -5.9 ground
+prop dview zone.id=caisson_yard_view
+prop dview zone.radius=7
+prop dview zone.repeat=never
+prop dview zone.message=From here the caissons stand in a row like stepping stones, and the cranes lean over the trench.
+
+# --- Areas (10-24: every story island has places all over it and its quest crosses it): the spoil ridge in the west, the powder cave in the south-west,
+# the yard office in the north (its vending machine), the fallen mobile crane in the south-east
+call sk_ridge x1=-68 z1=-24 x2=-62 z2=12 h=3 top=5 r=8
+call sk_plants x=-65 z=-6 r=16 seed=10761
+call sk_zone x=-65 z=-6 al=cy_ridge id=cy_ridge r=7 msg="The spoil ridge - all the rock the yard dug out of the trench. The zipline at its north end runs down off it."
+call sk_cave x=-24 z=-56 h=2 yaw=180 al=cy_caverock chest=cy_cavechest
+# (11-26 REACH: the powder cave's dry dome, uncapped, reached 42 m to its sides - its skin lay 2.4 m over Crane Hill's
+# west ledge and buried the Rigger's cache; capped at 30 as Hadal's dens: sides 20 m, front 9 m, back 30 m)
+prop cy_caverock cave.dome=30
+call sk_zone x=-24 z=-61 al=cy_cave id=cy_cave r=4 msg="The powder cave: the yard kept its blasting charges in here, far from everything."
+call sk_ruin x=8 z=62 h=2 al=cy_ruin
+call sk_notebox x=10.5 z=57.5 yaw=10 al=cy_ruinnote
+# STORY 10-24s: Mo, the knitted whale, in the yard office's lost property box
+place Loot_ChestSmall cymo at 6.9 62.2 ground sit yaw=180
+call sk_wreck x=54 z=-46 h=2 yaw=250 v=UT_ElectricityIsland_Crane01 al=cy_wreck crate=cy_wreckcrate scale=0.4
+place VP_Wagon01 - at 44 -40 ground sit yaw=30
+call sk_notebox x=60 z=-50 yaw=70 al=cy_wrecknote
+
+# --- Tools in use (10-24: a tool or item given earlier in the storyline opens extras here, never the main path)
+# (11-21 c3z11: east to -42 -8 its rope ran 6 m into the cave hill a world builds behind the powder cave - that hill reaches
+# from the cave up to about z 8 and x -65. c3z13: north to -57 18 from the peak it ran 2.8 m into the ridge's own 3 m spine
+# (x -68..-62, z -24..12) and took the tool's full 8 m. It starts at the spine's north end and runs down off it, north
+# past the hill's back and the ridge's foot)
+clear from -63.5 9 to -60 32 r=3
+place ZiplinePath_Landmark cyridgezip at -63.5 9 ground
+zipfrom cyridgezip -63.5 9 ground
+zipto cyridgezip -60 32
+call vinecache x=-46 z=36 r=8 seed=10771 chest=cyvinechest vines=cyvines items=Rope*3;Nail*8;Bolt*2
+
+# --- Unique layer (10-24): the yard office's vending machine: it takes the Tangaroa tokens of the Overpass toll run
+vending yardvend at 2 57 ground yaw=0
+
+# --- DEEP 1-HOUR (10-24): Crane Hill (22 m) and the yard's sealed store in the north-west pit - a dropped counterweight breaks its roof cap
+# the mountain: a stepped path spirals up from its east foot (34.08 -66) to the summit tower
+call sk_peak x=12 z=-66 h=22 r=24
+call sk_pit x=-30 z=60 h0=-10
+brush flatten at -27 60 r=8 s=40 frames=300 h=-10.05
+call sk_cave x=66 z=-12 h=3 yaw=0 al=cycave2 chest=cycave2chest
+# (11-26 REACH: the crane cave's dry dome, uncapped, reached 64 m back - its skin lay 3-4 m over the toppled crane 35 m
+# behind it and buried its toolbox and the driver's report; capped at 30: back 30 m, sides 20 m, front 9 m)
+prop cycave2 cave.dome=30
+call sk_plants x=12 z=-66 r=26.4 seed=24610
+# (11-26 REACH cy2: a trough 11x3 m along Crane Hill's south foot, under pad 9 (x 9..20, z -86..-83, h 4.6..6.6) - a player
+# dropped in from the pad and could not get out; its east end lay 2 m from the slope down to the shore at the same height but
+# did not link. A level cut at 5.85 runs from the trough to that slope, cleared of plants)
+for k 0 5
+brush flatten at {14+1.8*$k} {-84.6+0.4*$k} r=2 s=20 frames=60 h=5.85
+clear at {14+1.8*$k} {-84.6+0.4*$k} r=3
+next
+call sk_reef x=-20 z=66 r=5 seed=24630
+
+# the summit: Crane Hill - the tower (ladder inside), the locker, the note, the zone, the zipline down
+# (REACH 11-27 bf13cy: the inside ladder topped out 0.47 m under the deck's edge - the walk up fell back down its shaft twice
+#  and never reached the locker, the card or the zone. As Sealkeeper's ladtowerout (not in this branch's lib): the ladder on
+#  the south wall's outside at 13.1 -67.8, stepping over the wall top onto a four-cell deck; door as before)
+clear at 13.1 -68.6 r=1.2
+push at 10.5 -67.5 h=22
+for k 0 5
+place Block_Wall_Tier3 cytower at 2.25 0 y={$k*2.42}
+place Block_Wall_Tier3 cytower at 0.75 3 y={$k*2.42}
+place Block_Wall_Tier3 cytower at 2.25 3 y={$k*2.42}
+place Block_Wall_Tier3 cytower at 0 0.75 y={$k*2.42} yaw=90
+place Block_Wall_Tier3 cytower at 0 2.25 y={$k*2.42} yaw=90
+place Block_Wall_Tier3 cytower at 3 0.75 y={$k*2.42} yaw=90
+place Block_Wall_Tier3 cytower at 3 2.25 y={$k*2.42} yaw=90
+place Block_Ladder_Tier3 - at 2.6 -0.3 y={$k*2.42} yaw=0
+next
+place Block_Wall_Door_Tier3 cytower at 0.75 0 y=0
+for k 1 5
+place Block_Wall_Tier3 cytower at 0.75 0 y={$k*2.42}
+next
+place Block_Floor_Tier3 cytower at 0.75 0.75 y=14.57
+place Block_Floor_Tier3 cytower at 2.25 0.75 y=14.57
+place Block_Floor_Tier3 cytower at 0.75 2.25 y=14.57
+place Block_Floor_Tier3 cytower at 2.25 2.25 y=14.57
+place Block_Wall_Fence_Rope - at 0.75 0 y=14.57
+place Block_Wall_Fence_Rope - at 0.75 3 y=14.57
+place Block_Wall_Fence_Rope - at 2.25 3 y=14.57
+place Block_Wall_Fence_Rope - at 0 0.75 y=14.57 yaw=90
+place Block_Wall_Fence_Rope - at 0 2.25 y=14.57 yaw=90
+place Block_Wall_Fence_Rope - at 3 0.75 y=14.57 yaw=90
+place Block_Wall_Fence_Rope - at 3 2.25 y=14.57 yaw=90
+pop
+prop cytower tint.color=#6e6a64
+prop cytower tint.amount=0.55
+place Loot_ChestSmall cylocker at 11.25 -65.25 h=37.2 drop yaw=180
+place Note_Paper cysumnote at 11.25 -66.75 h=36.84 drop yaw=20
+place Zone_Trigger cysummit at 12 -66 h=37.73
+# (11-21: the zipline starts at the tower's foot, on its side towards the far end, as Thalassa Mooring's. From the top
+# its rope ran 5.5 m through the top's rope fence (a rider stopped 5 m out) and its floor shut the top ladder's climb side.
+# zipto raises this near end on a deck if the hill wants it)
+# (11-26 s6t: the zipline base's own ladder faced the tower wall 1 m off - no room to climb it. The base 1 m further out along the rope)
+place ZiplinePath_Landmark cyzip at 11.17 -61.47 ground
+zipfrom cyzip 11.17 -61.47 ground
+prop cyzip zip.slack=-0.692
+# (11-21 c3z9: its last 6 m came down over the world's cave hill skin by the hill's foot - the rope 0.3 m into it, a rider
+# stopped 6.5 m short; the editor doesn't see that skin. The far end 4 m further out along the line, onto the flat yard, and a tight rope.
+# 11-21 c3z11, measured over the hill: still 0.1 m into it 3 m before that end - 4.5 m further out again)
+zipto cyzip 4.5 -24.7
+place Loot_ChestSmall cyledge at 1.82 -55.82 ground sit yaw=40
+place SmallRock_02 - at -4.89 -49.9 ground sit scale=0.5
+place SmallRock_02 - at -4.89 -49.9 ground y=0.6 sit scale=0.32 yaw=40
+call treasure x=-7.39 z=-49.9 r=12 n=1 seed=24611
+prop treasure24611 treasure.loot=MetalIngot*2;CopperIngot*2;Bolt*2
+call treasure x=49.27 z=-8.96 r=5 n=1 seed=24612
+prop treasure24612 treasure.loot=Scrap*4;Nail*10;Plastic*4;Glass*2
+call sk_dark x=66 z=-10 h=1 r=7 al=cycave2dark
+
+# the drowned building: the yard store (sealed: the roof hatch capped), its ground floor 10 m down; the deep chest at the bottom, air on storey 1
+call sk_drowned x=-30 z=60 h0=-10 n=3 w=RT_WallWindow1 a=cybld cap=1 cal=cycap
+# (11-27 bf13cy: the roof is at -0.9, so a player stands on it waist-deep, and the roof's railing hemmed him in - he swims in
+#  over it but walks into it on the way out (trap -30 59.9, 4x8 m): no railing on the drowned roof, as Overpass Shoal's)
+clear at -30 60 r=7 all only=(?i)^rt_fence above=-2 below=1
+place Loot_Chest cydeep at -31.8 57.5 h=-10 sit yaw=0
+place Placeable_Table_Basic - at -31.5 61 h=-7 sit yaw=0
+place Note_Paper cybldnote at -31.5 61 h=-5.7 drop yaw=10
+call airpocketat x=-30.5 z=58 h=-7 id=cy_dair al=cydair bub=cydbub r=2.2 msg="Air trapped under the stairs of the drowned building. Breathe."
+call sk_zone x=-30 z=49 al=cydeepzone id=cy_deep r=4 msg="The pit floor: the drowned building stands below you."
+
+# M24 the dropped counterweight: the release lever on the rim (it wants the crane key from the east rock) drops the
+# crane's weight onto the store roof - the cap goes, the weight lies on the roof
+place TP_LaserControlPanel_lever cylever at -20 50 ground sit yaw=225
+place VP_ConcretePipe02 cyweight at -31.5 60 h=-1 sit yaw=0
+
+# --- Settings, notes, behaviours, quest ---------------------------------------------------------------------------------
+info title=Caisson Yard
+info author=Custom Islands
+info description=Concrete caissons standing out of the sea over the trench edge, linked by stone footbridges, with two cranes, a zipline, a smelter and a store. The seventh island of The Sunken Kingdom.
+# (the jump course's hops are jumps the reach grid doesn't make: its play goes to them instead)
+island reach.byplay=Diver's perch;Crew's dare;jump_cy_finale
+# (11-26 cy4: the drowned store is sealed by design until the crane key's lever takes its cap away - the fresh reach marks
+# what lies behind the cap as sealed, the reach after the play (cap gone) judges them as any other target)
+island reach.sealed=cycap:Yard store chest;Yard pump log;cy_dair
+island on.arrive=message||Grey concrete blocks standing out of the sea, two cranes over them - and past them, dark water.
+
+note foremanboard Foreman's board | CAISSON YARD - FOREMAN (J. Achterberg)\n\nSmelter: on the yard, under the roof. Fuel: the little shed on the next caisson over.\nCrane 1 to crane 2 by the cable only - the footbridge is for carts, and for people who enjoy swimming.\nAnchor gear stays on the crane 2 caisson: we anchor over the trench. Chart of the trench on its table. Hadal is straight down.\n\nChalked across the bottom, big letters: "SHUTTLE KIDS - 12 - ALL FED, ALL COUNTED. Warden Fennick took them down to the Commons Tues. Doors shut from inside. Good."\nUnder it, smaller, a different chalk: "Counted them myself. - I.M."
+note trenchchart Trench chart | TRENCH CHART - CAISSON YARD\n\nThe trench below the yard, contour by contour, in three colours of ink and one of tea.\nOne mark, circled twice: HADAL COMMONS, 45 m. The city under the sea, where the Network's families live.\nIn pencil beside it, Ines Marlowe's hand: "Doors shut from inside. Fennick has the keys. If they let me in, I'll stay with Milo till the Spire sends the lift. If they don't, I'll knock."\nAnd under that, much later, in red: "The Spire is not sending the lift."
+note smelterchest Smelter chest | The smelter chest: electric smelter plans.
+note fuelchest Fuel shed chest | The fuel shed's chest: advanced biofuel extractor plans.
+note anchorchest Anchor gear chest | The anchor gear: advanced anchor plans, for the trench.
+loot smelterchest Blueprint_SmelterElectric*1;Blueprint_BatteryCharger*1;Scrap*3
+prop smelterchest loot.refill=0
+loot fuelchest Blueprint_BiofuelExtractorAdvanced*1;BioFuel*1
+prop fuelchest loot.refill=0
+loot anchorchest Blueprint_AnchorStationaryAdvanced*1;Blueprint_ZiplineTool*1;MetalIngot*2
+prop anchorchest loot.refill=0
+
+prop yardzone zone.id=yard
+prop yardzone zone.radius=5
+prop yardzone zone.message=Caisson Yard. The foreman's board stands at the yard's edge.
+prop crane2zone zone.id=crane_2
+prop crane2zone zone.radius=3
+prop crane2zone zone.message=Crane 2. The trench yawns past the caisson's edge.
+prop zipcrane obj.name=zipcrane
+
+note cy_cavechest Powder store chest | The powder store: the charges are long gone; the fuses and wire are not.
+loot cy_cavechest CopperOre*2;Rope*3;Bolt*3;MetalIngot*1
+prop cy_cavechest loot.refill=0
+note cymo Lost property box | The yard's lost property: a knitted yellow whale, labelled.
+loot cymo story:sk_mo*1;Rope*1
+prop cymo loot.refill=0
+story sk_mo|Mo, a knitted whale|Feather|A small yellow whale, knitted by Ines Marlowe for her son Milo. A label: "MILO - SHUTTLE SEAT 14".
+note cy_ruinnote Yard office book | YARD OFFICE BOOK\n\nThe vending machine takes Tangaroa tokens, the road toll's coin. Nobody here has any. We have put a sign on it saying "BROKEN" so it feels less alone.\nMon. The Director on the radio again, calm as milk: "This is the Sealkeeper. The Yard will keep its lights off. The Commons is safe as long as it is dark." He says "safe" the way doctors say "comfortable".\nTues. Twelve children came up our ramp from the reef, in a line, holding hands, the biggest one at the back counting. We had soup. Fennick came up from the Commons for them.\nThe little one cried all night for his whale. The crane driver swam out to the shuttle at dawn and fetched it. It is in the lost property box, drying. Labelled. We are not animals.
+note cy_wrecknote Crane driver's report | CRANE DRIVER'S REPORT\n\nThe trench wall slid and my crane went with it, over on its side, like a giraffe fainting. I was not in it. I was out on the reef fetching a knitted whale, which is the only reason I am alive, and I would like that written down somewhere official.\nThe old crane's counterweight still hangs over the drowned store by the pit. Its release lever is on the rim, and it wants the crane key - I hid that in the rock cave, in the key box.\nThe Commons is straight down from the trench edge. When the caisson is sunk the city gets its back door. Until then, it's the front door, and Fennick.
+note cy_wreckcrate Crane's toolbox | The crane's toolbox: shackles, bolts, a coil of cable.
+loot cy_wreckcrate Bolt*4;MetalIngot*2;Rope*2;Hinge*1
+prop cy_wreckcrate loot.refill=0
+
+# --- DEEP 1-HOUR (10-24): story items, notes and checks
+story cy_key|Yard store key|Hinge|The yard store's key, from the chest on its drowned ground floor.
+story sk_crest|Kingdom crest shard|Bolt|A shard of the Sunken Kingdom's crest, from a drowned building. The Hollow's crown vault wants nine.
+note cydeep Yard store chest | The night shift's store chest, and a crest shard.
+loot cydeep story:sk_crest*1;TradeToken*2;MetalIngot*2;Bolt*3;OxygenBottle*1
+prop cydeep loot.refill=0
+note cylocker Crane hill locker | The crane driver's locker on the hill: tea, rope.
+loot cylocker MetalIngot*3;CopperIngot*2;Rope*3;Cooked_Potato*2
+prop cylocker loot.refill=0
+note cysumnote Crane driver's card | CRANE HILL\n\nThe old crane's counterweight hangs over the drowned store. The release lever is on the rim.\nThe lever wants the crane key - I left it in the rock cave, with my good tea.\nFrom up here you can see the shuttle on the reef, past the yard, lying on its side with the door open. The kids walked out of it. All of them. I keep telling myself that, every time I come up here. All of them.
+note cybldnote Yard pump log | YARD PUMP LOG - NIGHT SHIFT\n\n01:50 Sluices 1-3 closed. Store dry. Night shift below in the store, eight men, counting stock.\n02:14 SLUICE 4 OPENED - BY SPIRE ORDER. Remote. We did not touch it.\n02:14 Called the Spire. "Sluice 4 is open, the night shift is still below." Director: "I know. I'm sorry. The Yard's lights must go out."\n02:20 Store flooded. Capped the hatch with a steel plate.\n02:21 Eight men. I wrote their names on the back of this page. Then I stopped.\n\nLast line, a different pen: "He chose the lights over us. Over his own people. Hadal next - the Commons is the only lit room left. - I.M."
+note cyledge Rigger's cache | A rigger's cache on a ledge of Crane Hill.
+loot cyledge Rope*3;Bolt*2;Feather*3
+prop cyledge loot.refill=0
+note cycave2chest Crane key box | The crane driver's key box: the crane key.
+loot cycave2chest story:cy_cranekey*1;CopperOre*2;Rope*2
+prop cycave2chest loot.refill=0
+prop cycave2chest if.open=quest|12
+prop cycave2chest else.open=message||The key box is locked. The trench chart and the crane driver's report come first.
+prop cysummit zone.id=cy_summit
+prop cysummit zone.radius=2.5
+prop cysummit zone.message=The top of Crane Hill. The whole island lies below.
+story cy_cranekey|Crane key|Hinge|The old crane's key, on a brass tag. It frees the counterweight release.
+story cy_drop|Counterweight dropped|Bolt|The crane's counterweight came down on the store roof: the hatch is open.
+prop cyweight obj.name=cyweight
+prop cycap obj.name=cycap
+prop cyweight beh.hidden=1
+prop cylever obj.name=cylever
+prop cylever beh.use=Pull the counterweight release
+prop cylever if.use=has|story:cy_cranekey|1\n!signal|cydrop
+prop cylever else.use=message||The counterweight release is locked. The crane key would free it.
+prop cylever on.use=signal||cydrop\nhide|cycap\nshow|cyweight\ngive||story:cy_drop*1\nmessage||A clank, a whistle - the counterweight drops onto the store roof and the cap plate is gone. The hatch is open.
+
+# --- JUMP COURSE cy (U22, 10-24): a kz-style hop course of floor slabs on its own flattened pad -----------------
+# Every gap and rise is within the U22 jump limits (reach_audit/jumps.py checks them). A fall lands on the pad.
+# JUMP cy pad=2 at=42 60
+push at 42 60
+clear at 0 0 r=17 all
+brush flatten at 0 0 r=14 s=20 frames=300 h=2
+brush smooth at 0 0 r=18 s=4 frames=40
+brush flatten at 0 0 r=12 s=20 frames=300 h=2
+brush auto at 0 0 r=18 s=10 frames=25
+clear at 0 0 r=18
+place Block_Foundation_Tier3 jpcy at -0.10 -5.64 h=2.60
+place Block_Foundation_Tier3 jpcy at -2.92 -5.64 h=3.10
+place Block_Foundation_Tier3 jpcy at -5.93 -5.64 h=3.50
+place Block_Foundation_Tier3 jpcy at -5.93 -3.03 h=4.40
+place Block_Foundation_Tier3 jpcy at -5.93 1.21 h=4.90 sx=0.3 sz=3
+place Block_Foundation_Tier3 jpcy at -5.93 5.64 h=5.70
+place Block_Foundation_Tier3 jpcy at -3.02 5.64 h=6.60
+place Block_Foundation_Tier3 jpcy at -0.40 5.64 h=5.60
+place Block_Foundation_Tier3 jpcy at 2.41 5.64 h=6.55
+place Block_Foundation_Tier3 jpcy at 5.12 5.64 h=7.50
+place Block_Foundation_Tier3 jpcy at 5.12 2.02 h=8.40 sx=2 sz=2
+# JUMP from 11
+place Block_Foundation_Tier3 jpcy at -1.30 2.02 h=8.70 sx=2 sz=2
+place Block_Foundation_Tier3 jpcy at -1.30 -3.21 h=9.00
+# JUMP end
+# (10-25: each slab stands on one solid column - a stretched foundation of its own footprint, from 0.6 m under the pad flush up to the slab)
+place Block_Foundation_Tier3 jppcy at -2.92 -5.64 h=2.418 sy=1.493
+place Block_Foundation_Tier3 jppcy at -5.93 -5.64 h=2.818 sy=2.079
+place Block_Foundation_Tier3 jppcy at -5.93 -3.03 h=3.718 sy=3.399
+place Block_Foundation_Tier3 jppcy at -5.93 1.21 h=4.218 sy=4.132 sx=0.3 sz=3
+place Block_Foundation_Tier3 jppcy at -5.93 5.64 h=5.018 sy=5.305
+place Block_Foundation_Tier3 jppcy at -3.02 5.64 h=5.918 sy=6.625
+place Block_Foundation_Tier3 jppcy at -0.40 5.64 h=4.918 sy=5.158
+place Block_Foundation_Tier3 jppcy at 2.41 5.64 h=5.868 sy=6.551
+place Block_Foundation_Tier3 jppcy at 5.12 5.64 h=6.818 sy=7.944
+place Block_Foundation_Tier3 jppcy at 5.12 2.02 h=7.718 sy=9.264 sx=2 sz=2
+place Block_Foundation_Tier3 jppcy at -1.30 2.02 h=8.018 sy=9.704 sx=2 sz=2
+place Block_Foundation_Tier3 jppcy at -1.30 -3.21 h=8.318 sy=10.144
+prop jpcy tint.color=#7d8b94
+prop jpcy tint.amount=0.35
+prop jppcy tint.color=#7d8b94
+prop jppcy tint.amount=0.35
+place Loot_Chest jccy at 5.12 2.02 h=8.40 sit yaw=0
+note jccy Diver's perch | The caisson crew built these slabs to dry their suits up high. The last diver up left this.
+loot jccy Plank*6;Rope*3;MetalIngot*1
+prop jccy loot.refill=0
+place Loot_ChestSmall jbcy at -1.30 -3.21 h=9.00 sit yaw=0
+note jbcy Crew's dare | Two long jumps off the perch. The crew bet their copper on it.
+loot jbcy CopperIngot*2;MetalIngot*2
+prop jbcy loot.refill=0
+place Zone_Trigger jycy at -1.30 -3.21 h=10.00
+prop jycy zone.id=jump_cy_finale
+prop jycy zone.radius=1.8
+prop jycy zone.repeat=never
+prop jycy zone.message=The crew's dare: two long jumps, and you made them.
+pop
+# --- end of jump course cy ---
+
+# --- 11-08 (w03): the builders' ramp - a dug tunnel down under the caisson lagoon's cliff, optional, no quest step ----
+# The caisson builders' access ramp: a dug tunnel from the flat ground behind the lagoon's cliff (the stone bridges'
+# side of the yard), down through the rock at 22 degrees and out at the cliff's foot on the lagoon floor, where the
+# caissons stand - a way in from land and out to the sea. Half way down a side store the builders cut into the rock:
+# stone and dirt. Below the sea from about 11 m in (the ground here is only 4-5 m up): a flooded ramp, one rat on its dry top.
+# cavecheck: 6 m and more from the caissons' ladders, chests and the quest's walks.
+dig -28,12 4,12 r=2 slope=-22 as=cyramp
+dig -10,12 -10,5 r=3 slope=0 as=cyramp
+caveloot cyramp dirt=2 mush=0 stone=3 vines=0 wet=1
+# the way to it: a ring of grey boulders round the top of the ramp
+place SmallBoulder3 - at -31 14.5 ground sit scale=0.7 yaw=30
+place SmallBoulder3 - at -31.5 9 ground sit scale=0.6 yaw=140
+# (11-09 user rule: some caves get rats) one rat in the powder cave (sk_cave at -24 -56, its floor h=2): on the bear cave's
+# floor 2 m behind its middle, under its rock (the ramp's dry top was an open cut - a rat there stood under the sky, w03 11-09)
+# (11-13 cavemix, TODO 0f: the world's caves hold rats, a boar, a bear or nothing, so nobody can guess what is inside)
+# the powder cave is Raft's own bear den (roomy, one wide mouth, off the quest): a bear in it now instead of the rat
+# cavecheck inside cybear
+place Creature_Bear cybear at -24 -54.5 h=2.3
+prop cybear creature.count=1
+prop cybear creature.respawn=0
+
+quest title=The Caisson Yard
+quest intro=The survey team ran to this construction yard over the trench. Climb onto the yard caisson.
+step reach|yard|1|Climb onto the yard
+step read|Foreman's board|1|Read the foreman's board
+step reach|crane_2|1|Take the zipline from crane 1 to crane 2
+step blueprint|Blueprint_SmelterElectric|1|Find the electric smelter and battery charger plans under the smelter's roof
+step blueprint|Blueprint_BatteryCharger|1|Take the battery charger plans from under the smelter's roof too
+step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Open the chest in the little fuel shed on the caisson next to the yard
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Open the chest by the anchor post on the crane 2 caisson: anchor gear plans
+step blueprint|Blueprint_ZiplineTool|1|Take the zipline plans from the same chest too
+step read|Yard office book|1|Read the book in the ruined yard office
+step collect|story:sk_mo|1|Look in the yard office's lost property box
+step read|Crane driver's report|1|Read the report at the fallen crane
+step read|Trench chart|1|Read the trench chart
+step collect|story:cy_cranekey|1|Find the crane key in the key box in the rock cave
+step collect|story:cy_drop|1|Drop the counterweight on the sealed store with the release lever on the rim
+step open|Yard store chest|1|Dive down through the store's floors and open the chest at the bottom
+step read|Yard pump log|1|Read the night shift's pump log in the drowned store
+quest done=The Spire flooded the Yard with its own men below. Hadal Commons is the last lit room - the Receiver finds its doors on band 800.
+quest reward=MetalIngot*2;Bolt*4
+
+# (c3 round 3 11-21: the yard rock's sea side was one bare 28 m wall from 4.6 m over the sea down - Raft drew it as a pale
+#     stretched sheet in the crane-end picture (c3z37). Its foot sloped as a rock talus down to 10 m under the sea; the yard
+#     itself and everything standing in the water keep their ground)
+# (c3z61: two channel walls between the caissons' rock still bare - 20 faces between two walls the talus leaves open -
+#     so rock stood in their waterline band (rocks=), clear of the tunnels and pieces)
+# (11-29 fs3, sheets/ground l36_08 - report frame = recipe frame minus (-3.1951, -5.5731): the generator palm at 9.85 -54.30 stood under the crane zipline
+#     (rope through its collider at h 17.5) - that palm only is cleared; the five faces round -0.14 6.5 (recipe), the lagoon cliff either side of the ramp's
+#     mouth (z 10..14), had lost the cliffs step's rocks to the floating clears below, so rock stands by hand in front of each, bottoms in the lagoon floor (-7.6),
+#     tops at the cliff top, off the ramp's mouth and the swim line (z 10..14))
+clear at 9.85 -54.30 r=2.2 all only=^Pickup_Landmark_Tree_Palm
+place BigBoulder4_Low - at 1.8 7.0 h=-7.6 rot=0,0,0 sx=0.7 sy=5.1 sz=1.4
+place BigBoulder4_Low - at 2.3 6.5 h=-7.6 rot=0,0,0 yaw=90 sx=0.7 sy=5.1 sz=1.4
+place BigBoulder4_Low - at 0.4 15.8 h=-7.6 rot=0,0,0 yaw=90 sx=0.9 sy=5.0 sz=1.4
+place BigBoulder4_Low - at 0.4 18.4 h=-7.6 rot=0,0,0 yaw=90 sx=0.9 sy=4.9 sz=1.4
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+# (cy-1127, cy6 CIFloating: nine of those rocks hung 5-20 m over the ground - over the dug caves' rock and off walls)
+# (cy7: CIFloating reports the land-centre frame, here recipe origin + (-3.1951, -5.5731) - the first clears used it as is and missed; these are in the recipe frame)
+clear at 3.93 5.27 r=1.0 only=BigBoulder2_Low all
+clear at 1.17 10.57 r=1.0 only=BigBoulder2_Low all
+clear at -1.04 16.10 r=1.0 only=BigBoulder2_Low all
+clear at 27.71 22.48 r=1.0 only=BigBoulder4_Low all
+clear at 60.24 28.79 r=1.0 only=BigBoulder1_Low all
+clear at -22.08 54.18 r=1.0 only=BigBoulder2_Low all
+clear at -21.67 55.86 r=1.0 only=BigBoulder1_Low all
+clear at -0.75 16.47 r=1.0 only=BigBoulder4_Low all
+clear at -0.30 18.73 r=1.0 only=BigBoulder1_Low all
+# (fs_cy_1490 CIFloating, report frame -> recipe: the cliffs step stood one more BigBoulder1_Low at -0.44 15.67, 8.9 m over the dug passage (DigRock under it);
+#  the two sea-floor Antenna_pole pairs at 16.79 14.35 and 24.39 19.37 lay under the caissons' decks, and a loose stone on the flooded ramp branch's floor at -12.47 7.39 under its roof)
+clear at -0.44 15.67 r=1.0 only=BigBoulder1_Low all
+clear at 16.79 14.35 r=1.2 only=^Antenna_pole below=-4 all
+clear at 24.39 19.37 r=1.5 only=^Antenna_pole below=-4 all
+clear at -12.47 7.39 r=1.0 only=^Pickup_Landmark_Rock_2_Land below=-1 all
+save Caisson Yard

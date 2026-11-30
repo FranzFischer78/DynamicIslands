@@ -1,0 +1,537 @@
+# Vaporhold Reservoir - an island of the library's plan The Rainmakers (Nimbus Works' fifth station)
+# A ring of grassy embankment round a deep reservoir lake. In the lake stands the round valve tower (Temperance's
+# moon-town barrel made into a concrete column, a platform with its roof on pillars), Utopia's glass bridge out to it
+# from the south bank; on the lake floor the drowned pump hall, an air pocket in the rocks by its door. Quest "The Valve
+# Tower" (19 steps): the embankment, the surveyors' case dug up with the metal detector and shovel (the valve wheel), the
+# tower, the valve (the wheel on its spindle opens the pump hall's flood gate), the pump hall, its store (the water
+# blueprints), Dagny Holm's letter to the town.
+#
+# Built by the recipe player (CIRecipe vaporhold_reservoir) through the editor's own operations.
+include lib_sea
+include lib_features
+include lib_huts
+include lib_areas
+include lib_highwater
+include lib_rain
+include lib_caves
+# RESIZE 10-26 (the user: Raft-big, one-hour islands): Radius 52 -> 85; the old island moved 33 m south (push frames), so its south shore stays on the coast and the new land is north
+# RAIN 10-26: the new land - Spillway Hill with survey mast, Seep Cave, Ove Strand at the ruined house (a lamp puzzle), a crashed plane, a jump course, a set of five survey pegs
+new
+# (nature: an embankment of grass with Bushes Like Raft's own (0.28), few trees, rocks; Harvest 0.2)
+gen Trees=0.15 Bushes=0.28 Rocks=0.43 Harvest=0.2 BeachThings=0.3
+gen Seed=9701 Radius=85 Height=9 Roughness=0.3 Peaks=1 Shape=0 Style=0 PeakShape=0.15 Cliffs=0.2 BeachWidth=0.5
+gen Water=0.5 SeaRocks=0.5 SeaFinds=0.5 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=0.3
+generate
+push at 0 -33
+
+# --- Terrain: the lake dug in the middle (its floor 7 m under the sea), the embankment's crest walk on the south side,
+# a path up to it from the south beach in steps, the south bank's landing at the bridge -------------------------------
+brush flatten at 0 0 r=19 s=20 frames=200 h=-7
+brush flatten at 0 -44 r=5 s=20 frames=50 h=1.5
+brush flatten at 0 -38 r=5 s=20 frames=50 h=3
+brush flatten from -10 -29 to 10 -29 r=5 s=20 frames=80 h=4.5
+brush flatten at 0 -21 r=4 s=20 frames=60 h=4
+brush smooth from 0 -46 to 0 -20 r=4 s=6 frames=20
+brush seabed at 0 0 r=17 s=8 frames=60
+brush flatten at 10 -0.75 r=5 s=20 frames=60 h=-7.02
+pop
+origin
+# --- RAIN 10-26 terrain: Spillway Hill, the pads of the new areas ---------------------------------------------------
+call hw_mount x=-38 z=46 b=24 h=22
+call hw_trail x=-38 z=46 b=24 h=22 a0=126.38 turn=300 n=40 h0=3
+# (fin 11-28 finvr2: vr_summit and the mast deck box - the walk at 1x came down the trail's west turn (pads 11-19, where
+#     the trail crosses hw_mount's 9.7-to-4.8 m terrace edge) and slid off its outer edge 7 m down to the slope at -57.1 32.8;
+#     the same pads again 2 m further out at their own heights, so the turn is a 5 m wider bench)
+brush flatten at -48.78 26.45 r=3.2 s=20 frames=220 h=8.23
+brush flatten at -50.99 28.37 r=3.2 s=20 frames=220 h=8.70
+brush flatten at -52.89 30.52 r=3.2 s=20 frames=220 h=9.18
+brush flatten at -54.45 32.86 r=3.2 s=20 frames=220 h=9.65
+brush flatten at -55.66 35.34 r=3.2 s=20 frames=220 h=10.12
+brush flatten at -56.51 37.91 r=3.2 s=20 frames=220 h=10.60
+brush flatten at -57.00 40.51 r=3.2 s=20 frames=220 h=11.07
+brush flatten at -57.13 43.10 r=3.2 s=20 frames=220 h=11.55
+brush flatten at -56.92 45.63 r=3.2 s=20 frames=220 h=12.03
+clear at -48.78 26.45 r=3.6
+clear at -50.99 28.37 r=3.6
+clear at -52.89 30.52 r=3.6
+clear at -54.45 32.86 r=3.6
+clear at -55.66 35.34 r=3.6
+clear at -56.51 37.91 r=3.6
+clear at -57.00 40.51 r=3.6
+clear at -57.13 43.10 r=3.6
+clear at -56.92 45.63 r=3.6
+brush flatten at 0 18 r=4 s=8 frames=60
+clear at 0 18 r=7
+# (RESIZE 10-26: the old island, 33 m south)
+push at 0 -33
+clear at 0 0 r=21
+clear from 0 -46 to 0 -20 r=6
+clear from -12 -29 to 12 -29 r=6
+
+# --- The valve tower: a column in the lake (Temperance's barrel, 3.5 m across, from the lake floor to 4 m), a platform
+# of floor plates on it, four pillars and a metal hip roof; the valve's bare spindle on a post in the middle ------------
+place TP_Moontown_Barrel01_Clean valvecolumn at 0 0 h=-12 sx=5 sz=5 sy=14.3
+prop valvecolumn tint.color=#9da3a6
+push at -2.25 -2.25 h=4.3
+for fx 0.75 3.75 1.5
+for fz 0.75 3.75 1.5
+place Block_Floor_Tier3 - at $fx $fz y=0
+next
+next
+place Block_Pillar_Tier3 - at 0 0 y=0.15
+place Block_Pillar_Tier3 - at 4.5 0 y=0.15
+place Block_Pillar_Tier3 - at 0 4.5 y=0.15
+place Block_Pillar_Tier3 - at 4.5 4.5 y=0.15
+roof 3 3 at 0 0 y=0.15
+place RT_Pillar valvepost at 2.25 2.25 y=0.05 sy=0.6
+place TP_Selene_DoorCrankWheel valvewheelobj at 2.25 2.16 y=1.25 rot=0,0,0
+pop
+place Zone_Trigger valvetower at 0 0 h=5
+# (agent Q 10-30, REACH: the lake's banks stood 4 m+ over the water all round - whoever went in could not climb out, and the
+# tower stood in the water with no way up from it: a beach down into the lake by the bridge's foot, 0.6 m a step, and a
+# ladder up the tower's column to its platform)
+brush flatten at -4.00 -20.00 r=1.6 s=20 frames=200 h=3.60
+brush flatten at -4.81 -19.16 r=1.6 s=20 frames=200 h=2.95
+brush flatten at -5.62 -18.32 r=1.6 s=20 frames=200 h=2.30
+brush flatten at -6.44 -17.49 r=1.6 s=20 frames=200 h=1.65
+brush flatten at -7.25 -16.65 r=1.6 s=20 frames=200 h=1.00
+brush flatten at -8.06 -15.81 r=1.6 s=20 frames=200 h=0.35
+brush flatten at -8.88 -14.98 r=1.6 s=20 frames=200 h=-0.30
+brush flatten at -9.69 -14.14 r=1.6 s=20 frames=200 h=-0.95
+brush flatten at -10.50 -13.30 r=1.6 s=20 frames=200 h=-1.60
+clear from -4 -20 to -10.5 -13.3 r=2.6 body
+# (vapor 11-27, cm1vr REACH: that beach no longer led out - likely the short intake's mouth (11-12) and the ground raised
+# over its roof (h 1.9 at -10.4 -48.4) across its lower steps - and the lake was a trap again (got to the tower, the chamber, the pump hall: no
+# way back). A second beach on the east side, clear of the intakes and the bridge: from just under the water up to the
+# crest walk (4.5), 0.69 m a step)
+# (fin 11-28 finvr: the short intake and its roof fix have left this beach - the intake now leaves the north-west floor)
+# (vapor 11-28, vr_1 REACH: the lake still a trap - from deep water a step out may stand at most 0.75 m under the
+# surface (the reach grid's swimmer), the beach's first step at -0.4 was too high: one more step under it at -0.93)
+brush flatten at 6.5 -10.60 r=2.2 s=20 frames=200 h=-0.93
+brush flatten at 6.5 -12.50 r=2 s=20 frames=200 h=-0.40
+brush flatten at 6.5 -14.15 r=2 s=20 frames=200 h=0.29
+brush flatten at 6.5 -15.80 r=2 s=20 frames=200 h=0.98
+brush flatten at 6.5 -17.45 r=2 s=20 frames=200 h=1.67
+brush flatten at 6.5 -19.10 r=2 s=20 frames=200 h=2.36
+brush flatten at 6.5 -20.75 r=2 s=20 frames=200 h=3.05
+brush flatten at 6.5 -22.40 r=2 s=20 frames=200 h=3.74
+brush flatten at 6.5 -24.05 r=2 s=20 frames=200 h=4.43
+clear from 6.5 -10.6 to 6.5 -24 r=2.6 body
+# (agent R 11-01: the column's round top rose through the floor plates as a ring - platform, pillars, roof, valve and
+# ladder 0.3 m higher, the plates now lie on the column's rim)
+# (pf2vr 11-28, REACH: 0.2 m off the platform's edge (-2.25) Raft took hold of it while the player still stood on the plates
+# and the climb down ran into them - stuck at its top, held 6.2 s; half a metre off the edge, as Tangaroa's east ladder 10-29)
+# (fin 11-28 pf3vr, REACH: its top stood 1.5 m over the plates (5.8 on 4.3) - over the reach grid's 1 m for a floor to step off
+#  onto, which only the old place 0.2 m off the edge had passed: 1 m lower, its top half a metre over the plates as Tangaroa's)
+place LandmarkLadder_6m - at -2.75 0 h=-2.0 yaw=90
+
+# --- The glass bridge from the south bank to the tower (Utopia's) ---------------------------------------------------
+place UT_Set_GlassBridge glassbridge at 0 -11 h=4 yaw=90 scale=0.42
+
+# --- The drowned pump hall on the lake floor, east of the tower: grey walls, its flood gate across the door (facing the
+# tower), the store and Dagny's letter inside; an air pocket in the rocks by the door --------------------------------
+push at 7 -3 h=-7
+for fx 0.75 5.25 1.5
+for fz 0.75 3.75 1.5
+place Block_Floor_Tier3 - at $fx $fz y=0.05
+next
+next
+place Block_Wall_Tier3 - at 0.75 4.5 y=0.2
+place Block_Wall_Tier3 - at 2.25 4.5 y=0.2
+place Block_Wall_Tier3 - at 3.75 4.5 y=0.2
+place Block_Wall_Tier3 - at 5.25 4.5 y=0.2
+place Block_Wall_Tier3 - at 0 0.75 y=0.2 yaw=90
+place Block_Wall_Door_Tier3 - at 0 2.25 y=0.2 yaw=90
+place Block_Wall_Tier3 - at 0 3.75 y=0.2 yaw=90
+place Block_Wall_Tier3 - at 6 0.75 y=0.2 yaw=90
+place Block_Wall_Tier3 - at 6 2.25 y=0.2 yaw=90
+place Block_Wall_Tier3 - at 6 3.75 y=0.2 yaw=90
+place Block_Wall_Tier3 - at 0.75 0 y=0.2
+place Block_Wall_Tier3 - at 2.25 0 y=0.2
+place Block_Wall_Tier3 - at 3.75 0 y=0.2
+place Block_Wall_Tier3 - at 5.25 0 y=0.2
+place Block_Pillar_Tier3 - at 0 0 y=0.2
+place Block_Pillar_Tier3 - at 6 0 y=0.2
+place Block_Pillar_Tier3 - at 0 4.5 y=0.2
+place Block_Pillar_Tier3 - at 6 4.5 y=0.2
+roof 4 3 at 0 0 y=0.2
+place Block_Wall_Fence_Tier3 floodgate at -0.1 2.25 y=0.2 yaw=90
+place Loot_ChestLarge pumpstore at 5.2 2.25 y=0.25 sit yaw=270
+place "Box Big" - at 3 3.6 y=0.25 sit
+place Note_Paper dagnyletter at 3 3.6 y=2 sit drop yaw=15
+place Placeable_Lantern_Metal - at 3 0.8 y=0.25 sit
+pop
+place Zone_Trigger pumphall at 10 -0.75 h=-5.5
+place AirPocket_1 - at 4.5 3.5 h=-7.4 scale=0.6
+
+# --- The embankment walk, the surveyors' marker post and toolbox, the buried case ------------------------------------
+place Zone_Trigger embankmentzone at 0 -29 h=5.5
+place Block_Pillar_Wood - at -9 -29 h=4.5
+place Placeable_Flag_03 - at -8.6 -29.3 h=4.5
+place Loot_Chest surveybox at 8 -29.5 h=4.5 sit yaw=10
+place Note_Paper surveynote at 8.8 -28.6 h=4.6 sit drop yaw=40
+call treasure x=-14 z=-30 r=4 n=1 seed=9711
+
+# --- Things to gather, reefs outside the ring ----------------------------------------------------------------------
+scatter "Pickup_Landmark_PineappleLandmark" 2 at 0 -30 r=40 seed=9712 free=3
+scatter "Pickup_Landmark_Tree_Mango" 1 at 20 20 r=20 seed=9713 free=5
+scatter "Pickup_Landmark_Flower_Blue" 2 at 0 25 r=30 seed=9714 free=3
+call dirt x=20 z=-25 r=8 n=3 seed=9715
+call shallows r=74 deep=5 n=2
+
+pop
+
+# --- RAIN 10-26 (the user: one hour per island - hills, cliffs, a cave, a house, a wreck, secrets): Spillway Hill ------
+# Spillway Hill with survey mast on it, Seep Cave, the ruined house where Ove Strand waits (four lamps round it: a puzzle), a crashed plane,
+# a jump course, five survey pegs about the island (a set), and at the hub the outflow gate that wants the level float and the outflow gate key
+call hw_zone x=-17.87 z=31.17 al=vr_trailz id=vr_trail r=5 msg="The trail up Spillway Hill starts here - round and up."
+call hw_zone x=-38 z=46 al=vr_summitz id=vr_summit r=8 h=1 msg="The top of Spillway Hill. The whole island below you."
+call hw_mast x=-41 z=48 h0=22 lv=6 a=vr_mast chest=vr_topchest top=RT_Spotlight deckdrop=0.45
+place ZiplinePath_Landmark vr_zip at -34.8 43.4 h=23.35
+zipto vr_zip -1.83 21.56
+place Creature_Goat vr_goats at -13.87 34.17 ground
+prop vr_goats creature.count=2
+call ar_cave x=46 z=50 h=3 yaw=180 al=vr_caverock chest=vr_cavechest
+call hw_zone x=47 z=41 al=vr_cavez id=vr_cave r=4 h=1 msg="Seep Cave. Water drips somewhere in the dark."
+call ar_ruin x=58 z=-14 h=3 yaw=0 w=3 d=2 al=vr_ruin
+call rn_islander x=57 z=-18.5 yaw=200 al=vr_isl nm="Ove Strand" pose=fish
+prop vr_isl talk.text=Fish? No. Nothing in the reservoir but cold water.\n---\nI surveyed this valley before they drowned it. My village is under the lake. When they raised it the last time, I hid the gate key in the Seep Cave.\n---\nThe outflow gate wants the key and the level float from the survey mast on Spillway Hill. Let the water out to the sea, where it belongs.\n---\nAnd my four lamps: each one wakes the next. Light all four and look behind the back wall.
+call rn_lamp x=51 z=-15 al=vr_lamp1 nm="Survey lamp 1" grp="Survey lamps" on=1
+call rn_lamp x=57 z=-8 al=vr_lamp2 nm="Survey lamp 2" grp="Survey lamps" on=1
+call rn_lamp x=64 z=-15 al=vr_lamp3 nm="Survey lamp 3" grp="Survey lamps" on=0
+call rn_lamp x=57 z=-22 al=vr_lamp4 nm="Survey lamp 4" grp="Survey lamps" on=0
+prop vr_lamp1 on.use=light|Survey lamp 2|toggle
+prop vr_lamp2 on.use=light|Survey lamp 3|toggle
+prop vr_lamp3 on.use=light|Survey lamp 4|toggle
+prop vr_lamp4 on.use=light|Survey lamp 1|toggle
+prop vr_lamp1 on.alllit=show|vr_lampchest\nmessage||All four lamps burn. Behind the back wall a stone has been lifted.
+call rn_hidden x=59 z=-9.4 al=vr_lampchest
+place Creature_Chicken vr_hens at 66 -8 ground
+prop vr_hens creature.count=3
+call ar_plane x=-60 z=-26 h=3 yaw=40 al=vr_plane crate=vr_planecrate
+# (fin 11-28 finvr2: the pilot's note lay on the pad under the plane's body, 3.1 m up - no spot within 2.5 m with a clear
+#     line to it; it lies beside the crate at the door now, where the crate is collected from)
+# (fin 11-29 finvr3: beside the crate's south-east side it still had no spot within 2.5 m - that side is under the
+#     plane's low right wing; it lies on the pad 1.3 m west of the crate now, the side the crate is walked to from)
+# (fin 11-29 finvr4: 1.3 m west of the crate it was still at the fuselage's side (3 m out along the wing, 0.8 m back) -
+#     under the wing again, no spot. It lies off the nose now, 6.5 m ahead and 3.4 m right, past the plane's 3.3 m
+#     half length on the flattened pad (3.0, flat for 4 m all round), clear of the wing pieces 13 m behind, as Pendulum
+#     Isle's plane note in the open lies)
+# (fin 11-29 finvr5: off the nose it was still "no spot" - the fourth ground spot on this pad to fail, while the crate
+#     beside the door passes from 13 spots. It lies on the crate's lid now, set down on it from 4.0 (the lid ~3.76),
+#     turned with the crate, so the crate's own spots see it with a clear line from above)
+place Note_Paper vr_pilot at -56.94 -28.57 h=4.0 sit drop yaw=55
+call hw_zone x=-60 z=-26 al=vr_planez id=vr_plane r=6 h=1 msg="A plane, nose down in the grass. Nobody came for it."
+# JUMP vr pad=3 at=4 66
+push at 4 66
+clear at 0 0 r=17 all
+brush flatten at 0 0 r=14 s=20 frames=300 h=3
+brush smooth at 0 0 r=18 s=4 frames=40
+brush flatten at 0 0 r=12 s=20 frames=300 h=3
+brush auto at 0 0 r=18 s=10 frames=25
+clear at 0 0 r=18
+place Block_Foundation_Tier3 jpvr at -4.24 -4.24 h=3.6
+place Block_Foundation_Tier3 jpvr at -5.77 -1.65 h=4.35
+place Block_Foundation_Tier3 jpvr at -5.85 1.35 h=5.1
+place Block_Foundation_Tier3 jpvr at -4.46 4.01 h=5.85
+place Block_Foundation_Tier3 jpvr at -1.95 5.67 h=6.6
+place Block_Foundation_Tier3 jpvr at 1.04 5.91 h=7.35
+place Block_Foundation_Tier3 jpvr at 3.78 4.66 h=8.1
+place Block_Foundation_Tier3 jpvr at 5.56 2.25 h=8.85
+place Block_Foundation_Tier3 jpvr at 5.96 -0.73 h=9.6
+# JUMP from 10
+place Block_Foundation_Tier3 jpvr at 4.85 -3.53 h=10.35
+place Block_Foundation_Tier3 jpvr at 2.54 -5.44 h=11.1 sx=2 sz=2
+# JUMP end
+place Block_Foundation_Tier3 jppvr at -5.77 -1.65 h=3.668 sy=1.861
+place Block_Foundation_Tier3 jppvr at -5.85 1.35 h=4.418 sy=2.959
+place Block_Foundation_Tier3 jppvr at -4.46 4.01 h=5.168 sy=4.058
+place Block_Foundation_Tier3 jppvr at -1.95 5.67 h=5.918 sy=5.157
+place Block_Foundation_Tier3 jppvr at 1.04 5.91 h=6.668 sy=6.255
+place Block_Foundation_Tier3 jppvr at 3.78 4.66 h=7.418 sy=7.354
+place Block_Foundation_Tier3 jppvr at 5.56 2.25 h=8.168 sy=8.453
+place Block_Foundation_Tier3 jppvr at 5.96 -0.73 h=8.918 sy=9.552
+place Block_Foundation_Tier3 jppvr at 4.85 -3.53 h=9.668 sy=10.650
+place Block_Foundation_Tier3 jppvr at 2.54 -5.44 h=10.418 sy=11.749 sx=2 sz=2
+prop jpvr tint.color=#8a7f70
+prop jpvr tint.amount=0.35
+prop jppvr tint.color=#8a7f70
+prop jppvr tint.amount=0.35
+place Loot_Chest jcvr at 1.04 5.91 h=7.35 sit yaw=0
+prop jcvr loot.refill=0
+place Loot_ChestSmall jbvr at 2.54 -5.44 h=11.1 sit yaw=0
+prop jbvr loot.refill=0
+pop
+call hw_zone x=4 z=58 al=vr_jumpz id=vr_jumps r=6 h=1 msg="Stone stacks, one higher than the next. Something at the top."
+call rn_piece x=-24 z=26 al=vr_piece1 set="Survey pegs"
+call rn_piece x=-52 z=-17 al=vr_piece2 set="Survey pegs"
+call rn_piece x=40 z=24 al=vr_piece3 set="Survey pegs"
+call rn_piece x=-10 z=60 al=vr_piece4 set="Survey pegs"
+call rn_piece x=72 z=2 al=vr_piece5 set="Survey pegs"
+prop vr_piece1 on.set=show|vr_setchest\nmessage||All five survey pegs found.
+call rn_hidden x=5 z=14 al=vr_setchest kind=Loot_Chest
+call treasure x=24 z=56 r=5 n=1 seed=26578 kind=0
+prop treasure26578 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
+call ar_plants_hill x=-8 z=46 r=16 seed=26591
+call ar_plants_hill x=30 z=22 r=14 seed=26592
+call ar_plants_hill x=-30 z=4 r=14 seed=26593
+call ar_plants_hill x=40 z=-40 r=14 seed=26594
+call ar_plants_hill x=66 z=36 r=10 seed=26595
+
+# --- 11-12 (w11 prep): the reservoir intakes (plan 11 row: UW SYS - 2 ST + DIG; mushrooms 3, stone 2, titanium 1) -----
+# Two old intake tunnels leave the reservoir floor (7 m under) on the west side, away from the pump hall, and climb
+# 12 deg under the embankment: the long intake ends in the dry valve chamber (air, loot), the short one in a flooded
+# sump room with an air pocket. No quest step. 11-13 w11 probe: the service passage was moved out to the west slope
+# (5-6 m there; the old line met the hill at 15 m, over the chamber): a dug passage that once led to the valve chamber,
+# fallen in after 10 m - two rats nest at its end. The way back from the chamber is the short swim down the intake.
+# (prep, offline only: the service passage's mouth height and both rooms not yet seen in Raft - probe first)
+# (11-13 w11b: at len 52 - seven pieces, the room 15 m under the embankment - the long intake had no room at its end in
+# Raft: an open end, the chest and mushrooms buried in the hill, the player fell out of it; six pieces like the sump's)
+call kit_st x=-10 z=-37 yaw=250 len=41.6 slope=12 end=room size=0.7 hill=1 dirt=0 mush=2 stone=1 vines=1 titanium=1 as=vrintake1
+prop vrintake1 cave.rock=plain
+# (fin 11-28 finvr: the short intake left the floor at -8 -46, 9 m from the long one's mouth - each mouth's rock frame
+# (11.75 m to each side) stood across the other's tunnel and a swimmer stuck on it both ways; and its mouth sat on the
+# beach ramp at about -2, so the tunnel ran under the pieces and the sump camera was in the hill. It now leaves the
+# lake's north-west floor (-7, as the long one) at -9 -24, heading 300: 16 m and more between the frames, the same
+# heights at the same distances in, and the south-west beach is free of it)
+call kit_st x=-9 z=-24 yaw=300 len=41.6 slope=12 end=room size=0.7 hill=1 dirt=0 mush=1 stone=1 vines=0 wet=1 as=vrintake2
+prop vrintake2 cave.rock=plain
+# (11-16 w11H/J: both rooms under the embankment had the bear den's default dry dome - 18 m high, reaching 30-48 m -
+# its skin lay just over the ground on the west slope: square brown sand patches round the service mouth, cells open
+# over the dug passage. cave.foot=wet took the domes away but left the sump roof see-through and both room ends in the
+# sea (CC): capped instead)
+prop vrintake1 cave.dome=14
+prop vrintake2 cave.dome=14
+# (11-13 w11c raised the ground over the short intake's first steps at -10.4 -48.4; fin 11-28: gone with the intake's
+# move - that roof fix stood on the beach's lower steps)
+# (11-16 w11K: the long intake's hill ran out to the lake's west bank at -18.5 -33..-25 - its skin, at the bank top's
+# height (4.5-6), stood one cell out over the falling bank face: square brown-topped slabs stuck in the cliff, 1-3 m
+# over the ground under them (cavemap). The bank top raised a little lip there, so that strip of skin lies under it)
+brush flatten from -18.6 -24.5 to -18.6 -32.5 r=1.7 s=20 frames=200 h=5.6
+brush smooth from -20.2 -24.5 to -20.2 -32.5 r=2 s=4 frames=10
+# (w11L: one cell further east, -17 -30.5..-35, the strip stayed - its skin 4.5-6.5 m up while the bank top there falls south
+# from 4.7 to 2.4: the lip goes on down that way at the skin's own height, so it lies under the ground too)
+brush flatten from -17.4 -29.5 to -17.4 -33 r=1.6 s=20 frames=200 h=6.3
+brush flatten from -17.4 -33.5 to -17.4 -35.8 r=1.4 s=20 frames=120 h=4.8
+brush smooth from -19.6 -29.5 to -19.6 -35 r=2 s=4 frames=10
+# (w11P probe, CaveSkin hidden = slab gone: one more skin strip at x -15, z -32..-34, 2.5-3.2 m up the bank face under
+# the 4.8-5.2 bank top (surface probe). The bank top runs on east over it at its own height: the cliff edge moves ~1 m
+# into the lake there, the strip lies under the ground)
+brush flatten from -15.2 -31.6 to -15.2 -34.8 r=1.5 s=20 frames=200 h=4.9
+# (11-13 w11c: with the long intake shortened its hill no longer reaches the west shore - -91 -50 became sea bed
+# (dig floor -3.8, all wet); the mouth moved up the slope to -82, where the ground rises about 1.1 m a metre)
+# (11-13 w11e: east along -50 to -68 its strokes met the valve chamber's den (its box from -74 -49.4 back to -53 -42 on
+# this side) and a dig takes what it digs into away - the den went whole, the chest and mushrooms left in the rock. Now
+# up the slope away from the den, its room 1.5 m short of the den's box)
+# (11-21 cave1119 r4: the room's stroke began at the passage's floor 6.1 with r=2 - its top 10.1 at the join, over the
+# ground there (9.9): the ground was cut over the join, a window to the sky in the roof 6 m in, behind the mouth's rim,
+# with pale shards round it (the rat's "open sky" at -76.4 -44.8, 11-16). The passage now dips 15 degrees from its mouth,
+# the join's floor 4.3, the room level from there - its top 1.6 m under the ground, its floor where it was)
+dig -82,-50 -76.5,-46.3 r=1.75 slope=-15 as=vrservice
+# (11-16 w11D: the room's stroke logged floor 4.5 r=2.8 under ground 10.1 - its top at the ground, 24 ground cells cut
+# and the rat walked out on to the hill under open sky; CAVE_LESSONS 11-08: rock over a room by digging it deeper - a
+# smaller room sloped down, its top 1.5+ m under the ground)
+dig -76.5,-46.3 -73.5,-44.3 r=2 slope=0 as=vrservice
+# (11-14 w11g: caveloot found no dry spot away from the sky in this short passage and stopped the recipe - left out;
+# the rats are its find)
+prop vrservice cave.rock=plain
+# cavecheck inside vrvalveair vrsumpair vrvalvechest vrrats
+# (11-16 w11: count=2 + drop from 2 m over the room's floor (4.5) spread the pair - one on the hill top over the den,
+# one out by the mouth, both under open sky; CAVE_LESSONS 11-08: one rat a place, h= the floor + 0.3, no drop)
+# (11-16 w11C: a second rat at -75.9 -45.9 wandered to -76.4 -44.8 under open sky - the roof only covers the room's
+# east end; one rat, at the deep end)
+place Creature_Rat vrrats at -74.3 -44.6 h=4.7
+prop vrrats creature.count=1
+prop vrrats creature.respawn=0
+# (11-16 w11F: the rat roamed from its room out of the mouth to -81.4 -46.3 on the open hill before the player came
+# (run 2 of 2) - a rat roams round its spot, and the room is only 7 m in; now it waits in its room until a player is
+# in the passage, 3 m in from the mouth)
+place Zone_Trigger vrratzone at -79.8 -48.5 h=6.6
+prop vrratzone zone.id=vr_service
+prop vrratzone zone.radius=2
+prop vrrats creature.zone=vr_service
+place Zone_Trigger vrvalveair at -56.5 -54 h=3.5
+prop vrvalveair obj.name=vrvalveair
+prop vrvalveair zone.id=vr_valvechamber
+prop vrvalveair zone.radius=8
+prop vrvalveair zone.repeat=1
+prop vrvalveair zone.air=1
+prop vrvalveair zone.message=The valve chamber at the top of the intake - dry, and air to breathe. The way out is back down the intake.
+place Zone_Trigger vrsumpair at -51.87 0.75 h=3.5
+prop vrsumpair obj.name=vrsumpair
+prop vrsumpair zone.id=vr_sump
+prop vrsumpair zone.radius=8
+prop vrsumpair zone.repeat=1
+prop vrsumpair zone.air=1
+prop vrsumpair zone.message=Air under the sump room's roof - breathe.
+place Loot_ChestSmall vrvalvechest at -57.5 -55.5 h=4.5 drop yaw=70
+prop vrvalvechest loot.refill=0
+note vrvalvechest Intake valve store | The intake crew's store in the valve chamber: a spare spindle, rope, and a tin of bolts.
+loot vrvalvechest Bolt*3;Rope*2;MetalIngot*1
+call hw_machine x=0 z=18 yaw=180 al=vr_machine nm="Outflow gate" obj=TP_LaserControlPanel_lever sc=3 a=vr_top b=vr_cave done=vr_fixed rew=vr_rewchest rnote=vr_rewnote msg="It works." hint="It wants the level float from Spillway Hill and the outflow gate key from Seep Cave."
+call hw_note x=-2.6 z=19.2 yaw=200 al=vr_hint
+
+# --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+info title=Vaporhold Reservoir
+info author=Custom Islands
+info description=Nimbus Works' fifth station: a ring of grassy embankment round a deep reservoir, a round valve tower in the lake with a glass bridge out to it, and the drowned pump hall on the lake floor. The fifth island of The Rainmakers. Raft-sized: high ground, a cave, a ruined house where Ove Strand still lives, a crashed plane and secrets off the path.
+island on.arrive=message||A green ring of an island, and inside it a still, dark lake - with a tower standing in it and a bridge of glass.
+
+story valvewheel|Valve wheel|Placeable_Lantern_Metal|The valve tower's hand wheel, from the surveyors' buried case.
+story valveopen|Flood gate open|Placeable_Pipe_Water|The valve tower's valve is turned: the pump hall's flood gate is open.
+
+prop treasure9711 treasure.loot=story:valvewheel*1;Glass*3;Bolt*2
+note surveynote Surveyors' note | VAPORHOLD - SURVEY TEAM\n\nThe company wants the valve tower locked off before the inspectors come. Done: we took the hand wheel off the spindle and BURIED it in the survey case, ten paces past the flag marker post, away from this box.\n\nIf you're one of us and you need it back: the detector and the spade are in this box.\n\n- K.
+note surveybox Surveyors' toolbox | The surveyors' toolbox: a metal detector and a spade, left for whoever comes back for the valve wheel.
+loot surveybox MetalDetector*1;Shovel*1;Rope*2
+prop surveybox loot.refill=0
+note pumpstore Pump hall store | The pump hall's store, dry in its sealed chest: Nimbus Works' plans for water tanks, pipes, an electric purifier and a large storage - and tins of food.
+loot pumpstore Blueprint_WaterTank*1;Blueprint_Pipe_Water*1;Blueprint_ElectricPurifier*1;Blueprint_Storage_Large*1;Cooked_GenericMeat*2;PlasticBottle_Water*2
+prop pumpstore loot.refill=0
+prop pumpstore if.open=signal|valve
+prop pumpstore else.open=message||The flood gate is shut across the pump hall's door. The valve tower works it.
+note dagnyletter Dagny's letter to the town | To the town of Vaporhold,\n\nYou will hear that the reservoir failed. It did not. We filled it with seeded water to feed the Rain Engine, and the rain never stopped, and the sea came up over your fields.\n\nThat is my doing. I signed the order. The Engine is on the mountain at the end of the line - if anybody ever gets there, the switch is in the core.\n\nI'm sorry.\n\nDagny Holm, Chief Engineer
+
+prop valvewheelobj beh.hidden=1
+prop valvewheelobj obj.name=valvewheelobj
+prop valvepost obj.name=valvepost
+prop valvepost beh.use=Fit the valve wheel and turn it
+prop valvepost if.use=take|story:valvewheel|1
+prop valvepost on.use=message||The wheel fits the spindle. You lean on it - it turns, and down in the lake something big grinds open.\nshow|valvewheelobj\nhide|floodgate\nsignal||valve\ngive||story:valveopen*1\nsound||event:/exploring/obstacles/keypad/keypad_correct
+prop valvepost else.use=message||The valve's spindle is bare: somebody took the hand wheel off.
+prop floodgate obj.name=floodgate
+
+prop embankmentzone zone.id=embankment
+prop embankmentzone zone.radius=5
+prop embankmentzone zone.message=The embankment's crest: a still reservoir inside the ring, a tower in it, a bridge of glass.
+prop valvetower zone.id=valve_tower
+prop valvetower zone.radius=3
+prop valvetower zone.message=The valve tower: a spindle on a post, its hand wheel gone.
+prop pumphall zone.id=pump_hall
+prop pumphall zone.radius=3
+prop pumphall zone.message=The drowned pump hall: silt, still pumps, a chest - and a letter on a crate.
+
+story vr_top|Level float|Bolt|The water-level float off the survey mast, its brass dented.
+story vr_cave|Outflow gate key|Bolt|The key of the outflow gate, hidden where the reservoir seeps.
+story vr_fixed|Outflow gate working|Bolt|The outflow gate, working again.
+note vr_hint Dam keeper's notice | OUTFLOW GATE LOCKED. It wants the level float from the survey mast on Spillway Hill and its key from the Seep Cave, the rock cave in the far hillside. Ove at the old house outside the dam ring knows.
+note vr_topchest Survey mast deck box | A box lashed to the deck rail at the top of the survey mast.
+loot vr_topchest story:vr_top*1;Rope*2;Scrap*2
+note vr_cavechest Seep Cave chest | A chest at the back of Seep Cave, dry under the rock.
+loot vr_cavechest story:vr_cave*1;Nail*6;Plastic*2
+note vr_rewnote Outflow ledger | The gate lifts and the reservoir's overflow runs to the sea, not into the valley. In the gate box: the dam keeper's ledger - 'Raised the level again. The village below flooded. Orders.'
+note vr_rewchest Outflow gate reward | What the outflow gate kept.
+loot vr_rewchest CopperIngot*2;Bolt*3;TradeToken*2
+note vr_lampchest Ove's survey case | Ove's survey case: the maps of the drowned village, and his savings.
+loot vr_lampchest CopperIngot*2;TradeToken*2;Rope*2
+note vr_setchest Survey chest | The surveyors' chest: every peg back, every line of the old valley.
+loot vr_setchest MetalIngot*2;Bolt*3;Plank*4
+note vr_planecrate Survey plane's crate | The survey plane's crate: theodolite parts, rope, tins.
+loot vr_planecrate Rope*3;Scrap*3;Plastic*2
+prop vr_planecrate loot.refill=0
+note vr_pilot Survey pilot's note | SURVEY FLIGHT. The lake is higher than the charts. Engine out over the dam - landing on the grass past the trees. Tell Ove the village church is still standing under the water.
+note jcvr Spillway perch | A perch where the dam hands watched the spillway.
+loot jcvr Rope*3;Plank*4;MetalIngot*1
+note jbvr Spillway top | The very top of the perch.
+loot jbvr CopperIngot*1;Bolt*2;TradeToken*1
+
+quest title=The Valve Tower
+quest intro=A reservoir in a ring of grass. Make for the grass embankment that rings the lake and climb the path up to it.
+step reach|embankment|1|Make for the grass ring round the lake and climb up to its crest
+step collect|story:valvewheel|1|Dig up the surveyors' buried case past the flag post (detector and spade are in their toolbox on the crest)
+step reach|valve_tower|1|Cross the glass bridge to the valve tower
+step collect|story:valveopen|1|Fit the valve wheel on its spindle and turn it
+step reach|pump_hall|1|Dive to the drowned pump hall on the lake floor (an air pocket by its door)
+step open|Pump hall store|1|Open the pump hall's store
+step blueprint|Blueprint_WaterTank|1|Take the water tank plans from the pump hall store
+step blueprint|Blueprint_Pipe_Water|1|Take the water pipe plans from the pump hall store
+step blueprint|Blueprint_ElectricPurifier|1|Take the electric purifier plans from the pump hall store
+step blueprint|Blueprint_Storage_Large|1|Take the large storage plans from the pump hall store
+step read|Dam keeper's notice|1|Read the dam keeper's notice by the outflow gate
+step talk|Ove Strand|1|Talk to Ove Strand at the ruined house outside the dam ring
+step reach|vr_trail|1|Find the foot of the trail up Spillway Hill, below the survey mast
+step reach|vr_summit|1|Climb the trail to the top of Spillway Hill
+step collect|story:vr_top|1|Climb the survey mast and take the level float from the box on its deck
+step reach|vr_cave|1|Find Seep Cave, the rock cave in the far hillside
+step collect|story:vr_cave|1|Take the outflow gate key from the chest at the back of the cave
+step read|Outflow ledger|1|Bring both to the outflow gate and read what it shows
+step read|Dagny's letter to the town|1|Read the letter on the crate in the pump hall
+quest done=The water plans are yours, and Dagny's letter says where this ends: the Rain Engine. The next station answers on 1100.
+quest reward=Plank*6;Rope*2;Scrap*4
+
+# (11-14 w11g: the valve chamber den's hill buries these sea finds and rocks - the same seven since w11c)
+clear at -77.73 -98.83 r=2.5 only=Pickup_Landmark_Iron all
+clear at -89.41 -22.95 r=2.5 only=Pickup_Landmark_Iron all
+clear at -77.68 -74.85 r=2.5 only=Pickup_Landmark_Rock all
+clear at -64.63 -45.19 r=2.5 only=Pickup_Landmark_Rock all
+clear at -64.76 -42.59 r=2.5 only=Pickup_Landmark_GiantClam all
+clear at -39.15 -111.15 r=2.5 only=SeaVine3 all
+clear at -48.67 -102.29 r=2.5 only=SeaVine3_klump all
+
+# (vapor 11-27, cm1vr: CIFloating - a loose generated rock 3 m over the ground; 11-28 vr_1: CIFloating prints from the
+# land centre, which is -6.07 -9.33 from this recipe's origin - the first clear (-8.16 -36.28) missed it: the lake's west rim)
+clear at -14.24 -45.56 r=1.5 only=Pickup_Landmark_Rock all body
+# (vapor 11-27, cm1vr REACH: the water off the north-east shore (59x71 m) was closed in by a low bank, 0.7-0.9 m over the
+# sea - too high to climb out; its nearest way out was at 33.0 99.1: a notch there, just over the water)
+# (11-28 pfvr: that notch went in at the reach report's own numbers - the report is 6.1 42.3 off this recipe's frame (vr_sump,
+#  valve_tower), so it stood 42 m off at sea and the water was still a trap (63x57 m; its way out at 37.7 100.0 in the report,
+#  0.7 m up). A beach down into the water there, as at the lake's east side: the bank 0.15 at the way out, then -0.4 and -0.93
+#  towards the trapped water's middle)
+brush flatten at 31.6 57.7 r=2.2 s=20 frames=600 h=0.15
+brush flatten at 32.7 58.3 r=2.2 s=20 frames=600 h=-0.4
+brush flatten at 33.8 58.9 r=2.2 s=20 frames=600 h=-0.93
+clear from 31.6 57.7 to 33.8 58.9 r=3.0 body
+# (vapor 11-27, cm1vr: the plays visit these - the flood gate opens by the valve, the jump course and the rats' passage)
+# (vapor 11-28, vr_1: the grid now gets into the short intake's sump room - vr_sump left to the grid and its walker)
+# (11-28 pfvr: valve_tower's walk at 1x came ashore at the south-west coast where the grid stepped from the water onto a
+#  45-degree bank (-1.1 to 0.5 m in 1.5 m, the walker's frame 6.07 9.33 off this one): it swam against the bank and stuck -
+#  a beach of 0.5 m steps up out of the water there)
+brush flatten at -36.5 -115.6 r=1.8 s=20 frames=300 h=-0.6
+brush flatten at -36.9 -114.9 r=1.8 s=20 frames=300 h=-0.1
+brush flatten at -37.3 -114.2 r=1.8 s=20 frames=300 h=0.4
+clear from -36.5 -115.6 to -37.3 -114.2 r=2.6 body
+# (pfvr 11-28: the grid still found no way into the sump room - the caves play swims up the short intake to it again)
+island reach.byplay=pump_hall;Spillway perch;Spillway top;vr_service;vr_sump
+# (fin 11-28 finvr2: the short intake's mouth hill (6x8 m, 1.5-2.2 m up, west of the lake at -10 -23) was a trap - its
+#     edges stood over the deep lake with no water spot beside them; and the lake's NW corner beside it was a bare sheet
+#     (faces at -10..-4, -21..-17: tops 1-7 m, feet -2.5 to -7.4 m). A beach off the hill's NE corner, single heightmap
+#     points only, 2.4-7 m beside the mouth's axis, none in front of its opening: the corner 0.15, then a -0.4 shelf at the
+#     corner's top and the bank's foot, -0.93 and -1.3 along the foot east - the faces' tops under 0.5 or feet over -2)
+brush flatten at -10.10 -20.62 r=1.5 s=20 frames=600 h=0.15
+brush flatten at -8.14 -20.62 r=1.5 s=20 frames=600 h=-0.4
+brush flatten at -8.14 -18.66 r=1.5 s=20 frames=600 h=-0.4
+brush flatten at -6.19 -18.66 r=1.5 s=20 frames=600 h=-0.93
+brush flatten at -4.24 -18.66 r=1.5 s=20 frames=600 h=-1.3
+clear from -10.10 -20.62 to -6.19 -18.66 r=2.0 body
+# (fin 11-28 finvr2: two water traps under the bear cave hill's north-east skin - a 4x3 m pool at 25 89.3 and the 59x52 m
+#     roofed water reached through a hole at 33.6 90.7 - both entered by a drop off the skin's 0.7 m edge, too high to
+#     climb back onto. pfvr's beach for it went in 33 m south (a report frame mix-up); both holes filled to 0.4 m instead:
+#     the pool is ground, the hole's ground meets the skin's edge and its sides slope into the water as a beach)
+brush flatten at 25.0 89.3 r=3.2 s=20 frames=600 h=0.4
+brush flatten at 33.6 90.7 r=3.0 s=20 frames=600 h=0.4
+clear at 25.0 89.3 r=3.6 body
+clear at 33.6 90.7 r=3.4 body
+# (fin 11-29 finvr4: the host run found the same roofed water again 9 m east, entered off the skin's 0.4 m edge at
+#     43.1 88.8 into the water at 42.1 88.8 and walled back by the skin; filled to 0.4 the same way, so that edge meets
+#     ground and its sides slope into the water as a beach)
+brush flatten at 42.4 89.0 r=3.0 s=20 frames=600 h=0.4
+clear at 42.4 89.0 r=3.4 body
+# (11-28 fs2: lib 3.6 sheet found the lake basin's walls bare round 1 -29 (a pit's wall, land all round) - rock stood
+#     at its bare faces only; no point raised, so the lake keeps its depth and the pump hall its floor)
+cliffs at 0 -33 r=23 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=0,-33,23
+# (fin 11-29 finvr3: lib 3.6 sheet round -8.7 -22.9 (land-centre frame) - finvr2's beach points bled into the next
+#     heightmap row and cut the hill's toe north of the short intake down to about -1.3, under -2 once the mouth's ground
+#     is let down, so two new 7-7.5 m faces joined the bank's old ones south-west of the mouth into a 4-cell sheet. Rock
+#     stood in front of those two (tops 7.2 at -10.1 -16.7 and 7.5 at -6.2 -14.8): bottoms buried in the toe, tops 3.9 m
+#     over the sea, 3.7 m or more beside the intake's axis, so the tunnel and the beach's water side are kept clear)
+place BigBoulder4_Low - at -10.10 -17.9 h=-2.8 rot=0,0,0 sx=0.4 sy=2.8 sz=0.6
+place BigBoulder4_Low - at -6.19 -16.0 h=-2.8 rot=0,0,0 sx=0.4 sy=2.8 sz=0.6
+# (fin 11-29 finvr4: the sheet stayed at -9.8 -24.7 (land-centre frame), 3 cells - the same 10.7 m step and -7.85 foot
+#     in every run since the short intake moved here, so not finvr2/3's beach. It is the west bank between the two
+#     intakes: a notch let down under the short mouth's frame (-3.1, walls to 6.2) and the 10 m face at -13 -30.4 that the
+#     cliffs step leaves bare because its rocks would meet the intakes' tunnel bounds. Rock stood at both by hand, long
+#     side along the bank: the notch one 4.2 m or more off the short intake's axis, the face one 4.5 m off the long one's,
+#     both behind the mouths, so neither swim line comes within 4 m)
+place BigBoulder4_Low - at -14.6 -28.1 h=1.5 rot=0,90,0 sx=0.78 sy=2.0 sz=1.0
+place BigBoulder4_Low - at -12.2 -31.1 h=0.2 rot=0,90,0 sx=0.82 sy=2.0 sz=0.8
+save Vaporhold Reservoir

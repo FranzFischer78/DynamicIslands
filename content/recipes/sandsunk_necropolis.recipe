@@ -1,0 +1,424 @@
+# Sandsunk Necropolis - an island of the library's plan Relic of the Seventh Tide (the tomb of the sea kings)
+# A large desert island of dunes over a city of the dead: an obelisk on the dunes, a processional way between the radio
+# tower's thick pillars (temple columns), tomb fronts half-buried in the dune slopes, and the great tomb of sandstone
+# blocks - its door sealed by a lifting tomb slab, its antechamber dark and full of scarabs (gold
+# roaches), its burial chamber behind a timed gate, and a hatch out into the dunes. Quest "The Tomb of the Sea Kings"
+# (21 steps): the dunes, Kett's dig notes, the buried tomb seal (metal detector and shovel), the processional way, the
+# seal plinth, the antechamber, the scarabs, three hieroglyph walls, the gate lever, the burial chamber, the
+# sarcophagus, the Gear of the First Tide, the way out; then the Kings' Dune in the north-west and Kett's letter and the
+# embalmers' key on her survey mast, the embalmers' cave on the east shore (its chest needs the key) and Silas Grey's
+# note there.
+# DEEP 10-25 (Relic deep pass): Radius 84 kept. The Kings' Dune (22 m, trail + Kett's survey mast) in the north-west,
+# the embalmers' cave on the east shore (the Syndicate camps in it), the sea kings' harbour shrine drowned off the
+# south-east (-10 m, an air pocket), three buried caches (one titanium). Voices: Kett, Silas Grey, the scribe Ankhu.
+#
+# Built by the recipe player (CIRecipe sandsunk_necropolis) through the editor's own operations.
+include lib_sea
+include lib_features
+include lib_areas
+include lib_highwater
+include lib_caves
+new
+# (nature: a desert island at Raft's density - few trees, rocks, cactus and dry bushes; one reef far out)
+gen Trees=0.05 Bushes=0.3 Rocks=0.25 Harvest=0.15 BeachThings=0.3
+gen Seed=9301 Radius=84 Height=8 Roughness=0.4 Peaks=3 Shape=0 Style=2 PeakShape=0.3 Cliffs=0.2 BeachWidth=0.8
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.2 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+
+# --- Terrain: the plaza of the dead at 3 m, the dune path up from the landing in the south, Kett's dig camp, the
+# obelisk's rise, the dunes the tomb fronts sink into (west and east) ---------------------------------------------------
+brush flatten at 0 2 r=24 s=20 frames=220 h=3
+brush flatten from 0 -66 to 0 -20 r=4 s=20 frames=160 h=3
+brush flatten at 0 -72 r=6 s=20 frames=60 h=1
+brush flatten at 0 -68 r=3 s=20 frames=40 h=2
+brush smooth from 0 -74 to 0 -62 r=3 s=6 frames=20
+brush flatten at 14 -44 r=6 s=20 frames=60 h=3
+brush flatten at -16 -30 r=7 s=20 frames=60 h=3.5
+brush flatten at -33 2 r=8 s=20 frames=100 h=7.5
+brush flatten at 33 2 r=8 s=20 frames=100 h=7.5
+# --- DEEP 10-25 terrain: the Kings' Dune (north-west, summit 22 m, base r 18) and its trail from the south-east, the
+# embalmers' cave on the east shore, the harbour shrine's basin off the south-east (-10 m) ----------------------------
+call hw_mount x=-40 z=45 b=18 h=22
+call hw_trail x=-40 z=45 b=18 h=22 a0=135 turn=300 n=32 h0=3
+call ar_cave x=62 z=-10 h=2 yaw=180 al=embalmrock chest=embalmchest
+call hw_basin x=50 z=-62 r=12 h=-10
+# (11-12 w07: the embalmers' knoll behind the west tomb fronts - its own rock (cave.rock=plain) over the dug galleries,
+# summit ~18 m; the old west dune at -33 2 goes under it. Its plaza face is steep, so the galleries start in the fronts)
+brush flatten at -46 -2 r=20 s=20 frames=200 h=8
+brush flatten at -46 -2 r=15 s=20 frames=200 h=13
+brush flatten at -47 -3 r=10 s=20 frames=200 h=18
+brush smooth at -46 -2 r=19 s=8 frames=40
+brush flatten from -22.2 -10 to -22.2 10 r=1.6 s=20 frames=60 h=3
+# (11-12: the knoll falls off over the side gallery near -32 11, where a bit of its rim rock stood out of the ground)
+brush flatten at -31.5 10.5 r=3.5 s=20 frames=80 h=9
+clear at -46 -2 r=21 only=(?i)boulder|rock|tree|bush|bamboo|cactus
+origin
+clear at 0 2 r=26
+clear from 0 -74 to 0 -20 r=5
+clear at 14 -44 r=7
+clear at -16 -30 r=8
+
+# --- Kett's dig camp: a tent, her notes on a crate, her kit (a metal detector and a shovel) ----------------------------
+place Balboa_DecorationPrefabBase_SimpleTent - at 17 -46 ground sit yaw=250
+place "Box Small" digdesk at 11.4 -42.6 ground sit
+# (REACH 10-28: from h 3 it lay inside the desk box - dropped from over it)
+place Note_Paper dignotes at 11.4 -42.6 h=4.2 sit drop yaw=20
+place Loot_Chest digkit at 15.6 -41.4 ground sit yaw=200
+place Zone_Trigger dunes at 0 -50 ground
+
+# --- The obelisk on its rise (a radio tower thick pillar, made big, in sandstone); the seal buried in its noon shadow
+# (north of it) -----------------------------------------------------------------------------------------------------------
+place RT_PillarThick obelisk at -16 -30 ground scale=1.6
+call treasure x=-16 z=-24 r=3 seed=9311
+
+# --- The processional way: paired temple columns (radio tower thick pillars) from the dunes to the tomb, the way paved
+# in stone slabs (tier 3 floors), the seal plinth before the tomb -----------------------------------------------------
+for cz -26 -8 6
+place RT_PillarThick columns at -4 $cz ground
+place RT_PillarThick columns at 4 $cz ground
+next
+for pz -24.75 -5.25 1.5
+place Block_Floor_Tier3 paving at -0.75 $pz h=3.15
+place Block_Floor_Tier3 paving at 0.75 $pz h=3.15
+next
+place Zone_Trigger processional at 0 -14 h=3
+place "Box Big" sealplinth at 2.4 -6.2 h=3.05 sit
+
+# --- The great tomb: sandstone walls (tier 3 blocks, tinted), a portico in front, a flat roof of plates; the
+# antechamber (z 0..9) and the burial chamber (z 9..18) behind an inner wall; double doors in both, the tomb slab
+# (sandstone blocks) before the front doors and the gate slab before the inner ones -------------------------
+push at -6 0 h=3
+for fx 0.75 11.25 1.5
+for fz -2.25 17.25 1.5
+place Block_Floor_Tier3 tombfloor at $fx $fz y=0.1
+next
+next
+for fx 0.75 3.75 1.5
+place Block_Wall_Tier3 tombwalls at $fx 0 y=0.2 sy=1.5
+place Block_Wall_Tier3 tombwalls at $fx 9 y=0.2 sy=1.5
+next
+for fx 8.25 11.25 1.5
+place Block_Wall_Tier3 tombwalls at $fx 0 y=0.2 sy=1.5
+place Block_Wall_Tier3 tombwalls at $fx 9 y=0.2 sy=1.5
+next
+place Block_Wall_Door_Tier3 tombwalls at 5.25 0 y=0.2 sy=1.5
+place Block_Wall_Door_Tier3 tombwalls at 6.75 0 y=0.2 sy=1.5
+place Block_Wall_Door_Tier3 tombwalls at 5.25 9 y=0.2 sy=1.5
+place Block_Wall_Door_Tier3 tombwalls at 6.75 9 y=0.2 sy=1.5
+for fx 0.75 11.25 1.5
+place Block_Wall_Tier3 tombwalls at $fx 18 y=0.2 sy=1.5
+next
+for fz 0.75 17.25 1.5
+place Block_Wall_Tier3 tombwalls at 0 $fz y=0.2 yaw=90 sy=1.5
+place Block_Wall_Tier3 tombwalls at 12 $fz y=0.2 yaw=90 sy=1.5
+next
+# pillars: every 3 m along the walls and the inner wall, the portico row in front
+for px 0 12 3
+place Block_Pillar_Tier3 tombpillars at $px 18 y=0.2 sy=1.5
+next
+# no pillar at x 6 in the front rows: that is the tomb door
+for px 0 3 3
+place Block_Pillar_Tier3 tombpillars at $px 0 y=0.2 sy=1.5
+place Block_Pillar_Tier3 tombpillars at {$px+9} 0 y=0.2 sy=1.5
+place Block_Pillar_Tier3 tombpillars at $px -3 y=0.2 sy=1.5
+place Block_Pillar_Tier3 tombpillars at {$px+9} -3 y=0.2 sy=1.5
+next
+place Block_Pillar_Tier3 tombpillars at 3 9 y=0.2 sy=1.5
+place Block_Pillar_Tier3 tombpillars at 9 9 y=0.2 sy=1.5
+for pz 3 15 3
+place Block_Pillar_Tier3 tombpillars at 0 $pz y=0.2 sy=1.5
+place Block_Pillar_Tier3 tombpillars at 12 $pz y=0.2 sy=1.5
+next
+# the roof plates over the portico and both rooms
+for fx 0.75 11.25 1.5
+for fz -2.25 17.25 1.5
+place Block_Floor_Tier3 tombroof at $fx $fz y=4.05
+next
+next
+# the temple columns inside (radio tower thick pillars, cut to the room's height: they hold the roof)
+place RT_PillarThick tombcolumns at 3 4.5 y=0.05 sy=0.63
+place RT_PillarThick tombcolumns at 9 4.5 y=0.05 sy=0.63
+place RT_PillarThick tombcolumns at 3 13.5 y=0.05 sy=0.63
+place RT_PillarThick tombcolumns at 9 13.5 y=0.05 sy=0.63
+# the tomb slab and the gate slab
+place Block_Wall_Tier3 tombslab at 5.25 -0.4 y=0.2 sy=1.2
+place Block_Wall_Tier3 tombslab at 6.75 -0.4 y=0.2 sy=1.2
+place Block_Wall_Tier3 gate at 5.25 8.6 y=0.2 sy=1.2
+place Block_Wall_Tier3 gate at 6.75 8.6 y=0.2 sy=1.2
+# the antechamber: three hieroglyph walls, the gate lever, candles and lanterns; the scarabs' nest
+place Note_Sign wall1 at 0.45 2.2 y=0.05 sit yaw=90
+place Note_Sign wall2 at 0.45 6.8 y=0.05 sit yaw=90
+place Note_Sign wall3 at 11.55 2.2 y=0.05 sit yaw=270
+place RT_Pillar - at 10.6 7.4 y=0.05 sy=0.4
+place TP_LaserControlPanel_lever lever at 10.6 7.4 y=1.3 scale=3 yaw=270
+place Candle_01 - at 1 1 y=0.05 sit
+place Candle_02 - at 1.3 1 y=0.05 sit
+place Candle_03 - at 11 1 y=0.05 sit
+place Candle_01 - at 1 8 y=0.05 sit
+place Placeable_Lantern_Metal - at 11.2 8.2 y=0.05 sit
+place Creature_Roach scarabs at 6 4 y=0.3
+place Zone_Trigger antezone at 6 2.5 y=0.1
+# the burial chamber: the sarcophagus on its dais, candles, the hatch out
+place "Box Big" - at 4.6 15.8 y=0.1 sit
+place "Box Big" - at 7.4 15.8 y=0.1 sit
+place Loot_ChestLarge sarcophagus at 6 16.2 y=0.1 sit yaw=180
+place Candle_01 - at 3.6 16.8 y=0.05 sit
+place Candle_03 - at 8.4 16.8 y=0.05 sit
+place Candle_02 - at 1 10 y=0.05 sit
+place Placeable_Lantern_Metal - at 11.2 10 y=0.05 sit
+place Placeable_Lantern_Metal - at 0.8 17.2 y=0.05 sit
+place TangaroaHatchRoom_Hatch hatch at 10 16 y=0.06 sit
+place Zone_Trigger burialzone at 6 12 y=0.1
+pop
+prop tombwalls tint.color=#c9a77a
+prop tombpillars tint.color=#e6d3b0
+prop tombroof tint.color=#a8875e
+prop tombfloor tint.color=#9c8a6c
+prop tombcolumns tint.color=#d8bf90
+prop columns tint.color=#d8bf90
+prop paving tint.color=#b8a58a
+prop obelisk tint.color=#e0c690
+prop tombslab tint.color=#b49a70
+prop tombslab tint.amount=0.7
+prop gate tint.color=#b49a70
+prop gate tint.amount=0.7
+
+# --- Tomb fronts half-buried in the dune slopes, west and east: sandstone fronts of three blocks with a pillar each
+# side, their backs in the dune ------------------------------------------------------------------------------------------
+# (11-12 w07: the west fronts at 0 and 6 stand open now - the embalmers' galleries go in behind them; only the
+# front at -6 keeps its blocks)
+place Block_Wall_Tier3 frontwest at -24.4 -7.5 h=3.05 yaw=90 sy=1.3
+place Block_Wall_Tier3 frontwest at -24.4 -6 h=3.05 yaw=90 sy=1.3
+place Block_Wall_Tier3 frontwest at -24.4 -4.5 h=3.05 yaw=90 sy=1.3
+for tz -6 6 6
+place RT_PillarThick frontwestcol at -23.6 {$tz-2.4} h=3 sy=0.55
+place RT_PillarThick frontwestcol at -23.6 {$tz+2.4} h=3 sy=0.55
+place Block_Wall_Tier3 fronteast at 24.4 {$tz-1.5} h=3.05 yaw=90 sy=1.3
+place Block_Wall_Tier3 fronteast at 24.4 $tz h=3.05 yaw=90 sy=1.3
+place Block_Wall_Tier3 fronteast at 24.4 {$tz+1.5} h=3.05 yaw=90 sy=1.3
+place RT_PillarThick fronteastcol at 23.6 {$tz-2.4} h=3 sy=0.55
+place RT_PillarThick fronteastcol at 23.6 {$tz+2.4} h=3 sy=0.55
+next
+prop frontwest tint.color=#c9a77a
+prop fronteast tint.color=#c9a77a
+prop frontwestcol tint.color=#d8bf90
+prop fronteastcol tint.color=#d8bf90
+
+# --- The way out: the hatch's tunnel comes up in the dunes north of the tomb -------------------------------------------
+place Zone_Trigger tombexit at 0 32 ground
+
+# --- Atmosphere: dark and dusty inside the tomb; dry wind on the dunes -------------------------------------------------
+place Zone_Atmosphere tombdark at 0 9 h=3
+place Zone_Sound tombsound at 0 9 h=3
+
+# --- Things to gather, reefs ---------------------------------------------------------------------------------------------
+scatter "Pickup_Landmark_PineappleLandmark" 2 at 30 -40 r=14 seed=9321 free=3
+scatter "Pickup_Landmark_Flower_Red" 2 at -34 -30 r=14 seed=9322 free=3
+call dirt x=30 z=36 r=10 n=3 seed=9323
+call shallows x=-30 z=-92 r=12 deep=4 n=1 seed=9324
+call hw_reef x=66 z=-48 r=5 seed=31018
+call hw_reef x=-62 z=62 r=5 seed=31019
+call hw_reef x=74 z=24 r=4 seed=31020
+
+# --- DEEP 10-25: the Kings' Dune - its foot and top as zones, Kett's survey mast (her letter, the embalmers' key) -------
+call hw_zone x=-26.6 z=31.6 al=kingfootz id=kingfoot r=5 msg="The Kings' Dune, the highest sand on the island. Flat stones climb it in a spiral to a thin mast."
+call hw_zone x=-40 z=45 al=kingtopz id=kingtop r=7 h=1 msg="The top of the Kings' Dune. The whole city of the dead below - and smoke from a cave at the water's edge."
+# (finsn 11-29, REACH: the ladder's "no floor to step off onto at its top" and Kett's box out of reach - the lantern on the
+# -x +z deck tile beside the hatch left no top spot on this grid; into the deck's far corner, as on Hookline Stack's boom
+# ladder, so the whole tile beside the hatch is free to step off onto; finhs3: still none - the tile's edge was 0.8 m
+# from the climb, past the reach's step-off: ladx=2.15 brings the ladder to the tile, see hw_mast)
+call hw_mast x=-40 z=45 h0=22 lv=3 a=kettmast chest=kettbox top=Placeable_Lantern_Metal topx=0.35 topz=2.65 topyaw=0 ladx=2.15
+place Note_Paper kettletter at -43.5 41.5 h=22.1 drop yaw=135
+loot kettbox story:tombkey*1;Rope*2;PlasticBottle_Water*1
+prop kettbox loot.refill=0
+prop kettbox if.open=quest|17
+prop kettbox else.open=message||Kett's box is wired shut to the mast. His letter on the dune top says what it holds.
+note kettbox Kett's survey box | Kett's box on the survey mast: a bronze key with seven waves on its bow, a canteen, rope.
+scatter "Pickup_Landmark_Flower_Red" 2 at -40 45 r=20 seed=31021 free=3
+call treasure x=-56 z=28 r=12 n=1 seed=31015 kind=0
+prop treasure31015 treasure.loot=MetalOre*3;CopperOre*2;Glass*2
+# --- The embalmers' cave on the east shore: the Syndicate's camp, the embalmers' chest (needs the key), Grey's note ----
+call hw_zone x=62 z=-15 al=embalmz id=embalmcave r=4 msg="A cave cut square into the rock: the embalmers' house. Someone has camped in it - a stove, crates, a grey coat on a nail."
+# (finsn 11-29, REACH: at 60.5 -15.5 - the cave's local +1.5 5.5, by its lamp - no spot stood within 2.5 m with a clear
+# line to it; at local -1.5 5.5 beside the chest, where the other ar_cave islands (Scrapyard Haven, also yaw 180) lay theirs)
+place Note_Paper greynote at 63.5 -15.5 h=2.45 drop yaw=180
+loot embalmchest TradeToken*4;CopperIngot*2;Rope*2;Battery*1
+prop embalmchest loot.refill=0
+prop embalmchest if.open=has|story:tombkey|1
+prop embalmchest else.open=message||A bronze-bound chest, its lock cut with seven waves. It wants the embalmers' key - and the Syndicate's crowbar marks show it would not open for them either.
+note embalmchest Embalmers' chest | The embalmers' chest: trade tokens of the sea kings, copper, rope - and a little clay jar of sweet oil, still sealed.
+call treasure x=70 z=-30 r=12 n=1 seed=31016 kind=0
+prop treasure31016 treasure.loot=TitaniumIngot*2;Scrap*3;Bolt*2
+# --- The sea kings' harbour shrine, drowned off the south-east (-10 m): the scribe Ankhu's tablet, an air pocket ------
+call hw_sunkhouse x=50 z=-62 h=-10 yaw=0 a=shrine chest=shrinechest air=shrineair bub=shrinebub dal=shrinedoor
+call hw_zone x=50 z=-62 al=shrinez id=harbourshrine r=7 h=1 msg="A stone shrine on the sea floor, ten metres down. Its front room still holds a breath of air."
+place Note_Paper ankhu at 50.6 -63.2 h=-9.5 drop yaw=0
+loot shrinechest Glass*3;CopperIngot*2;MetalIngot*1;TradeToken*2
+prop shrinechest loot.refill=0
+note shrinechest Shrine offering box | The harbour shrine's offering box: green glass, copper and iron, and two of the sea kings' tokens.
+call treasure x=36 z=-58 r=12 n=1 seed=31017 kind=0
+prop treasure31017 treasure.loot=MetalOre*2;Glass*3;Rope*2
+
+# --- 11-12 (w07): the embalmers' galleries behind the tomb fronts - optional, no quest step. Two of the tomb fronts
+# the dune slopes swallowed were never false: the embalmers cut galleries behind them into the knoll's rock, a long
+# hall where the dead were laid out, a niche room for the jars. Off the hall a narrow passage to the embalmers' own
+# store, and the stakes they set in it against grave robbers still thrust up and fall back (zone.pulse) - a lever at
+# the passage's start stops them. All dug (cave.rock=plain): a 3 m floor from the plaza, the knoll's top 18 m.
+# cavecheck: 3 m and more from the kept front, its pillars outside the mouths; the hall 15 m from the great tomb.
+dig -23,0 -34,0 r=1.75 slope=0 as=sngal
+dig -34,0 -41,0 r=3.2 as=sngal
+dig -23,6 -33,6.5 -38,3 r=1.75 slope=0 as=sngal
+dig -41,1.5 -45,6.5 r=3 as=sngal
+caveloot sngal dirt=4 mush=3 stone=2 vines=0 titanium=0 light=0 wet=0
+prop sngal cave.rock=plain
+# the store passage, off the hall's far end and away from the plaza, then the store (its own group: no loot among the stakes)
+dig -40,-2 -43,-6 -45.5,-10 r=1.6 as=snspike
+dig -45.5,-10 -47.5,-14.5 r=3 as=snspike
+prop snspike cave.rock=plain
+# cavecheck inside snwarn snlever snstakes snstake1 snstake2 snstore
+place Note_Sign snwarn at -38.6 -2.6 h=5.8 sit drop yaw=150
+note snwarn THE STORE OF THE EMBALMERS | Who goes on to the store without the lever's word goes in among the dead. The stakes rise and fall with the breath of the sea.\n- the embalmers
+# (c3z34 11-21: at -39.4 -3.4 it stood 1.3 m off the store passage's line, in its wall more than its air - the ground
+# check read it buried 6.2 m under the knoll; 0.6 m off the line now;
+# 11-28 fs2: its mechanism's bounds sit 1.4 m ahead of the pivot - at yaw=135 that put them at -39 -4, 2 m off the
+# passage line (r=1.6) in its east wall; turned to yaw=315 they lie at -41 -2, in the hall's open west end by the
+# passage mouth, off the walk into the store)
+place UT_JumpPuzzle_LiftMechanism_Lever snlever at -40 -3 h=5.8 sit drop yaw=315
+prop snlever obj.name=snlever
+prop snlever beh.use=Pull the embalmers' lever
+prop snlever on.use=hide|snstakes\nhide|snstake1\nhide|snstake2\nmessage||Stone grinds on stone deep in the rock. The stakes in the passage sink into the floor and stay down.
+place "Balboa_DecorationPrefabBase_Wooden Spikes" snstake1 at -42.6 -5.4 h=5.8 sit drop scale=0.25 yaw=40
+prop snstake1 obj.name=snstake1
+place "Balboa_DecorationPrefabBase_Wooden Spikes" snstake2 at -43.6 -6.8 h=5.8 sit drop scale=0.25 yaw=220
+prop snstake2 obj.name=snstake2
+# (finsn 11-29, REACH: the two stake models (3.4 m wide at scale 0.25) stood solid across the 3.2 m passage - nobody could
+# pass them even down, and the store was "can't get there" from every side; walk-through as on Wreckers Cove, the zone hurts)
+prop snstake1 col.mode=none
+prop snstake2 col.mode=none
+place Zone_Trigger snstakes at -43 -6 h=5.6
+prop snstakes obj.name=snstakes
+prop snstakes zone.id=sn_stakes
+prop snstakes zone.radius=1.7
+prop snstakes zone.hazard=spikes
+prop snstakes zone.damage=4
+prop snstakes zone.safe=none
+prop snstakes zone.pulse=2,2
+prop snstakes zone.hazardMsg=Stakes! They thrust up out of the floor and fall back. Time the gap - or find the lever that stops them.
+place Loot_ChestSmall snstore at -48 -15.4 h=5.8 drop yaw=20
+note snstore Embalmers' store | The embalmers' store: linen, resin and the oils for the kings, and a handful of trade tokens no robber reached.
+loot snstore TradeToken*3;Rope*2;Leather*2;Bolt*2
+prop snstore loot.refill=0
+
+# --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+info title=Sandsunk Necropolis
+info author=Custom Islands
+info description=A desert island as big as Raft's own big islands, of dunes over a city of the dead: an obelisk, a processional way between temple columns, tomb fronts sunk in the dunes and the great tomb of the sea kings - a sealed slab, scarabs in the dark, a timed gate and a sarcophagus. The Kings' Dune and Kett's survey mast, the embalmers' cave where the Syndicate camps, a harbour shrine drowned off the shore. The third island of Relic of the Seventh Tide.
+# (finsn 11-29, REACH: the tomb is shut by tombslab until the seal plinth's gated use (if.use=take|story:seal, the dug-up
+# seal) hides it - the antechamber and its three walls are SEALED on a fresh island, the reach after the play checks them.
+# The burial chamber is behind the gate slab as well, which the lever lifts for 25 s only (the grid has no timed gate):
+# the island's play pulls the lever, walks in (zone burial_chamber) and opens the sarcophagus)
+island reach.sealed=tombslab:antechamber;Wall of the Flood;Wall of the Engine;Wall of the Strait
+island reach.byplay=burial_chamber;Sarcophagus
+island on.arrive=message||Dunes, and in them the tops of columns and the dark doors of tombs. An obelisk throws its shadow over the sand.
+
+story seal|Tomb seal|Placeable_Lantern_Metal|A disc of green bronze with seven waves on it: the seal of the sea kings' tomb.
+story sealset|Tomb slab raised|Placeable_Lantern_Metal|The tomb seal is set in its plinth and the slab has lifted.
+story tombkey|Embalmers' key|Placeable_PaperBundle|A bronze key with seven waves on its bow: the key of the embalmers' chest, left by Kett on her survey mast.
+story gear1|Gear of the First Tide|Bolt|A bronze gear the size of a plate, its teeth cut like waves. One of three.
+
+note dignotes Kett's dig notes | KETT - NECROPOLIS DIG, WEEK 2\n\nThe tomb door will not move. The slab is locked by its seal plinth, and the seal is not here - the priests buried it.\n\nThe tablet says: "The seal sleeps where the obelisk's shadow falls at noon." At noon the shadow falls toward the tomb - a few paces from the obelisk's foot, on the tomb side.\n\nI left the detector and the spade in my kit. The Syndicate's men are two days behind me. I am going on to the mast.
+note digkit Kett's dig kit | Kett's dig kit: her metal detector, a spade and a canteen.
+loot digkit MetalDetector*1;Shovel*1;PlasticBottle_Water*1;Rope*2
+prop digkit loot.refill=0
+prop treasure9311 treasure.loot=story:seal*1;TradeToken*2;CopperIngot*2
+note wall1 Wall of the Flood | WALL OF THE FLOOD\n\nCarved waves rise over carved towns. The sea kings kneel on a hill, and above them a wheel with seven spokes turns in the sky.
+note wall2 Wall of the Engine | WALL OF THE ENGINE\n\nA ring of land round a deep well. In the well, a heart of fire. Men carry three gears to it - the first from this tomb, the second from a tower in the sky, the third from a hollow tooth of rock.
+note wall3 Wall of the Strait | WALL OF THE STRAIT\n\nA giant stands with one foot on each shore. Its eyes are empty. Over it: "Set the three in the giant's breast, and its eyes will show the way to the heart."
+note sarcophagus Sarcophagus | The last sea king's sarcophagus. In his folded hands: a bronze gear with teeth cut like waves - the Gear of the First Tide.
+loot sarcophagus story:gear1*1;TradeToken*6;CopperIngot*3;MetalIngot*3
+prop sarcophagus loot.refill=0
+
+note kettletter Kett's letter from the dune | KETT - ON THE KINGS' DUNE\n\nIf you have come this far you have the seal, and the gear, and you are cleverer than the man in the grey coat. Good.\n\nGrey's people are camped in the embalmers' cave at the water's edge. They have been trying to open the embalmers' chest for three days with a crowbar. They will not. The key was in the sunken tomb front by the dunes, under the third block, where the priests left it for their own people. I found it the first week.\n\nI am leaving it here in the box, out of their reach. The chest holds the kings' tokens - you will need tokens where you are going. Take them before Grey thinks to look up. - I. K.
+note greynote Silas Grey's note | S. GREY - TO THE BOSS, BY THE NEXT LAUNCH\n\nThe tomb is open. Not by us: by someone with the seal, who walked in, took the gear and walked out of a hole in the sand behind it while my men were asleep.\n\nThe embalmers' chest will not open. Lopez says there is a key. Lopez says a lot of things.\n\nThe walls inside speak of a tower in the sky - a mast on a stack of rock - and a hollow tooth, and a giant. Three gears. If the professor has one, we need not find all three ourselves. We need only find her at the end, with the other two in her bag.\n\nSend more fuel. And a better crowbar.
+note ankhu Scribe Ankhu's tablet | (A clay tablet, its marks pressed deep. Kett's pencil translation is tucked under it.)\n\nI, Ankhu, scribe of the harbour, write this as the water rises in the shrine.\n\nThe kings are laid in the great tomb with the first gear. The second goes to the tower in the sky, the third to the hollow tooth, where the sea itself will guard it.\n\nWhen the seventh tide comes, the three will be carried to the giant in the strait, and the giant will show the way to the heart of fire. Let no one who comes for gold find them. Let one who comes for the sea find them all.
+prop sealplinth obj.name=sealplinth
+prop sealplinth beh.use=Set the tomb seal in the plinth
+prop sealplinth if.use=take|story:seal|1
+prop sealplinth on.use=message||The seal drops into its socket. Deep in the stone something gives - and the tomb slab grinds up into the dark.\nsound||event:/exploring/obstacles/door_breakopen\nhide|tombslab\ngive||story:sealset*1
+prop sealplinth else.use=message||A stone plinth with a round, empty socket, seven waves cut round it. The tomb's seal belongs here.
+prop tombslab obj.name=tombslab
+prop gate obj.name=gate
+prop lever obj.name=lever
+prop lever beh.use=Pull the gate lever
+prop lever on.use=message||The lever drops. Chains rattle in the wall and the gate slab lifts - it will not stay up for long!\nsound||event:/exploring/obstacles/tangaroa/baydoor_slide\nhide|gate\nwait|25\nshow|gate\nsound||event:/exploring/obstacles/temperence/selene/fightchallenge_door_close
+prop hatch obj.name=hatch
+prop hatch beh.use=Climb down the hatch
+prop hatch on.use=message||A low tunnel under the dunes. You crawl a long way - and come up in the sand behind the tomb.\nteleport|tombexit
+
+prop dunes zone.id=dunes
+prop dunes zone.radius=6
+prop dunes zone.message=Sand to the knees - and under it, carved stone. A whole city lies under these dunes.
+prop processional zone.id=processional
+prop processional zone.radius=5
+prop processional zone.message=A processional way between columns, to a tomb door shut by a great slab. Before it stands a plinth with an empty socket.
+prop antezone zone.id=antechamber
+prop antezone zone.radius=3
+prop antezone zone.repeat=never
+prop antezone zone.message=Dark, dry air - and a rustling. The floor is moving. Scarabs!
+prop antezone on.enter=sound||event:/amb/wreck_creaks
+prop scarabs creature.count=8
+prop scarabs creature.size=0.8
+prop scarabs creature.respawn=0
+prop scarabs creature.zone=antechamber
+prop scarabs tint.color=#d4a62a
+prop scarabs tint.amount=0.7
+prop burialzone zone.id=burial_chamber
+prop burialzone zone.radius=3
+prop burialzone zone.message=The burial chamber. Between two blocks of stone the last sea king's sarcophagus stands upright against the wall.
+prop tombexit obj.name=tombexit
+prop tombexit zone.id=tomb_exit
+prop tombexit zone.radius=5
+prop tombexit zone.message=Daylight and sand. Behind you the tomb; ahead, far off, a thin mast on a sea stack.
+prop tombdark obj.name=tombdark
+prop tombdark atmo.fog=#1c150d
+prop tombdark atmo.fogAmount=0.55
+prop tombdark atmo.light=#5a4428
+prop tombdark atmo.lightAmount=0.6
+prop tombdark atmo.particles=mist
+prop tombdark zone.radius=9
+prop tombsound obj.name=tombsound
+prop tombsound sound.event=event:/amb/wreck_creaks
+prop tombsound sound.volume=0.5
+prop tombsound zone.radius=9
+
+quest title=The Tomb of the Sea Kings
+quest intro=Dunes over a city of the dead. Kett dug here - make for the tall obelisk and go up into the dunes.
+step reach|dunes|1|Make for the tall obelisk and go up into the dunes
+step read|Kett's dig notes|1|Read Kett's dig notes at her camp
+step collect|story:seal|1|Dig up the tomb seal a few paces from the obelisk, tomb side (metal detector, then shovel)
+step reach|processional|1|Walk the processional way to the tomb
+step collect|story:sealset|1|Set the seal in the plinth before the tomb
+step reach|antechamber|1|Go into the antechamber
+step kill|Roach|8|Fight off the scarabs
+step read|Wall of the Flood|1|Read the Wall of the Flood
+step read|Wall of the Engine|1|Read the Wall of the Engine
+step read|Wall of the Strait|1|Read the Wall of the Strait
+step reach|burial_chamber|1|Pull the gate lever and get into the burial chamber before the gate drops
+step open|Sarcophagus|1|Open the sarcophagus
+step collect|story:gear1|1|Take the Gear of the First Tide
+step reach|tomb_exit|1|Get out through the hatch
+step reach|kingfoot|1|Find the path up the Kings' Dune, the big dune with Kett's survey mast
+step reach|kingtop|1|Climb the Kings' Dune to Kett's survey mast
+step read|Kett's letter from the dune|1|Read Kett's letter on the dune top
+step collect|story:tombkey|1|Climb the mast and take the embalmers' key from Kett's box
+step reach|embalmcave|1|Find the embalmers' cave at the water's edge, where the Syndicate camps
+step open|Embalmers' chest|1|Open the embalmers' chest with the key
+step read|Silas Grey's note|1|Read Silas Grey's note in the cave
+quest done=The Gear of the First Tide. The walls named the next one: a tower in the sky - a mast on a sea stack, 900 on the Receiver.
+quest reward=TradeToken*8;CopperIngot*4;Rope*4
+
+# (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
+#     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
+#     as on Caisson Yard; a pit or a dive shaft keeps its depth)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+save Sandsunk Necropolis

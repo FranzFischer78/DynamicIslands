@@ -1,0 +1,604 @@
+# The Listening Mirrors - the finale of the library's plan The Lullaby Frequency (SL1, horror)
+# A grey quarry island: terraces of cut rock up from the south landing, a rim at 10 m round a flooded pit (9 m of water),
+# a road cut down into the pit from the south (closed by a sluice grate), a spoil heap in the north (the quarry's top).
+# On the rim five huge "listening mirrors": Raft's antenna dish, scaled up, on concrete plinths, turned out to sea. Quarry
+# plant: Varuna's crane by the pit, a forklift, a crane cab on a pillar tower. The Choir's chapel on the east rim (grey
+# walls, wooden roof on its corner pillars), its bell outside, Sister Wren in a cage. Four areas, 31 steps, quest "The
+# Last Frequency": the rim (mirror 1's receiver, the control hut's keypad, the fuse), the Choir chapel (the sermon, six
+# black dogs, Wren, the reliquary, the bell), the crane (the hook, the cab, the claw lifts the sluice grate, the lure),
+# the pit (the tooth on the altar wakes the Lantern-Mother - an angler x3 with a boss phase; the last hymn on the pit
+# floor; mirror 1 silences the song; the Choir's treasury, Pim's drawing; the quarry's top).
+#
+# Built by the recipe player (CIRecipe the_listening_mirrors) through the editor's own operations. Points: landing
+# 0 -62 (1.5 m), terraces 0 -54 (4 m) and 0 -46 (7 m), the rim 10 m round 0 4 (r 34); the pit round 0 16 (r 10, floor
+# -9); the road down x 0 from z -14 (10 m) to z 10 (-2 m); mirrors M1 -26 -4, M2 -27 14, M3 -14 32, M4 14 32, M5 27 14;
+# the control hut -16..-11.5 x -22..-17.5; the chapel 16..23.5 x -12..-6; the crane cab tower 20..24.5 x 2..5.
+# RESIZE + DEEP 10-25 (deep pass, The Lullaby Frequency): Radius 72 -> 108, the biggest island of the plan; the quarry
+# stays in the middle, and a barge cut runs from the landing out to the sea (x 0, z -67..-112). New: Watcher's Fell in
+# the west (a 38 m climb to the Choir's signal mast; the Listener sent the reliquary's key up there with his watcher, so
+# the reliquary only opens once you have climbed for it), the quarry's pump house drowned in a deep hole off the east
+# shore (an air pocket; the pump keeper's note), the powder cave in the north, a crashed plane in the south-west, two
+# buried treasures. Quest 31 -> 37 steps. Voices: watcher Abel Strand, pump keeper Dora Haig, blaster Owen Tarr.
+include lib_sea
+include lib_features
+include lib_sl1
+include lib_areas
+include lib_highwater
+include lib_caves
+new
+# (nature: a bare grey quarry - trees 0.1, rocks 0.5)
+gen Trees=0.1 Bushes=0.12 Rocks=0.5 Harvest=0.1 BeachThings=0.3
+gen Seed=1209 Radius=108 Height=13 Roughness=0.3 Peaks=1 Shape=0 Style=0 PeakShape=0.2 Cliffs=0.5 BeachWidth=0.4
+gen Water=0.5 SeaRocks=0.45 SeaFinds=0.4 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+
+# --- Terrain: the rim, the terraces up from the landing, the flooded pit, the road down into it, the spoil heap -----
+brush flatten at 0 4 r=34 s=20 frames=160 h=10
+brush flatten at 0 -46 r=6 s=20 frames=60 h=7
+brush flatten at 0 -54 r=6 s=20 frames=60 h=4
+brush flatten at 0 -62 r=6 s=20 frames=60 h=1.5
+brush smooth from 0 -64 to 0 -32 r=4 s=6 frames=30
+brush flatten at 0 16 r=10 s=20 frames=160 h=-9
+for k 0 12
+brush flatten at 0 {-14+2*$k} r=2.6 s=20 frames=30 h={10-$k}
+next
+brush smooth from 0 -16 to 0 10 r=3 s=6 frames=30
+brush flatten at 0 46 r=5 s=20 frames=60 h=15
+brush smooth from 0 36 to 0 46 r=4 s=6 frames=30
+# (pad: the control hut on the rim; the altar stands on the road down, at its side)
+brush flatten from -15.5 -21.5 to -12 -18 r=3.5 s=20 frames=80 h=10
+# (and a level pad at 10 m under each mirror's plinth: the rim's edge fell away under them and the plinth legs hung)
+brush flatten at -26 -4 r=3.5 s=20 frames=60 h=10
+brush flatten at -27 14 r=3.5 s=20 frames=60 h=10
+brush flatten at -14 32 r=3.5 s=20 frames=60 h=10
+brush flatten at 14 32 r=3.5 s=20 frames=60 h=10
+brush flatten at 27 14 r=3.5 s=20 frames=60 h=10
+# --- DEEP 10-25 terrain: the barge cut from the landing to the sea, Watcher's Fell (west, summit 38 m, base r 26) and
+# its path, the pump house's hole (east, -14 m); the cave's and the plane's pads come with their macros
+brush flatten from 0 -67 to 0 -112 r=8 s=20 frames=500 h=-3
+brush smooth from 0 -60 to 0 -72 r=6 s=6 frames=30
+call hw_mount x=-66 z=24 b=26 h=38
+call hw_trail x=-66 z=24 b=26 h=38 a0=109.98 turn=300 n=40 h0=9
+brush flatten at -66 24 r=9 s=20 frames=400 h=38
+call hw_basin x=76 z=-30 r=14 h=-14
+# (reach audit 10-29 (d): the basin's north rim at 81 -17 rose 3.9 m in 3 m - the walker could not climb it: two steps)
+# (REACH 10-29 (e): the walker still met 2.3 m out of the water at 79.3 -18.6 - lower steps, built up fully)
+brush flatten at 80.2 -18.4 r=1.4 s=20 frames=200 h=0.6
+brush flatten at 80.8 -17.9 r=1.4 s=20 frames=200 h=1.25
+brush flatten at 81.3 -17.4 r=1.6 s=20 frames=200 h=1.9
+brush flatten at 81.8 -16.6 r=1.6 s=20 frames=200 h=2.6
+brush flatten at 82.3 -15.8 r=1.6 s=20 frames=200 h=3.2
+# (agent Q 10-30, REACH: the steps start 0.5 m over the water at 81.2 -22.4 and the hole is 14 m deep below them - a
+# swimmer at the surface has no floor to step up from (the pump house, its chest and Dora's note: no way back out);
+# three steps under the water, down into the hole)
+brush flatten at 80.8 -23.2 r=1.4 s=20 frames=200 h=-0.2
+brush flatten at 80.2 -24.0 r=1.4 s=20 frames=200 h=-0.8
+brush flatten at 79.7 -24.8 r=1.4 s=20 frames=200 h=-1.3
+clear from 80.8 -23.2 to 79.7 -24.8 r=2.4 body
+# (T 11-01, REACH: out of the water the walk met a shelf 1 m up at 85-89 -21..-25 with a 3-4 m bank above it on its
+# north and east sides - stuck on every way out of the pump house: a stair up the bank, 0.5 m a step, to the land at 92.5)
+# (w10fix3 11-13, REACH: a 2x2 m pocket 8.5 m deep at 84 -22.4 between the underwater steps and this stair - a
+# swimmer in it could not climb out: filled, two steps from just under the water up to the stair)
+brush flatten at 83.2 -22.9 r=1.6 s=20 frames=200 h=0.1
+brush flatten at 84.5 -22.6 r=1.6 s=20 frames=200 h=0.7
+brush flatten at 85.5 -22.5 r=1.8 s=20 frames=200 h=1.4
+brush flatten at 86.5 -22.5 r=1.8 s=20 frames=200 h=1.9
+brush flatten at 87.5 -22.5 r=1.8 s=20 frames=200 h=2.4
+brush flatten at 88.5 -22.5 r=1.8 s=20 frames=200 h=2.9
+brush flatten at 89.5 -22.5 r=1.8 s=20 frames=200 h=3.4
+brush flatten at 90.5 -22.5 r=1.8 s=20 frames=200 h=3.9
+brush flatten at 91.5 -22.5 r=1.8 s=20 frames=200 h=4.4
+brush flatten at 92.5 -22.5 r=1.8 s=20 frames=200 h=4.8
+clear from 85.5 -22.5 to 92.5 -22.5 r=2.4 body
+# (w10fix3 11-14 r16, REACH: from the shelf the walk out went east at 91.4 -27.1 and met the bank 0.9 -> 4.7 m in 1 m:
+# a second stair cut up into it there, 0.5 m a step)
+for k 0 6
+brush flatten at {92+0.9*$k} -27 r=1.6 s=20 frames=200 h={1.4+0.5*$k}
+next
+clear from 92 -27 to 97.4 -27 r=2.2 body
+# (T 11-01, REACH: the road met the pit with a 3 m drop at the altar (4.4 m at 0 2, 1.5 m at 0 4) and nothing
+# reached the water - the pit floor and the last hymn unreachable: a stair down from the altar into the water, 0.5 m a step)
+# (w10fix3 11-13, REACH: those strokes 1 m apart on ground rows 1.95 m apart left 8.2 m at 0 0 over 3.5 m at 0 2 - in
+# by a drop, no way back up (the pit a trap); a smooth over it made one 10 m slope too steep to stand. Now one ramp cut
+# down from the rim, 0.5 m a metre, a stroke every 0.5 m high to low (each row ends at the last stroke over it):
+# 8.6 at 0 -9 to -0.4 at 0 9, in the water, the altar at its side halfway)
+# (w10fix3 11-14, REACH: cut on one line the ramp was a trench one ground point wide - its sides tilted every point
+# under the feet (n 0.2-0.5, no standing from 0 -7 to 0 4): now three lines side by side, x -1.95, 0 and 1.95)
+# (w10fix3 11-14 r16, REACH: the ramp ended at -0.4 over a 9 m drop - a swimmer had no floor under him to step up
+# from (a lip; the whole pit a trap): on down into the water to -2.4 at 0 13, a slope to swim up onto)
+for k 0 44
+brush flatten at -1.95 {-9+0.5*$k} r=1.8 s=20 frames=200 h={8.6-0.25*$k}
+brush flatten at 0 {-9+0.5*$k} r=1.8 s=20 frames=200 h={8.6-0.25*$k}
+brush flatten at 1.95 {-9+0.5*$k} r=1.8 s=20 frames=200 h={8.6-0.25*$k}
+next
+clear from 0 -9 to 0 9 r=4 body
+origin
+# (port-1101 11-24: fixes-1101 12c49179 cut its own pit-foot and pump-bank ramps here, in the objects' frame; this
+# branch's w10fix3 ramp into the water and the pump basin's pocket fill and second stair above fix the same traps, and
+# the two would cross (its ramp raised 92 -26.5 to 3.6 over the second stair at 1.4) - left out)
+clear at 0 4 r=35
+clear from 0 -66 to 0 -32 r=5
+clear from 0 -66 to 0 -112 r=9
+clear at 0 46 r=6
+call ar_cave x=30 z=74 h=6 yaw=180 al=powderrock chest=powderchest
+call ar_plane x=-50 z=-62 h=4 yaw=40 al=greyplane crate=greycrate
+
+# --- Area A, the rim: five listening mirrors, the foreman's board, the generator, the control hut --------------------
+# mirror: a concrete plinth (four grey pillars and a 3 m plate on them) on the rim, a dish 6 m across sat on it and
+# turned out to sea (away from the island's middle 0 4)
+macro mirror x=0 z=0 alias=- yaw=0
+place Block_Pillar_Tier3 - at {$x-1.2} {$z-1.2} h=10
+place Block_Pillar_Tier3 - at {$x+1.2} {$z-1.2} h=10
+place Block_Pillar_Tier3 - at {$x-1.2} {$z+1.2} h=10
+place Block_Pillar_Tier3 - at {$x+1.2} {$z+1.2} h=10
+place Block_Floor_Tier3 - at $x $z h=12.42 sx=2 sz=2
+# (the dish on a short thick mast on the plate: Balboa's dish ends in one stub at the bottom of its frame, 1.75 m in
+# front of its pivot at this size, that slides into its pole - sat on the plate on that stub tip it looked to float, 2026-10-19)
+push at $x $z h=12.5 yaw=$yaw
+place Block_Pillar_Tier3 - at 0 1.75 y=0 sx=4 sz=4
+place Antenna_dish $alias at 0 0 y=5.27 scale=7
+pop
+end
+call mirror x=-26 z=-4 yaw=-107.1 alias=mirror1
+call mirror x=-27 z=14 yaw=-69.7
+call mirror x=-14 z=32 yaw=-26.6
+call mirror x=14 z=32 yaw=26.6
+call mirror x=27 z=14 yaw=69.7
+
+place Zone_Trigger rim_landing at 0 -62 ground y=1
+place Note_Board foremanboard at 3.2 -60 ground sit yaw=200
+place Note_Sign mirror1log at -23 -6.6 ground sit yaw=250
+place Placeable_Radio mirror1rx at -23.4 -4 ground sit yaw=270
+place Placeable_Radio mirror1rx2 at -23.4 -4 ground sit yaw=270
+place Note_Sign mirror2log at -24 11.4 ground sit yaw=290
+place Generator generator at -21 -12 ground yaw=90
+
+push at -16 -22 h=10
+call shed w=3 d=3 door=1
+place Block_Wall_Tier3 hutdoor at 2.25 0 y=0.2
+place RT_PowerBox hutkeypad at 3.6 -0.2 y=1.3 yaw=180
+place "Table Office" - at 2.25 3.5 y=0.2 sit yaw=0
+place Placeable_Brick_Wet fuse at 2.25 3.5 y=1.2 sit drop scale=0.5
+pop
+store mirrorstore at -6 -25 ground
+place VP_Forklift - at 8 -24 ground sit yaw=60
+
+# --- Area B, the Choir chapel on the east rim: the sermon, the reliquary, the cage key; the bell outside; Wren's cage --
+push at 16 -12 h=10
+call shed w=5 d=4 door=2
+place "Table Office" lectern at 3.75 5 y=0.2 sit yaw=0
+place Note_Book listenersermon at 3.75 5 y=1.2 sit drop yaw=180
+place Loot_Chest reliquary at 6.5 4.8 y=0.2 sit yaw=180
+place Placeable_Lantern_Metal cagekey at 1 4.8 y=0.2 sit
+place Zone_Trigger chapel at 3.75 1.5 y=1.5
+place Zone_Atmosphere chapeldark at 3.75 3 y=1.5
+place Zone_Trigger chapelcam at 3.75 -3 y=3
+pop
+place Zone_Trigger pitlook at 0 16 h=-2
+place Block_Pillar_Wood - at 25.5 -10 ground sy=1.4
+place TangaroaBucket chapelbell at 25.5 -10 ground y=3.95 rot=180,0,0 scale=1.4
+place Survivor_Cage wrencage at 11 -10 ground yaw=90
+place Loot_Chest wrenbundle at 11.4 -13.2 ground sit yaw=0
+place Note_Paper wrenwarning at 13.2 -7 ground sit drop yaw=30
+place Creature_Hyena choirdogs at 22 -20 ground y=0.5
+# (fxT 11-02, REACH: at half size the chimney's body still fills 13 x 12 m (x 17..31, z -24.5..-12.5), its north edge
+# 2.5 m from the bell - the walk in to the chapel from the east squeezed between them and the walker went through the
+# chimney's edge: 4 m south, the way past the bell 6 m wide)
+place TP_SeleneReactorChimney - at 28 -20 ground sit scale=0.5
+
+# --- Area C, the crane: Varuna's crane by the pit, its lever and hook; the cab on a pillar tower, its ladder ----------
+place VP_ApexCrane crane at 18 22 ground yaw=270
+place Zone_Trigger crane_base at 15 17 ground y=1
+place UT_JumpPuzzle_LiftMechanism_Lever cranelever at 13.6 14 ground sit yaw=90
+place UT_HookRoom_Weight02 hookup at 16.5 12.5 ground sit
+place UT_HookRoom_Weight02 hookdown at 2.4 -10.5 ground sit yaw=40
+push at 20 2 h=10
+place Block_Pillar_Tier3 - at 0 0 y=0
+place Block_Pillar_Tier3 - at 0 0 y=2.55
+place Block_Pillar_Tier3 - at 4.5 0 y=0
+place Block_Pillar_Tier3 - at 4.5 0 y=2.55
+place Block_Pillar_Tier3 - at 0 3 y=0
+place Block_Pillar_Tier3 - at 0 3 y=2.55
+place Block_Pillar_Tier3 - at 4.5 3 y=0
+place Block_Pillar_Tier3 - at 4.5 3 y=2.55
+call shed w=3 d=2 door=1 y=5.04
+# (T 11-01, REACH: the ladder's top stood 1.8 m over the cab's floor - no floor to step off onto, the cab and its note
+# unreachable: 1.2 m lower, its foot in the ground, its top 0.5 m over the floor)
+# (w10fix3 11-14 i16, REACH trace: its top stood 0.7 m over the floor (15.59 vs 14.9) - a short wall at the floor's edge:
+# going down, the player took hold on the floor, stopped against its rails and could not leave the floor. Its top
+# now flush with the floor, 0.6 m lower)
+place LandmarkLadder_6m cabladder at 2.25 -0.4 y=-1.8 sit yaw=0
+place Note_Paper operatornote at 0.9 2.3 y=5.1 sit drop yaw=80
+# (T 11-01, REACH: the cab had no spot to stand in - the claw panel at 1.5x filled it: full size, in the corner)
+place TP_LaserControlPanel_lever claw at 3.8 2.5 y=5.04 sit drop yaw=270
+place Zone_Trigger crane_cab at 2.25 1.5 y=6
+pop
+
+# --- Area D, the pit: the sluice grate across the road, the lure under it, the altar at the water's edge, the boss, the
+# air pocket on the pit floor, the last hymn; the treasury and Pim's drawing at mirror 1; the quarry's top --------------
+place Block_Wall_Tier3 sluicegate at -0.75 -12 ground
+place Block_Wall_Tier3 sluicegate at 0.75 -12 ground
+place Placeable_Lantern_Metal lure at 0.4 -10.4 ground sit
+place Zone_Trigger pit_edge at 0 2 ground y=1
+# (fxT 11-01, REACH: the stair down is two points wide (x 0.3 and 2.2, steep walls past them); the altar at 0.7 and its
+# candle at 1.6 stood across both - the audit found no way up past them. The altar at the west wall, the candle on it)
+place Placeable_Brick_Wet pitaltar at 0.2 2 ground y=0.15 sit scale=2.5
+place Candle_02 - at 0.2 2 ground y=0.9 sit drop
+place Zone_Trigger bosszone at 0 2 ground y=1
+place Creature_AnglerFish lanternmother at 0 16 h=-4
+place Zone_Atmosphere redlight at 0 16 h=2
+place Zone_Sound lullabyzone at 0 16 h=3
+place Zone_Trigger pit_floor at 0 16 h=-7.5
+place Note_Paper lasthymn at 1.2 16.6 ground sit drop yaw=140
+place Loot_Chest treasury at -23 -0.6 ground sit yaw=270
+place Note_Paper pimdrawing at -22.4 -2.4 ground sit drop yaw=260
+place Zone_Trigger quarry_top at 0 46 ground y=1
+place Zone_Trigger topcam at 0 44 ground y=4
+place Zone_Trigger sealook at 0 150 y=0
+
+# --- Two tight reefs in the quarry's inflow (east), things to gather ---------------------------------------------
+call shallows x=46 z=24 r=4 deep=3 n=1 seed=1291
+call shallows x=50 z=12 r=4 deep=3 n=1 seed=1292
+scatter "Pickup_Landmark_PineappleLandmark" 2 at 0 -40 r=20 seed=1293 free=5
+call dirt x=-30 z=-30 r=6 n=1 seed=1294
+call shallows r=116 deep=5 n=3 seed=30708
+call hw_reef x=62 z=-44 r=3 seed=30701
+call hw_reef x=82 z=-12 r=3 seed=30702
+
+# --- DEEP 10-25: Watcher's Fell - its foot and top as zones, the signal mast on top (the reliquary's key in its box) ----
+call hw_zone x=-40.63 z=14.77 al=hillfootz id=hillfoot r=5 msg="Watcher's Fell. A path of cut steps climbs it to a mast with a dish on the top, turned not to the sea but down at the quarry."
+call hw_zone x=-66 z=24 al=hilltopz id=hilltop r=8 h=1 msg="The top of Watcher's Fell. From here you can see all five mirrors on the rim - and that each one is turned a little further round than the last, as if they were following something."
+call hw_mast x=-66 z=24 h0=38 lv=3 a=signalmast chest=fellchest top=Antenna_dish
+place Note_Paper abelnote at -62.5 22 h=38.1 drop yaw=200
+loot fellchest story:relickey*1;Battery*1;Rope*2;CopperIngot*1
+note fellchest Signal mast box | The watcher's box on the mast's deck: a battery, rope, copper wire - and a black iron key, its bow cast as a bell: the reliquary's.
+prop fellchest loot.refill=0
+place Zone_Sound fellhum at -66 24 h=40
+prop fellhum sound.event=event:/raft/radar/radar_humm
+prop fellhum sound.volume=0.45
+prop fellhum zone.radius=14
+scatter Bush 4 at -66 24 r=26 seed=30703 free=1
+scatter Bush2 3 at -66 24 r=26 seed=30704 free=1
+scatter "Pickup_Landmark_Rock 1" 3 at -66 24 r=26 seed=30705 free=2
+place Creature_Goat hillgoats at -37.63 17.77 ground
+prop hillgoats creature.count=2
+# --- The pump house (east), drowned in a hole 14 m down, an air pocket: Dora's note, the back room's chest ------------
+# (fxT 11-01, REACH: the pump chest - the audit's way in came down through the front room's roof and stuck on it: the back tile over the chest left open, as on Old Mine Islet)
+call hw_sunkhouse x=76 z=-30 h=-14 yaw=0 a=pumphouse chest=pumpchest air=pumpair bub=pumpbub dal=pumpdoor rn=2
+call hw_zone x=76 z=-30 al=pumpzone id=pumphouse r=7 h=1 msg="The quarry's pump house, 14 m down. Its pumps kept the pit dry for forty years. Their valves are all open. Its front room still holds air."
+# (fin 11-28 lm, CIReach: "Pump keeper Dora Haig's note at 76.6 -32.2 ... in the way: block collider (Obstruction) 0.4 m out" -
+#     in the front room's corner by its front wall the walk ended at the door with the wall between. 1 m further in, in front
+#     of the gap to the back room, inside the air zone - where Dredgers Bank and the Colossus lay theirs in this house)
+place Note_Paper doranote at 76.6 -31.2 h=-13.7 drop yaw=20
+loot pumpchest TitaniumIngot*1;Bolt*4;MetalIngot*2;Rope*2
+prop pumpchest loot.refill=0
+note pumpchest Pump house chest | The pump keeper's chest: spare bolts, rope, two iron ingots and a bar of titanium for the pump shafts.
+place Creature_PufferFish pumppuffers at 70 -22 h=-9
+prop pumppuffers creature.count=2
+# --- The powder cave (north): a secret ----------------------------------------------------------------------------------
+call hw_zone x=30 z=69 al=cavez id=powdercave r=4 msg="The quarry's powder cave. Empty crates stencilled DANGER - EXPLOSIVES, every one of them prised open and emptied."
+# (T 11-01, REACH: at 28.5 68.5 the note lay in the cave's rock - no spot to read it from: by the powder chest now)
+place Note_Paper owennote at 31.2 68.2 h=6.45 drop yaw=180
+loot powderchest Scrap*3;Rope*2;Battery*1;MetalOre*2
+prop powderchest loot.refill=0
+note powderchest Powder box | The blaster's box: fuse cord, scrap, a battery and ore from the cave's back wall.
+call treasure x=37 z=64 r=14 n=1 seed=30706 kind=0
+prop treasure30706 treasure.loot=TitaniumOre*2;Scrap*2;Bolt*2
+# --- The crashed plane (south-west): a secret ---------------------------------------------------------------------------
+loot greycrate Plastic*3;Glass*2;CopperIngot*1;Rope*2
+prop greycrate loot.refill=0
+note greycrate Plane's crate | A survey plane, down in the scrub. Its crate: plastic, glass, rope, a copper ingot - and a photograph from the air of the quarry, the five mirrors on its rim, and in the pit a pale shape bigger than the pit.
+call treasure x=-44 z=-54 r=14 n=1 seed=30707 kind=0
+prop treasure30707 treasure.loot=MetalOre*3;CopperOre*2;Hinge*1
+
+# --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+info title=The Listening Mirrors
+info author=Custom Islands
+info description=A grey quarry island, the biggest of the plan, with five giant listening mirrors on its rim and a flooded pit where something sings; Watcher's Fell above it with the Choir's signal mast, a pump house drowned off the shore, a powder cave, a crashed plane. The finale of The Lullaby Frequency.
+island on.arrive=message||Five great grey dishes on a quarry's rim, all turned to the sea. The Receiver in your pack hums the same note they do.
+
+story power|Generator running|Battery|The quarry generator is running: power for mirror 1.
+story hum|Mirror 1 listened|Note_Paper|Mirror 1's receiver, on: the hum of the whole sea, and under it the lullaby.
+story hutopen|Control hut open|Note_Paper|You opened the mirror control hut with the dish bearings.
+story fuse|Mirror fuse|Battery|A heavy ceramic fuse from the mirror control hut. The crane's claw takes the same kind.
+story cagekey|Choir cage key|Placeable_Lantern_Metal|An iron key from the Choir's chapel.
+story relickey|Reliquary key|Placeable_Lantern_Metal|A black iron key, its bow cast as a bell, from the signal mast on Watcher's Fell.
+story bellrope|Choir bell rope|Rope|The bell rope from the Choir's reliquary, knotted thirteen times.
+story bellrung|The Choir's bell rung|Note_Paper|You rang the Choir's bell. Out on the rim, mirror 1 turned a hand's width.
+story hookmoved|Crane hook lowered|Bolt|The crane lever lowered the hook onto the sluice grate.
+story sluiceup|Sluice grate lifted|Bolt|The claw lifted the sluice grate off the road into the pit.
+story lure|Lantern-Mother's lure|Placeable_Lantern_Metal|A light on a stalk of gristle, cold and still glowing. Hers.
+story toothset|Tooth on the altar|Note_Paper|You laid the Lantern-Mother's tooth on the pit's altar.
+story silence|The song stopped|Note_Paper|Mirror 1 sent the song back. The lullaby stopped.
+
+note foremanboard Quarry Foreman's board | GREYSTONE QUARRY - FOREMAN'S BOARD\n\nMirrors 1-5: listening trials. Keep the pit gate shut.\nGenerator by mirror 1 - start it before you put the phones on.\nMirror control hut: code is in mirror 2's log.\nCrane: claw fuse is in the hut.\n\n(Chalked under it in a different hand: SHE HEARS THEM LISTENING)
+note mirror1log Mirror 1 log | MIRROR 1 - LISTENING LOG\n\nNight 1: sea noise.\nNight 4: a hum under the sea noise, 3:12 a.m.\nNight 9: the hum is a tune. Everyone on shift knows it. Nobody learned it.\nNight 12: the Choir came to the gate and asked to listen. We let them.
+note mirror2log Mirror 2 log | MIRROR 2 - DISH BEARINGS, LAST NIGHT\n\nMirror 2: 4\nMirror 3: 3\nMirror 4: 1\nMirror 5: 2\n\n(The control hut's code is the bearings, in order. Change it.)
+note listenersermon The Listener's sermon | THE LISTENER'S SERMON\n\nShe was a mother before she was a light.\nShe lost her children to the shore, so she sings them home.\nEvery child who hears her sleeps. Every sleeper stays.\nWe built the mirrors to hear her better.\nNow we cannot hear anything else.
+note abelnote Watcher Abel Strand's log | THE SIGNAL MAST - A. STRAND, WATCHER\n\nThe Listener has me keep the dish on the pit, not the sea. Every night I write down which way the five mirrors face. Every night each one has turned a little further.\n\nNobody turns them. I have sat up here till dawn with the glass on them.\n\nTonight they all face the pit. Tonight, the Listener says, she comes up to see herself in them, and the whole sea hears her at once.\n\nHe gave me the reliquary key to keep, because I am the only one of the Choir who cannot sing. He said: if it goes wrong, give it to whoever comes up the Fell. The bell will call her down again.\n\nThe dish is humming. I am not going down.
+note doranote Pump keeper Dora Haig's note | (Pencil on the pump log, dry in the air pocket)\n\nForty years these pumps kept the pit dry. Last month the Listener paid me to stop them.\n\nI would not. So at night the Choir came and opened the valves, all of them, and the sea came back into the pit, and they stood round the rim and sang it in.\n\nThe pump house went under with me inside. I have the air under the roof. Through the window I can see the pit filling, and the dishes on the rim lit up like lamps, and down in the water something pale that will not fit in the pit, turning over in its sleep.\n\nIt is humming the tune my mother hummed me.
+note owennote Blaster Owen Tarr's note | O. TARR, BLASTER - THE POWDER CAVE\n\nThe Listener came for the powder in the spring. Every stick. I asked him what he wanted to blow up and he said: nothing, it is for opening.\n\nThey laid it in the pit floor in a ring, round something they had dug down to. I wired it. I did not ask.\n\nWhen it went, the pit floor opened onto water, and the water was warm, and the whole quarry hummed like a struck bell.\n\nThe Choir cheered. I did not. I have been a blaster thirty years, and I know the sound of rock that has been hollow from the start.
+note reliquary Reliquary | The Choir's reliquary: a bell rope knotted thirteen times, candles, and a hymn book with every page blank.
+loot reliquary story:bellrope*1;Placeable_GlassCandle*2;Cooked_Mackerel*2
+prop reliquary loot.refill=0
+prop reliquary if.open=quest|19\nhas|story:relickey|1
+prop reliquary else.open=message||The reliquary is locked. Wren says its key went up Watcher's Fell with Abel, the Choir's watcher.
+note wrenbundle Wren's bundle | Sister Wren's bundle: bandages, water, and a whistle she says the dogs hate.
+loot wrenbundle HealingSalve*3;Canteen_Water*2;Arrow_Metal*6
+prop wrenbundle loot.refill=0
+prop wrenbundle if.open=signal|wrenfree
+prop wrenbundle else.open=message||Wren's bundle is in the cage with her. The key first.
+note wrenwarning Wren's warning | Sister Wren, out of the cage, holding your arm too hard:\n\n"Don't let her see your light. She takes the lights - that's the lure, she wears them. Put her tooth on the altar and she'll come for it. When she's gone, turn mirror 1 on her song. Send it back."\n\n"And the bell rope's in the reliquary. The Listener locked it and sent the key up Watcher's Fell with Abel, his watcher. Abel went up to listen. He never came down."
+note operatornote Crane operator's note | Hook's down on the sluice grate. Claw's dead till someone brings a fuse from the hut.\n\nSomething took the light off my cab. Left a light of its own on the road down. I'm not going to get it.
+note lasthymn The last hymn | THE LAST HYMN\n\n(scratched on a slate, on the bottom of the pit)\n\nHush now, the mirrors are listening.\nHush now, the sea is asleep.\nSend back the song that she gave you,\nand she will have nothing to keep.
+note treasury Choir treasury | The Choir's treasury: everything the drowned towns gave them - ingots, tokens, a little gilded trophy of a dish.
+loot treasury TitaniumIngot*4;TradeToken*10;MetalIngot*4;CopperIngot*4
+prop treasury loot.refill=0
+prop treasury obj.name=treasury
+# (w10fix3 11-14, REACH: a hidden chest is not on the island at the start, so the step to open it could not be checked -
+# now it stands there from the start, locked until mirror 1 has silenced the song)
+prop treasury if.open=has|story:silence|1
+prop treasury else.open=message||The Choir's treasury is shut fast. While the song still plays, the lid will not give.
+prop treasury on.open=show|pimdrawing
+note pimdrawing Pim's drawing | A child's drawing in wax crayon: a raft, a big yellow sun, and a lady made of light, waving goodbye.\n\nOn the back, in big letters: I CAN SLEEP NOW. - PIM
+prop pimdrawing obj.name=pimdrawing
+prop pimdrawing beh.hidden=1
+
+prop rim_landing zone.id=rim_landing
+prop rim_landing zone.radius=5
+prop rim_landing zone.message=A landing at the foot of the quarry's terraces. Up there the dishes are listening.
+
+prop generator obj.name=generator
+prop generator beh.use=Start the quarry generator
+prop generator if.use=!signal|power
+prop generator on.use=signal||power\ngive||story:power*1\nsound||event:/raft/radar/lever\nmessage||The generator coughs and catches. A cable runs from it to mirror 1's receiver.
+prop generator else.use=message||The generator is already running.
+prop mirror1rx obj.name=mirror1rx
+prop mirror1rx beh.use=Put on mirror 1's headphones
+prop mirror1rx if.use=signal|power
+prop mirror1rx on.use=give||story:hum*1\nplaysound||event:/exploring/radar/radar_humm|0.8|once|near\nmessage||A hum the size of the sea. And under it, slow, patient - the lullaby. It knows you are listening.
+prop mirror1rx else.use=message||The receiver is dead. The generator first.
+prop mirror1rx2 obj.name=mirror1rx2
+prop mirror1rx2 beh.hidden=1
+prop mirror1rx2 beh.use=Turn mirror 1 on the song and send it back
+prop mirror1rx2 if.use=signal|bell\nsignal|lmdead
+prop mirror1rx2 on.use=stopsound||all\nhide|lullabyzone\nshow|treasury\ngive||story:silence*1\nmessage||The dish groans round. For a moment the song is everywhere, very loud - then it stops. The sea is only the sea.
+prop mirror1rx2 else.use=message||The song is still too strong. The bell, and her - first.
+
+prop hutdoor obj.name=hutdoor
+prop hutkeypad obj.name=hutkeypad
+prop hutkeypad beh.use=Type the control hut's code
+prop hutkeypad lock.code=4312
+prop hutkeypad on.use=sound||event:/exploring/obstacles/keypad/keypad_correct\nhide|hutdoor\ngive||story:hutopen*1\nmessage||The keypad chirps and the hut's door slides aside.
+prop fuse obj.name=fuse
+prop fuse beh.use=Take the fuse
+prop fuse tint.color=#d8d2c4
+prop fuse on.use=hide|\ngive||story:fuse*1\nmessage||A heavy ceramic fuse, stamped CRANE.
+
+prop chapel zone.id=chapel
+prop chapel zone.radius=3.5
+prop chapel zone.repeat=never
+prop chapel zone.message=Inside the Choir's chapel it is darker than it should be. Through the door, far below, the pit's water is lit from under.
+prop chapel on.enter=camera|chapelcam|pitlook|6|40
+# (T 11-01: camera points only - no zone id, so the reach audit no longer counts them as places to walk to)
+prop chapelcam obj.name=chapelcam
+prop chapelcam zone.radius=1
+prop chapelcam zone.id=
+prop pitlook obj.name=pitlook
+prop pitlook zone.radius=1
+prop pitlook zone.id=
+prop chapeldark atmo.fog=#0a0c10
+prop chapeldark atmo.fogAmount=0.6
+prop chapeldark atmo.light=#1c2028
+prop chapeldark atmo.lightAmount=0.8
+prop chapeldark zone.radius=5
+prop choirdogs creature.count=6
+prop choirdogs creature.respawn=0
+prop choirdogs creature.zone=chapel
+prop choirdogs creature.health=2
+prop choirdogs tint.color=#101010
+prop choirdogs tint.amount=0.9
+prop cagekey obj.name=cagekey
+prop cagekey beh.use=Take the iron key
+prop cagekey tint.color=#3a3a3a
+prop cagekey on.use=hide|\ngive||story:cagekey*1\nmessage||An iron key on a nail. The Choir's cage, by the look of it.
+prop wrencage obj.name=wrencage
+prop wrencage survivor.name=Sister Wren
+prop wrencage survivor.id=lullaby_wren
+prop wrencage survivor.key=cagekey
+prop wrencage survivor.signal=wrenfree
+prop wrencage survivor.line=You came up the terraces? Then she has heard you. I'll wait on your raft - I've had enough of quarries.
+prop chapelbell obj.name=chapelbell
+prop chapelbell beh.use=Tie the rope on and ring the Choir's bell
+prop chapelbell if.use=quest|21\ntake|story:bellrope|1
+prop chapelbell on.use=signal||bell\ngive||story:bellrung*1\nhide|mirror1rx\nshow|mirror1rx2\nsound||event:/amb/wreck_creaks\nmessage||The bell rings once, flat and loud. All five mirrors turn a hand's width toward the pit.
+prop chapelbell else.use=message||The bell has no rope. The Choir keeps it in the reliquary.
+
+prop crane_base zone.id=crane_base
+prop crane_base zone.radius=3
+prop crane_base zone.message=Varuna's old crane over the pit. Its hook rests on the rim; a lever stands by its foot.
+prop hookdown obj.name=hookdown
+prop hookdown beh.hidden=1
+prop hookup obj.name=hookup
+prop cranelever obj.name=cranelever
+prop cranelever beh.use=Pull the crane lever
+prop cranelever if.use=!signal|hookmoved
+prop cranelever on.use=signal||hookmoved\nhide|hookup\nshow|hookdown\ngive||story:hookmoved*1\nsound||event:/raft/radar/lever\nmessage||Chains run. The hook swings over and settles on the sluice grate across the road into the pit.
+prop cranelever else.use=message||The hook is already on the sluice grate.
+prop crane_cab zone.id=crane_cab
+prop crane_cab zone.radius=2.5
+prop crane_cab zone.message=The crane cab. The claw lever is dead without a fuse.
+prop claw obj.name=claw
+prop claw beh.use=Fit the fuse and work the claw
+prop claw if.use=quest|26\nsignal|hookmoved\ntake|story:fuse|1
+prop claw on.use=signal||claw\nhide|sluicegate\nhide|hookdown\nshow|hookup\nshow|lure\ngive||story:sluiceup*1\nmessage||The claw bites, the hook lifts - and the sluice grate swings up off the road. Under it, on the stones, something glows.
+prop claw else.use=message||Dead. The hook must be on the grate, and the claw needs a fuse.
+prop sluicegate obj.name=sluicegate
+prop lure obj.name=lure
+prop lure beh.hidden=1
+prop lure beh.use=Pick up the light
+prop lure tint.color=#b8f4ff
+prop lure on.use=hide|\ngive||story:lure*1\nmessage||A light on a stalk, cold as the sea. It is hers. Somewhere below, the singing stops for a breath.
+
+prop pit_edge zone.id=pit_edge
+prop pit_edge zone.radius=3
+prop pit_edge zone.message=The water's edge. A stone altar, and under the water, far down, a light that moves.
+prop pitaltar obj.name=pitaltar
+prop pitaltar beh.use=Lay the Lantern-Mother's tooth on the altar
+prop pitaltar if.use=take|story:tooth|1
+prop pitaltar on.use=show|bosszone\ngive||story:toothset*1\nmessage||The tooth rings on the stone like a bell. The pit's light comes up out of the dark, fast. She has come for it.
+prop pitaltar else.use=message||An altar of cut stone, an empty hollow in it the size of a tooth. Cradle Reef.
+prop bosszone obj.name=bosszone
+prop bosszone beh.hidden=1
+prop bosszone zone.id=lanternmother
+prop bosszone zone.radius=6
+prop bosszone zone.repeat=never
+prop lanternmother creature.count=1
+prop lanternmother creature.respawn=0
+prop lanternmother creature.zone=lanternmother
+prop lanternmother creature.size=3
+prop lanternmother creature.health=12
+prop lanternmother creature.damage=1.5
+prop lanternmother boss.phase=0.5
+prop lanternmother boss.summon=4
+prop lanternmother boss.summonKind=Creature_AnglerFish
+prop lanternmother boss.speed=1.3
+prop lanternmother tint.color=#d9e8ee
+prop lanternmother tint.amount=0.5
+prop lanternmother on.phase=show|redlight\nplaysound||event:/exploring/elevator/elevator_music|1|once|near\nmessage||She sings - loud now, everywhere - and four small lights come up out of the dark to her.
+prop lanternmother on.defeat=signal||lmdead\nhide|redlight\nmessage||The Lantern-Mother sinks into the pit, her light going out. The song goes on without her - in the mirrors.
+prop redlight obj.name=redlight
+prop redlight beh.hidden=1
+prop redlight atmo.fog=#3a0a0a
+prop redlight atmo.fogAmount=0.5
+prop redlight atmo.light=#b03028
+prop redlight atmo.lightAmount=0.6
+prop redlight zone.radius=22
+prop lullabyzone obj.name=lullabyzone
+prop lullabyzone sound.event=event:/exploring/elevator/elevator_music
+prop lullabyzone sound.volume=0.3
+prop lullabyzone zone.radius=30
+prop pit_floor zone.id=pit_floor
+prop pit_floor zone.radius=4
+prop pit_floor zone.repeat=1
+prop pit_floor zone.air=1
+prop pit_floor zone.message=Air, trapped under the pit's overhang. On the bottom, a slate.
+prop quarry_top zone.id=quarry_top
+prop quarry_top zone.radius=4
+prop quarry_top zone.message=The top of the quarry. The sea, all the way round. Silent.
+prop quarry_top on.enter=camera|topcam|sealook|6|40
+# (T 11-01: camera points only - no zone id, so the reach audit no longer counts them as places to walk to)
+prop topcam obj.name=topcam
+prop topcam zone.radius=1
+prop topcam zone.id=
+prop sealook obj.name=sealook
+prop sealook zone.radius=1
+prop sealook zone.id=
+
+quest title=The Last Frequency
+quest intro=The Receiver's last frequency: a quarry, and five mirrors listening to the sea. Make for the five big mirrors and go ashore at the quarry's landing.
+step reach|rim_landing|1|Make for the mirrors and go ashore at the quarry's landing
+step read|Quarry Foreman's board|1|Read the foreman's board
+step read|Mirror 1 log|1|Read mirror 1's log on the rim
+step collect|story:power|1|Start the generator by mirror 1
+step collect|story:hum|1|Listen on mirror 1's receiver
+step read|Mirror 2 log|1|Read mirror 2's log
+step collect|story:hutopen|1|Open the mirror control hut (its code is in the bearings)
+step collect|story:fuse|1|Take the mirror fuse from the control hut
+step reach|chapel|1|Go into the Choir's chapel with the bell, on the quarry rim
+step read|The Listener's sermon|1|Read the Listener's sermon
+step kill|Hyena|6|Fight off the Choir's dogs
+step open|Wren's bundle|1|Free Sister Wren (the chapel's key opens her cage) and open her bundle
+step read|Wren's warning|1|Hear Wren's warning
+step reach|hillfoot|1|Find the path up Watcher's Fell, the hill with the signal mast
+step reach|hilltop|1|Climb Watcher's Fell to the Choir's signal mast
+step read|Watcher Abel Strand's log|1|Read the watcher's log by the mast
+step collect|story:relickey|1|Take the reliquary's key from the box on the signal mast's deck
+step reach|pumphouse|1|Dive to the quarry's drowned pump house in the water by the quarry
+step read|Pump keeper Dora Haig's note|1|Breathe in the pump house's front room and read the pump keeper's note
+step open|Reliquary|1|Open the Choir's reliquary
+step collect|story:bellrope|1|Take the bell rope from the Choir's reliquary
+step collect|story:bellrung|1|Ring the chapel bell
+step reach|crane_base|1|Go to the crane by the pit
+step collect|story:hookmoved|1|Pull the crane lever
+step reach|crane_cab|1|Climb to the crane cab
+step read|Crane operator's note|1|Read the crane operator's note
+step collect|story:sluiceup|1|Fit the fuse and work the claw
+step collect|story:lure|1|Pick up the glowing light on the stones under the grate
+step reach|pit_edge|1|Go down to the pit's edge
+step collect|story:toothset|1|Lay the Lantern-Mother's tooth on the altar
+step kill|Angler fish|1|Defeat the Lantern-Mother
+step reach|pit_floor|1|Dive to the pit's floor
+step read|The last hymn|1|Read the last hymn
+step collect|story:silence|1|Turn mirror 1 on the song
+step open|Choir treasury|1|Open the Choir's treasury
+step read|Pim's drawing|1|Read Pim's drawing
+step reach|quarry_top|1|Climb to the top of the quarry
+quest done=At 3:12 the Receiver is silent. Pim sleeps without humming.
+quest reward=HealingSalve_Good*2;TitaniumIngot*3;TradeToken*12
+
+# Buried treasure (one of the story line's last islands): titanium ore on top of Raft's own treasure loot - the metal detector finds it, the shovel digs it
+call treasure x=0 z=0 r=36 n=1 seed=8824
+prop treasure8824 treasure.loot=TitaniumOre*3
+
+# --- CONTENT 11-12 (w10): the echo caves - a joined system (kit_sys) dug into Watcher's Fell's face beside the steps' foot,
+# two mouths, a side chamber: the quarrymen's test bores, where the mirrors' builders listened for the song in the rock.
+# (r2b: 3 m further out than first set - the slope up to the old mouth was too steep to walk)
+# (11-12: rock painted round both mouths, as at Rootcellar: the dig's rim rock showed as a ragged pale flap on the
+# green slope below each arch; a pad at each mouth's own height, 2.5 m out, takes the dig's front cap so its floor
+# lies flush instead of standing out over the slope;
+# 11-13: pads widened to r=2.8 so the last corners at each arch's foot lie flush too)
+brush flatten from -43 36.6 to -40.8 37.85 r=2.8 s=20 frames=150
+brush flatten from -38 27.94 to -35.8 29.19 r=2.8 s=20 frames=150
+brush rock at -41.7 37.35 r=4.5 s=20 frames=30
+brush rock at -36.7 28.69 r=4.5 s=20 frames=30
+call kit_sys x=-43 z=36.6 yaw=240 side=-1 len=13 bend=3 branch=10 blen=1 gap=10 in2=8 r=1.75 roomr=2.5 dirt=0 mush=3 stone=2 vines=0 titanium=1 as=lmecho
+prop lmecho cave.rock=plain
+place Note_Sign lmechosign at -33 36 ground sit yaw=240
+prop lmechosign obj.name=lmechosign
+note lmechosign ECHO CAVES | Test bores of the mirror works, two ways into the Fell's face behind this sign. Before the mirrors were built we listened down here first. Speak and the rock answers. Sometimes it answers with her song.
+# (11-28 fs2: lib 3.6 sheet found two pits' walls bare - the boss pit round 1 15 and the pump basin round 76 -33;
+#     rock stood at their bare faces only, no point raised, so both keep their depth, the ramp and the basin steps)
+cliffs at 1 15 r=14 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=1,15,14
+cliffs at 77 -31 r=18 rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=77,-31,18
+# (fin 11-28 lm, CIFloating: 13 of these waterline rocks left 2.8-19.4 m over the pits' deeper floors - 2 at the boss pit,
+#     11 round the pump basin. Hidden after the cliffs step (the land centre is the recipe's origin, so the report's points);
+#     the rest of the rocks and their props hold both walls)
+clear at 8.04 9.33 r=0.6 all only=BigBoulder1_Low
+clear at -2.84 21.06 r=0.6 all only=BigBoulder1_Low
+clear at 79.2 -45.24 r=0.6 all only=BigBoulder4_Low
+clear at 64.11 -34.03 r=0.6 all only=BigBoulder1_Low
+clear at 63.86 -32.27 r=0.6 all only=BigBoulder1_Low
+clear at 91.56 -31.92 r=0.6 all only=BigBoulder4_Low
+clear at 64.17 -28.32 r=0.6 all only=BigBoulder1_Low
+clear at 91.38 -29.23 r=0.6 all only=BigBoulder4_Low
+clear at 65.26 -24.88 r=0.6 all only=BigBoulder2_Low
+clear at 67.46 -24.09 r=0.6 all only=BigBoulder1_Low
+clear at 74.17 -44.89 r=0.6 all only=BigBoulder1_Low
+clear at 90.25 -27.67 r=0.6 all only=BigBoulder1_Low
+clear at 69.72 -20.28 r=0.6 all only=BigBoulder1_Low
+# (fin 11-29 finlm2, CIFloating fs2_lm_27502: three BigBoulder2_Low left 5.8-9.3 m over the pump basin's wall and floor at
+#     74.85 -45.45, 89.67 -26.94 and 69.16 -20.98 - stacked on the props hidden above (the third 2.2 m over a BigBoulder1_Low);
+#     their feet over the faces' tops, so they cover none of them. Hidden too)
+clear at 74.85 -45.45 r=0.6 all only=BigBoulder2_Low
+clear at 89.67 -26.94 r=0.6 all only=BigBoulder2_Low
+clear at 69.16 -20.98 r=0.6 all only=BigBoulder2_Low
+# (fin 11-29 finlm2, CISheetIslands fs2_lm_27502: those hidden rocks left 14 faces of the pump basin's wall bare round 74 -31
+#     (south rim at x 74/78, east rim x 91 z -32..-27, west rim x 64 z -34..-26, north-west corner to 70 -21; tops 1.5-5.9,
+#     feet -13.7). Rock stood by hand at each face's foot cell, bottoms 1 m into the basin's floor (-14.8), tops 0.5 m over
+#     the face's top (BigBoulder4_Low upright is about 2.4 m a unit of sy), long side along the wall, so none hangs and the
+#     basin keeps its depth. The east-rim one by the second stair is thin and stands 1.2 m south of the walk-out at 91.4 -27.1;
+#     none comes within 10 m of the pump house, Dora's note or the north steps)
+place BigBoulder4_Low - at 74.48 -44.04 h=-14.8 rot=0,0,0 sx=0.9 sy=8.8 sz=1.2
+place BigBoulder4_Low - at 78.38 -44.04 h=-14.8 rot=0,0,0 sx=0.9 sy=8.8 sz=1.2
+place BigBoulder4_Low - at 90.1 -32.32 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=8.6 sz=1.2
+place BigBoulder4_Low - at 90.1 -30.37 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=7.0 sz=1.0
+place BigBoulder4_Low - at 90.2 -28.8 h=-14.8 rot=0,0,0 sx=0.8 sy=7.8 sz=0.7
+place BigBoulder4_Low - at 64.71 -34.28 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=8.9 sz=1.2
+place BigBoulder4_Low - at 64.71 -32.32 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=8.9 sz=1.2
+place BigBoulder4_Low - at 64.71 -30.37 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=8.9 sz=1.2
+place BigBoulder4_Low - at 64.71 -28.42 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=8.9 sz=1.2
+place BigBoulder4_Low - at 64.9 -26.3 h=-14.8 rot=0,0,0 yaw=-45 sx=1.0 sy=8.9 sz=1.2
+place BigBoulder4_Low - at 66.67 -24.51 h=-14.8 rot=0,0,0 yaw=-45 sx=0.9 sy=8.7 sz=1.2
+place BigBoulder4_Low - at 70.57 -20.61 h=-14.8 rot=0,0,0 yaw=90 sx=0.9 sy=8.6 sz=1.2
+save The Listening Mirrors

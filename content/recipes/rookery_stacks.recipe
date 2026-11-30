@@ -1,0 +1,495 @@
+# Rookery Stacks - the eighth island of the library's plan The City That Never Sank (SL13, Highwater, chapter 8)
+# The poor quarter, on the city's lowest roofs: shanty huts on two drowned towers' roofs (hut on roof - two high), more
+# on the key, rope bridges, washing everywhere, a soup kitchen under a wooden roof, empty water barrels, a tollgate of
+# spikes on the causeway, rats in the barrels, screechers on the roofs, a llama pen, a trader. Quest "The Lowest Roofs"
+# (24 steps, STORY 10-24: the bots and the ration tins first, Maud and Pip Penn, Ines's torn ledger page on the great chimney, Crane's ration order in the bathhouse cellar; the boiler valve machine gone): the soup kitchen, the Rookery's petition, four rats, the titanium tools' plans (the smithy), the tollgate,
+# three screechers, the advanced backpack's plans, three water tokens, the elders' plan, the electric zipline tool's
+# plans, the storm warning.
+#
+# Points: the key 0 0 (r about 38, levelled at 2 round 0 0); the soup kitchen at -6 -8; the trader at -6 8; the smithy
+# hut at 6 -10; the llama pen round 16 10; the causeway along x -12 from z -18 to -25 (the tollgate at -12 -21); the two
+# towers' roofs x -15..-9 and -3..3, z -34.5..-25.5 (deck 1), a bridge between them at z -30, a hut on each; the
+# treasure within 10 of 12 -8.
+include lib_sea
+include lib_rt
+include lib_huts
+include lib_features
+include lib_highwater
+include lib_areas
+include lib_caves
+# RESIZE 10-24: Radius 38 -> 80 (Height 4 -> 4), the old content moved -6.6 -22.1 as one frame (push) so its sea side stays at the coast; the island grows behind it.
+# DEEP 10-24: Chimney Tor: the poor quarter's great chimney, a drowned bathhouse cellar, butler bots that guard the stack doors - and hot water for the Rookery.
+new
+gen Trees=0.1 Bushes=0.15 Rocks=0.3 Harvest=0.2 BeachThings=0.4
+gen Seed=13801 Radius=80 Height=4 Roughness=0.25 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0.1 BeachWidth=0.7
+gen Water=0.5 SeaRocks=0.3 SeaFinds=0.4 Sunken=0.3 Hostiles=0 Friendly=0.2 SeaLife=0.3
+generate
+push at -6.6 -22.1
+
+# --- Terrain: the quarter levelled -------------------------------------------------------------------------------------
+brush flatten at 0 0 r=14 s=20 frames=300 h=2
+brush flatten at 12 -8 r=8 s=20 frames=200 h=2
+# (REACH 10-24: the causeway, the tollgate sign and the towers' roofs stood in the grown coast)
+brush flatten from -14 -17 to -14 -26 r=4 s=20 frames=300 h=0.95
+brush flatten from -15 -30 to 9 -30 r=7.5 s=20 frames=400 h=0.95
+pop
+# --- DEEP 10-24 terrain: Chimney Tor (east, summit 34 m, base r 27), its trail, the drowned bathhouse cellar (-16 m) ------------
+call hw_mount x=60 z=-20 b=27 h=34
+call hw_trail x=60 z=-20 b=27 h=34 a0=-71.57 turn=300 n=40 h0=3
+brush flatten at 73.32 -17.27 r=2.6 s=20 frames=200 h=18.5
+clear at 73.32 -17.27 r=3
+# (fin 11-29: shelf=1 - the cellar's basin cut into the shore and its waterline walls got rocks that hung 5-18 m over the
+# basin floor, one over the reef's coral, CIFloating; the ledge keeps the whole wall under the sea, so no rock is stood)
+call hw_basin x=20 z=-72 r=14 h=-16 shelf=1
+brush flatten at 20 -40 r=4 s=8 frames=60
+clear at 20 -40 r=6
+brush flatten at -28 22.7 r=5 s=8 frames=40
+origin
+clear at -28 22.7 r=6
+push at -6.6 -22.1
+clear at 0 0 r=14
+clear from -9 -14 to -9 -40 r=12
+
+# --- The soup kitchen: a long wooden roof on posts, the pot, the petition board -------------------------------------
+push at -10 -10 h=2
+call hw_stall w=4 d=3
+place Placeable_CookingStand_Food_Two - at 3 3 y=0.1 sit
+place Placeable_CookingStand_Food_One - at 4.5 3 y=0.1 sit
+place UT_EndRoom_Pot01 - at 1.5 3.5 y=0.1 sit
+place Note_Board petition at 0.2 2.5 y=1.2 yaw=90
+place Zone_Trigger soupzone at 3 2 y=0.1
+pop
+store rookshop at -6 8 ground
+
+# --- Huts on the key: the smithy, two homes; washing between them; the empty barrels -------------------------------
+push at 4 -12 h=2
+call stilt_hut y=2.6
+place Loot_Chest smithy at 2.25 3.5 y=2.7 sit yaw=180
+place Placeable_CookingStand_Smelter - at 1 3.5 y=2.7 sit yaw=180
+pop
+push at -16 2 h=2
+call stilt_hut y=2.6 w2=ReefHuts_PlasticWall4
+place Placeable_Bed_Hammock - at 2.25 3.3 y=2.6 sit
+pop
+push at 6 4 h=2
+call stilt_hut y=2.6 w5=ReefHuts_PlasticWall4
+place Loot_ChestSmall barrel1 at 2.25 3.5 y=2.7 sit
+pop
+push at -4 0 h=2
+call hw_laundry n=6
+pop
+push at 2 14 h=2
+call hw_laundry n=5
+pop
+place Reef_Barrel2 - at -1 -14 ground sit
+place Reef_Barrel4 - at 0.5 -14.5 ground sit
+place Reef_Barrel2 - at 2 -13.5 ground sit
+place Reef_Barrel4 - at -12 12 ground sit
+place Creature_Rat rats at 0 -15 ground
+
+# --- The llama pen -------------------------------------------------------------------------------------------------------
+line Block_Wall_Fence_Rope from 12.75 6 to 20.25 6 step=1.5
+line Block_Wall_Fence_Rope from 12.75 14 to 20.25 14 step=1.5
+place Creature_Llama llamas at 16 10 ground
+place Pickup_Landmark_BerryBush - at 10 12 ground sit
+
+# --- The causeway and the tollgate of spikes -------------------------------------------------------------------------
+line Block_Foundation from -12 -17.75 to -12 -24.75 step=1.5 h=0.35
+place RT_Pillar - at -13.4 -21 h=0.35 sy=0.7
+place RT_Pillar - at -10.6 -21 h=0.35 sy=0.7
+place VP_SpikeTrap_01 - at -14.5 -20 ground sit
+# (11-19 cn4: its south edge hung 1.5 m over the causeway's bank - 1.5 m north, onto the flat)
+place VP_SpikeTrap_03 - at -9.5 -20.5 ground sit
+place Note_Sign tollsign at -13.4 -19.8 h=1.05 sit yaw=180
+place Zone_Trigger tollzone at -12 -21 h=1.5
+
+# --- The two towers' roofs, a hut on each, a rope bridge between -----------------------------------------------------
+push at -9 -30 h=1
+call hw_roof d=12 a=rook bm=none rm=none
+call hw_bridge n=4 y=0
+pop
+push at -9.75 -30 h=1 yaw=180
+call stilt_hut y=2.6 w3=ReefHuts_PlasticWall4
+place Loot_Chest packhut at 2.25 3.5 y=2.7 sit yaw=180
+pop
+place Loot_ChestSmall barrel2 at -14 -27 h=1.05 sit
+push at 3 -30 h=1
+call hw_roof d=12 a=rook lm=none
+pop
+push at -2.25 -30 h=1
+call stilt_hut y=2.6 w2=ReefHuts_PlasticWall4
+place Note_Paper elders at 1.5 3.5 y=2.7 drop
+place Loot_Chest eldershut at 3.2 3.5 y=2.7 sit yaw=180
+pop
+place Loot_ChestSmall barrel3 at 1.8 -33.4 h=1.05 sit
+place Note_Paper storm at 0 -33 h=1.05 drop
+place Creature_StoneBird screechers at -6 -30 h=8
+place Placeable_Flag_02 - at 2.2 -26.2 h=1.05 sit
+
+# --- The sand and dirt bed by the smithy, something buried; bushes; the sea's finds -------------------------------
+place "Pickup_Landmark_Sand" - at 13 -5 ground sit
+place "Pickup_Landmark_Sand" - at 15 -9 ground sit
+call dirt x=12 z=-8 r=6 n=3 seed=13802
+call treasure x=12 z=-8 r=10 n=1 seed=13052
+prop treasure13052 treasure.loot=TitaniumOre*3
+scatter Pickup_Landmark_BerryBush 2 at -14 12 r=8 seed=13803 free=2
+call shallows x=6.6 z=22.1 r=114 deep=5 n=2 seed=13804
+call hw_skyline x=90 z=-100 a=skyline
+pop
+
+# --- DISCOVERIES 10-24 (optional, no quest needs them): camp + note; BoatStranded + chest; hatch with a chest; buried treasure; viewpoint ---
+place campfire_1 - at -28 22.7 ground sit
+place Balboa_DecorationPrefabBase_SimpleTent - at -25 24.7 ground sit yaw=157
+place "Box Small" - at -30 25.2 ground sit
+place Note_Paper dnote at -30 25.2 ground y=1.6 drop yaw=20
+note dnote Drowned city note | My street is under that water. Number 14, blue door.\nSome nights I row out and look down at the roofs.\nThe tram is still on its rails down there.
+# (fin 11-29: 1.5 m deeper in the sand - set on the ground at its pivot, the sand in its hold lay up to 2.6 m under the
+# deck: a 9x6 m roofed pocket a player dropped into from the deck and could not climb out of past the hull, CIReach trap.
+# The hold is filled to under a metre of headroom now, so nobody gets into it)
+place BoatStranded dvan at 28 -22.7 ground y=-1.5 yaw=277
+prop dvan tint.color=#5a5a50
+prop dvan tint.amount=0.5
+place Loot_ChestSmall dwreckchest at 24 -19.7 ground sit yaw=217
+note dwreckchest Runner's stash | A runner's stash in the glovebox: plastic, glass, a few nails.
+loot dwreckchest Plastic*5;Glass*2;Nail*8
+prop dwreckchest loot.refill=0
+call hatchcache x=22.7 z=28 r=4 seed=13891 alias=dhatch chest=dhatchchest items=MetalIngot*2;CopperIngot*2;Bolt*3
+call treasure x=-0.1 z=6 r=6 n=1 seed=13892
+prop treasure13892 treasure.loot=CopperOre*3;TitaniumOre*1
+place Zone_Trigger dview at 36 0.6 ground
+prop dview zone.id=rookery_stacks_view
+prop dview zone.radius=7
+prop dview zone.repeat=never
+prop dview zone.message=Shanty huts stacked two high on the low roofs, washing lines between them, smoke from every one.
+
+# --- Areas (10-24: every story island has places all over it and its quest crosses it): the gull stacks ridge in the north (buried salvage),
+# the family van and caravan in the north-west, the old bathhouse in the west (the keycard opens the Authority's ration
+# locker), the glass-strewn hoard (spikes: boots and patience), the gull cage in the east (bolt cutters)
+call ar_ridge x1=5 z1=60 x2=35 z2=48 h=10 top=6 r=8
+call ar_plants_hill x=20 z=54 r=20 seed=13811
+call hw_zone x=20 z=54 al=gullstacks id=gull_stacks r=7 msg="The gull stacks: chimney stumps of the old town, white with birds. From up here you see the whole Rookery - and how low it sits."
+call treasure x=20 z=54 r=12 n=2 seed=13861
+prop treasure13861 treasure.loot=MetalOre*2;TitaniumOre*1
+call hw_wreck x=-45 z=40 h=4 yaw=30 obj=Van3 al=familyvan crate=familycrate r=9
+place Caravan_Yellow_01 familycaravan at -36 50 ground sit yaw=120
+call ar_ruin x=-58 z=2 h=4 yaw=0 w=4 al=bathhouse
+call hw_note x=-55.5 z=-2.5 yaw=15 al=bathslate
+place Loot_ChestLarge rationlocker at -58 3 ground sit yaw=180
+prop rationlocker if.open=has|Tangaroa_KeyCard|1
+brush flatten at -25 60 r=5 s=20 frames=200 h=3
+call hw_hazard x=-25 z=60 al=glasshoard kind=spikes r=4 dmg=4 safe=none msg="Broken glass and rusted wire, ankle-deep. Someone hid something in the middle of it."
+place Loot_Chest glasschest at -25 60 ground sit yaw=0
+call cagecache x=52 z=20 yaw=-90 alias=gullcage sig=gullcage chest=gullcagechest items=Feather*6;Rope*2;Leather*2 title="Gull keeper's chest" kx=-45 kz=40 kr=16 seed=13871 keychest=familycutters keytitle="Family's tool bag" keyitems=Rope*2
+call ar_plants_hill x=-50 z=20 r=12 seed=13821
+
+# --- DEEP 10-24 (the user: one hour per island - real height, a big climb, a deep dive): Chimney Tor: the poor quarter's great chimney, a drowned bathhouse cellar, butler bots that guard the stack doors - and hot water for the Rookery. ------
+# the climb: the trail spirals up from the west foot; on the summit the great chimney (12 storeys, a ladder inside), its deck chest
+# and a zipline down to the hub (the shortcut back); the dive: the bathhouse cellar on a basin floor -16 m down, an air pocket
+# in its front room; the hub: the Boiler valve that wants both, the notice; secrets: the trail ledge cache, the summit treasure,
+# the sunk boat's crate
+call hw_zone x=33.44 z=-11.15 al=rk_trailz id=rk_trail r=5 msg="The trail up Chimney Tor starts here - cut into the slope, round and up."
+call hw_zone x=60 z=-20 al=rk_summitz id=rk_summit r=8 h=1 msg="The top of Chimney Tor. The whole island below, the city beyond it, and the great chimney still higher."
+call hw_mast x=63.58 z=-18.21 h0=34 lv=12 a=rk_mast chest=rk_topchest top=Placeable_Lantern_FireBasket
+place ZiplinePath_Landmark rk_zip at 60.18 -21.83 h=35.35
+zipto rk_zip 23.58 -38.21
+place Loot_ChestSmall rk_ledge at 73.32 -17.27 ground sit yaw=258.43
+call treasure x=58.21 z=-16.42 r=5 n=1 seed=13878 kind=0
+prop treasure13878 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
+place Creature_Goat rk_goats at 31.2 -6.67 ground
+prop rk_goats creature.count=2
+place Creature_Goat rk_summitgoat at 61.34 -22.68 ground
+prop rk_summitgoat creature.count=1
+scatter "Pickup_Landmark_Copper 1" 2 at 60 -20 r=23 seed=13882 free=2
+scatter "Pickup_Landmark_Clay 1" 2 at 60 -20 r=25 seed=13883 free=2
+scatter "Pickup_Landmark_Rock 1" 2 at 60 -20 r=21 seed=13884 free=2
+call hw_sunkhouse x=20 z=-72 h=-16 yaw=0 a=rk_sunk chest=rk_deepchest air=rk_air bub=rk_airbub dal=rk_sunkdoor
+call hw_zone x=20 z=-72 al=rk_deepz id=rk_deep r=7 h=1 msg="The bathhouse cellar, 16 metres down. The front room still holds a pocket of air."
+place RT_PlasticBoat rk_sunkboat at 28 -70 ground sit yaw=35
+prop rk_sunkboat tint.color=#5a5048
+prop rk_sunkboat tint.amount=0.45
+place Loot_Crate rk_boatcrate at 27 -76 ground sit yaw=10
+prop rk_boatcrate loot.refill=0
+call hw_reef x=13 z=-67 r=3 seed=13886
+place Creature_PufferFish rk_puffers at 14 -79 h=-12
+prop rk_puffers creature.count=2
+call hw_note x=19.78 z=-42.91 yaw=83.43 al=rk_hint
+call hw_note x=22 z=51 yaw=200 al=pipnote
+# three butler bots from the Authority's kitchens run wild (they zap); each guarded a ration tin, and the
+# Rookery's stores open for one tin each (the mast deck box, the sunk strongbox, the glass hoard)
+place Creature_ButlerBot rk_bot1 at 35.67 -15.62 ground
+prop rk_bot1 creature.zap=8
+prop rk_bot1 on.defeat=show|rk_tin1\nmessage||The bot sparks and stops. Under it, the ration tin it was guarding.
+place Loot_ChestSmall rk_tin1 at 37.17 -15.62 ground sit
+prop rk_tin1 obj.name=rk_tin1
+prop rk_tin1 beh.hidden=1
+prop rk_tin1 loot.refill=0
+place Creature_ButlerBot rk_bot2 at 17.32 -34.63 ground
+prop rk_bot2 creature.zap=8
+prop rk_bot2 on.defeat=show|rk_tin2\nmessage||The bot sparks and stops. Under it, the ration tin it was guarding.
+place Loot_ChestSmall rk_tin2 at 18.82 -34.63 ground sit
+prop rk_tin2 obj.name=rk_tin2
+prop rk_tin2 beh.hidden=1
+prop rk_tin2 loot.refill=0
+place Creature_ButlerBot rk_bot3 at 26.72 -25.57 ground
+prop rk_bot3 creature.zap=8
+prop rk_bot3 on.defeat=show|rk_tin3\nmessage||The bot sparks and stops. Under it, the ration tin it was guarding.
+place Loot_ChestSmall rk_tin3 at 28.22 -25.57 ground sit
+prop rk_tin3 obj.name=rk_tin3
+prop rk_tin3 beh.hidden=1
+prop rk_tin3 loot.refill=0
+place Loot_Chest rk_hoard at 19.55 -45.81 ground sit yaw=-71.57
+prop rk_hoard loot.refill=0
+prop rk_hoard if.open=quest|4\ntake|story:ration|1
+prop rk_hoard else.open=message||An elders' padlock: one ration tin opens it.
+prop rk_topchest if.open=quest|19\ntake|story:ration|1
+prop rk_topchest else.open=message||An elders' padlock: one ration tin opens it.
+prop rk_deepchest if.open=quest|16\ntake|story:ration|1
+prop rk_deepchest else.open=message||An elders' padlock on the strongbox: one ration tin opens it.
+story rk_top|Torn ledger page|Note_Paper|The page Ines Marlowe tore from the Cistern ledger - Crane's ballast account.
+story rk_deep|Ration order|Note_Paper|Crane's order holding back the Rookery's rations until it moves away.
+story ration|Ration tin|Bolt|A sealed Authority ration tin. In the Rookery one tin opens any store.
+note rk_hint Maud Penn's note | Nailed to the cold boiler, in a careful old hand -\n\nStranger. The bots came the week after Lowstreet, with the Authority's ration tins, and they guard the tins better than they ever guarded us. Thank you for stopping them. One of them used to bring my tea.\n\nI am Maud Penn. I keep these roofs, as much as anyone keeps anything here. Two thousand of us came up from Lowstreet with what we could carry. My son Jonah drove the tram. He did not come up.\n\nThe diver - Ines - left something on top of the great chimney, the night before she went back down. She said: give it to whoever comes with my chalk. Take a tin; the box is padlocked with one. Old habits.\n\nAnd if you see my granddaughter Pip, tell her I am not cross about the tram. Much.\n\n- Maud
+prop rk_topchest on.open=message||A ledger page, folded small, in oilcloth - the page torn from the Cistern ledger. BALLAST ACCOUNT. Piles 1 to 4: cracked. Weight required at the foot, by the spring tides: two million tons. Southern district basin: to be filled. Rookery: to be lightened. Iron and stone: all available. Initialled at the foot, very neat: A.C.
+prop rk_deepchest on.open=message||A ration order, sealed in wax: ROOKERY RATIONS TO BE HELD AT THE BATHHOUSE UNTIL THE ROOKERY REMOVES ITSELF. The roofs are overloaded. Every family on them is weight the Crown does not need. - Councillor A. Crane
+note rk_topchest Great chimney deck box | A box lashed to the deck rail at the top of the great chimney.
+loot rk_topchest story:rk_top*1;Scrap*2;Rope*1
+note rk_deepchest Bathhouse cellar strongbox | A strongbox in the back room of the bathhouse cellar.
+loot rk_deepchest story:rk_deep*1;MetalIngot*1;Plastic*2
+note rk_ledge Climber's cache | A climber's cache on a ledge off the trail - rope, a flask, a few bolts.
+loot rk_ledge Rope*2;Bolt*2;Scrap*2
+prop rk_ledge loot.refill=0
+loot rk_boatcrate Plastic*3;Scrap*2;MetalIngot*1
+note rk_tin1 Ration tin | A sealed ration tin, stamped AUTHORITY KITCHENS.
+note rk_tin2 Ration tin | A sealed ration tin, stamped AUTHORITY KITCHENS.
+note rk_tin3 Ration tin | A sealed ration tin, stamped AUTHORITY KITCHENS.
+loot rk_tin1 story:ration*1;Watermelon*1
+loot rk_tin2 story:ration*1;Watermelon*1
+loot rk_tin3 story:ration*1;Watermelon*1
+note rk_hoard Glass hoard | The Rookery's glass hoard: bottles washed and kept for when the water comes.
+loot rk_hoard Glass*4;TradeToken*2
+prop rk_ledge if.open=has|Tangaroa_KeyCard|1
+prop rk_ledge else.open=message||A card lock on the box - a Tangaroa keycard would open it.
+
+# --- Settings, story items, notes, behaviours, quest ------------------------------------------------------------------
+info title=Rookery Stacks
+info author=Custom Islands
+info description=Highwater's poor quarter on the city's lowest roofs: huts stacked on drowned towers, washing on every line, a soup kitchen, a tollgate of spikes - and empty water barrels. The eighth island of The City That Never Sank.
+# (fin 11-29: the grid has no jumps - the slab course's top, its finale and the Collector's tin are checked by the play,
+# as on Hookline Stack; rookery_stacks.play teleports onto the top slab and beside the tin)
+island reach.byplay=jump_rs_top;jump_rs_finale;Collector's tin
+island on.arrive=message||Huts on huts, washing on every line. A long queue at a soup kitchen. Every water barrel you can see is empty.
+
+story watertoken|Water token|Bolt|A Rookery water token - one barrel's worth, stamped by the elders.
+
+prop rook tint.color=#857c70
+prop rook tint.amount=0.35
+prop skyline tint.color=#7a8088
+prop skyline tint.amount=0.4
+prop rats creature.count=4
+prop rats creature.respawn=0
+prop screechers creature.count=3
+prop screechers creature.respawn=0
+prop llamas creature.count=2
+prop storm obj.name=storm
+prop storm beh.hidden=1
+prop elders on.read=show|storm
+
+note petition Rookery petition | PETITION OF THE ROOKERY\n\nTo the Authority, the Fleet and the Union:\n\nOur barrels are empty. Our children drink rain. The water you sell would fill them all.\n\nWe ask for nothing but our share.\n\n(Four hundred marks below it. Nobody answered.)\n\n(Under the marks, in a careful old hand: We sent it to all three. The Fleet sent a boat of filters, the Union sent a diver, and the Council sent a form asking how much the Rookery weighs. I wrote: about as much as it ever did, Councillor, minus the children's dinners. - Maud Penn, for the elders)
+note pipnote Pip's note | Weighed down with a gull egg (empty, I checked) -\n\nTO THE PERSON WITH THE CHALK HOOK. Nan says you are coming. Nan is never wrong except about bedtimes.\n\nI am Pip Penn and I am nine. I count the barrels every morning. Empty, empty, empty. Then I come up here and count the trams. There are no trams. There is one, under the water, and my dad drove it.\n\nI swapped my tin tram to the pedlar Rook for a whole flask of clean water, for Nan's cough. It was the right thing. It was also the worst thing. If you see Rook, he has a little blue tram with a dent. That one is mine.\n\nWhen we go to the shoal I am going to build a tram line out of driftwood.\n\n- Pip
+note tollsign Tollgate | ROOKERY TOLLGATE\nNo Authority. No Fleet. No Union.\nEveryone else - welcome.
+note elders Rookery elders' plan | THE ELDERS' PLAN\n\nIf the city will not share, we leave it. There is a shoal outside the city, our own - sand, a spring, room for huts.\n\nWe need someone to clear the way. Someone who is not Authority, Fleet or Union.\n\n(Maud's hand: I would rather stay and be heard than go and be forgotten. But I am old, and Pip is not. - M.P.)
+note storm Storm warning | Scrawled in a hurry on the back of the plan -\n\nTHE GLASS IS FALLING. A storm is coming over the Crown. The councils will meet on the four roofs tonight to settle the city's water.\n\nGo. Whatever they decide, the Rookery will be drowned by it unless someone speaks for us.\n\nTake the page. Read it to them. And look at the Councillor's face when you say the word ballast. - M.P.
+note smithy Rookery smithy | The smithy's chest: the titanium tools' plans, wrapped in a rag.
+note packhut Packer's hut | A packer's chest: the advanced backpack's plans.
+note eldershut Elders' hut | The elders' chest: the electric zipline tool's plans.
+note barrel1 Water barrel | An empty water barrel - only a token at the bottom.
+note barrel2 Water barrel | An empty water barrel - only a token at the bottom.
+note barrel3 Water barrel | An empty water barrel - only a token at the bottom.
+loot smithy Blueprint_TitaniumTools*1;MetalIngot*2
+prop smithy loot.refill=0
+loot packhut Blueprint_BackpackAdvanced*1;Leather*3;Rope*2
+prop packhut loot.refill=0
+loot eldershut Blueprint_ZiplineToolElectric*1;Battery*1;Rope*2
+prop eldershut loot.refill=0
+loot barrel1 story:watertoken*1
+prop barrel1 loot.refill=0
+loot barrel2 story:watertoken*1
+prop barrel2 loot.refill=0
+loot barrel3 story:watertoken*1
+prop barrel3 loot.refill=0
+
+prop soupzone zone.id=soup_kitchen
+prop soupzone zone.radius=4
+prop soupzone zone.message=The soup kitchen. A long queue, a thin soup, and a board covered in names.
+prop tollzone zone.id=tollgate
+prop tollzone zone.radius=3
+prop tollzone zone.message=The tollgate. Spikes either side, and nobody at the bar.
+
+note familycrate Family van's crate | A family packed everything into this van when the water came - and never came back for it.
+loot familycrate Leather*2;Rope*2;Plastic*2;Mango*2
+note bathslate Bathhouse slate | ROOKERY BATHS\n\nClosed by order of the Water Authority. Water rations now kept here.\nRation locker: Authority keycard only.
+note rationlocker Authority ration locker | Water rations the Authority kept back from the Rookery - locked with an Authority keycard.
+loot rationlocker TradeToken*4;Raw_Potato*3;Glass*2
+prop rationlocker loot.refill=0
+note glasschest Hoarder's chest | A hoarder's chest, hidden in a bed of broken glass so nobody would come for it.
+loot glasschest TradeToken*3;CopperIngot*2;Bolt*2
+prop glasschest loot.refill=0
+# --- JUMP COURSE rs (U22, 10-24): a kz-style hop course of floor slabs on its own flattened pad -----------------
+# Every gap and rise is within the U22 jump limits (reach_audit/jumps.py checks them). A fall lands on the pad.
+# JUMP rs pad=2 at=-60 -42
+push at -60 -42
+clear at 0 0 r=17 all
+brush flatten at 0 0 r=14 s=20 frames=300 h=2
+brush smooth at 0 0 r=18 s=4 frames=40
+brush flatten at 0 0 r=12 s=20 frames=300 h=2
+brush auto at 0 0 r=18 s=10 frames=25
+clear at 0 0 r=18
+place Block_Foundation_Tier3 jprs at -3.36 -7.80 h=2.50
+place Block_Foundation_Tier3 jprs at -0.75 -7.80 h=2.90
+place Block_Foundation_Tier3 jprs at 2.06 -7.80 h=3.40
+place Block_Foundation_Tier3 jprs at 2.06 -4.88 h=4.00
+place Block_Foundation_Tier3 jprs at 2.06 -2.06 h=4.80
+place Block_Foundation_Tier3 jprs at -0.75 -2.06 h=5.70
+place Block_Foundation_Tier3 jprs at -3.46 -2.06 h=6.65
+place Block_Foundation_Tier3 jprs at -6.38 -2.06 h=7.45
+place Block_Foundation_Tier3 jprs at -6.38 1.56 h=8.35 sx=2 sz=2
+# JUMP from 9
+place Block_Foundation_Tier3 jprs at -6.38 6.99 h=8.35 sx=2
+place Block_Foundation_Tier3 jprs at -0.05 6.99 h=8.65 sx=2
+place Block_Foundation_Tier3 jprs at 6.38 6.99 h=8.65 sx=2 sz=2
+# JUMP end
+# (10-25: each slab stands on one solid column - a stretched foundation of its own footprint, from 0.6 m under the pad flush up to the slab)
+place Block_Foundation_Tier3 jpprs at -0.75 -7.80 h=2.218 sy=1.199
+place Block_Foundation_Tier3 jpprs at 2.06 -7.80 h=2.718 sy=1.933
+place Block_Foundation_Tier3 jpprs at 2.06 -4.88 h=3.318 sy=2.812
+place Block_Foundation_Tier3 jpprs at 2.06 -2.06 h=4.118 sy=3.985
+place Block_Foundation_Tier3 jpprs at -0.75 -2.06 h=5.018 sy=5.305
+place Block_Foundation_Tier3 jpprs at -3.46 -2.06 h=5.968 sy=6.698
+place Block_Foundation_Tier3 jpprs at -6.38 -2.06 h=6.768 sy=7.871
+place Block_Foundation_Tier3 jpprs at -6.38 1.56 h=7.668 sy=9.191 sx=2 sz=2
+place Block_Foundation_Tier3 jpprs at -6.38 6.99 h=7.668 sy=9.191 sx=2
+place Block_Foundation_Tier3 jpprs at -0.05 6.99 h=7.968 sy=9.63 sx=2
+place Block_Foundation_Tier3 jpprs at 6.38 6.99 h=7.968 sy=9.63 sx=2 sz=2
+prop jprs tint.color=#a59b8c
+prop jprs tint.amount=0.35
+prop jpprs tint.color=#a59b8c
+prop jpprs tint.amount=0.35
+place Zone_Trigger jzrs at -6.38 1.56 h=9.35
+prop jzrs zone.id=jump_rs_top
+prop jzrs zone.radius=1.8
+prop jzrs zone.repeat=never
+prop jzrs zone.message=From the top of the egg-collectors' slabs you watch the storm come in over the Crown, dark and low.
+place Loot_ChestSmall jbrs at 6.38 6.99 h=8.65 sit yaw=0
+note jbrs Collector's tin | The egg-collectors kept their best finds where the gulls could not get them.
+loot jbrs Leather*1;Rope*2;Glass*2
+prop jbrs loot.refill=0
+place Zone_Trigger jyrs at 6.38 6.99 h=9.65
+prop jyrs zone.id=jump_rs_finale
+prop jyrs zone.radius=1.8
+prop jyrs zone.repeat=never
+prop jyrs zone.message=The far slab. The gulls cannot reach you here - and neither could most collectors.
+pop
+# --- end of jump course rs ---
+
+quest title=The Lowest Roofs
+quest intro=The Rookery lives on the city's lowest roofs, and the Authority's butler bots guard its rations. Ines hid the ledger page here. Find the soup kitchen - and Maud Penn.
+step reach|soup_kitchen|1|Find the Rookery's soup kitchen on the low roofs, within sight of the great chimney
+step read|Rookery petition|1|Read the petition on the soup kitchen's board
+step kill|Butler bot|3|Stop the three butler bots running wild round the hub and the trail foot
+step collect|story:ration|3|Take the ration tins the bots were guarding
+step read|Maud Penn's note|1|Read Maud Penn's note nailed to the cold boiler out on the roofs
+step kill|Rat|4|Drive the four rats out of the barrels
+step collect|story:watertoken|3|Find three water tokens in the empty barrels
+step blueprint|Blueprint_TitaniumTools|1|Take the titanium tools' plans from the smithy hut
+step reach|tollgate|1|Go out along the causeway to the tollgate
+step kill|Screecher|3|Drive the three screechers off the roofs
+step blueprint|Blueprint_BackpackAdvanced|1|Take the advanced backpack's plans from the packer's hut
+step reach|gull_stacks|1|Climb the gull stacks, the chimney stumps white with birds
+step read|Pip's note|1|Read the note Pip left on the gull stacks
+step read|Bathhouse slate|1|Read the slate on the old ruined bathhouse inland
+step open|Family van's crate|1|Open the crate in the family's old van up on the hills
+step reach|rk_deep|1|Dive to the bathhouse cellar, sunk off the shore
+step collect|story:rk_deep|1|Open its strongbox with a ration tin and take what the Authority kept there
+step reach|rk_trail|1|Find the foot of the trail up Chimney Tor, the tor with the great chimney
+step reach|rk_summit|1|Climb the trail to the top of Chimney Tor
+step collect|story:rk_top|1|Climb the great chimney and take Ines's hidden page from its deck box
+step read|Rookery elders' plan|1|Read the elders' plan in their hut
+step blueprint|Blueprint_ZiplineToolElectric|1|Take the electric zipline tool's plans from the elders' chest
+step read|Storm warning|1|Read the storm warning
+step reach|jump_rs_top|1|Hop up the egg-collectors' slabs on the shore and watch the storm come in
+quest done=The councils meet on the Crown tonight, in the storm. Bridgeworks Crown - band 1000.
+quest reward=Leather*2;TitaniumOre*1
+
+# --- 10-25: the open sand filled - hills where nothing stands, a ruin on the biggest, a wreck, plants over all
+# (plan.py from the built island: every hill at least 8 m clear of anything the recipe placed; frame = the land centre)
+origin
+# hill 1: 28 m across, 10 m over the sea
+brush flatten at -66 26 r=14 s=20 frames=600 h=3.5
+brush flatten at -66 26 r=10.1 s=20 frames=600 h=6.5
+brush flatten at -66 26 r=6.3 s=20 frames=600 h=9.0
+brush flatten at -66 26 r=6 s=20 frames=500 h=10
+brush smooth at -66 26 r=16.1 s=5 frames=70
+brush flatten at -66 26 r=6 s=20 frames=400 h=10
+brush auto at -66 26 r=16.8 s=10 frames=25
+clear at -66 26 r=17
+# hill 2: 24 m across, 9 m over the sea
+brush flatten at 56 46 r=12 s=20 frames=600 h=3.1
+brush flatten at 56 46 r=8.6 s=20 frames=600 h=5.9
+brush flatten at 56 46 r=5.4 s=20 frames=600 h=8.1
+brush flatten at 56 46 r=6 s=20 frames=500 h=9
+brush smooth at 56 46 r=13.8 s=5 frames=70
+brush flatten at 56 46 r=6 s=20 frames=400 h=9
+brush auto at 56 46 r=14.4 s=10 frames=25
+clear at 56 46 r=15
+# hill 3: 24 m across, 9 m over the sea
+brush flatten at -10 42 r=12 s=20 frames=600 h=3.1
+brush flatten at -10 42 r=8.6 s=20 frames=600 h=5.9
+brush flatten at -10 42 r=5.4 s=20 frames=600 h=8.1
+brush flatten at -10 42 r=6 s=20 frames=500 h=9
+brush smooth at -10 42 r=13.8 s=5 frames=70
+brush flatten at -10 42 r=6 s=20 frames=400 h=9
+# (11-11 w04: hill 3 raised a little - the egg-collectors' hollow is dug into its north side, see the end)
+brush flatten at -10 42 r=10 s=20 frames=600 h=6.5
+brush flatten at -10 42 r=7.5 s=20 frames=600 h=9
+brush flatten at -10 42 r=5 s=20 frames=600 h=11
+brush smooth at -10 42 r=13 s=5 frames=60
+# (and a spur north of the summit, over the hollow: the smooth above leaves only 5-6 m there, too thin a roof)
+brush flatten at -10 47 r=7.5 s=20 frames=600 h=10.5
+brush flatten at -10 47 r=5 s=20 frames=600 h=13
+brush smooth at -10 47 r=9 s=5 frames=15
+brush auto at -10 42 r=14.4 s=10 frames=25
+clear at -10 42 r=15
+# a ruin on hill 1: someone lived up here before the water rose
+call ar_ruin x=-66 z=26 h=10 yaw=340 w=3 d=2 al=fillrkruin
+call ar_plants_hill x=-66 z=26 r=14 seed=6100
+call ar_plants_hill x=56 z=46 r=12 seed=6110
+call ar_plants_hill x=-10 z=42 r=12 seed=6120
+call ar_plants_hill x=50 z=-50 r=12 seed=6130
+call ar_plants_hill x=2 z=70 r=12 seed=6140
+call ar_plants_hill x=40 z=38 r=12 seed=6150
+call ar_plants_hill x=68 z=6 r=12 seed=6160
+call ar_plants_hill x=-74 z=-16 r=12 seed=6170
+call ar_plants_hill x=-64 z=46 r=12 seed=6180
+call ar_plants_hill x=-40 z=-62 r=12 seed=6190
+call ar_plants_hill x=-44 z=-18 r=12 seed=6200
+call ar_plants_hill x=44 z=60 r=12 seed=6210
+call ar_plants_hill x=70 z=-38 r=12 seed=6220
+
+# --- 11-11 (w04): the egg-collectors' hollow (plan 04 row: DIG under the rookery; the spikes stay; dirt (the bed by
+# the smithy, existing), mushrooms 2). No quest step. The egg collectors dug a short hollow into hill 3 (-10 42, raised
+# for it above) to keep the eggs cool. Mouth at the hill's low north foot -10 55.5, level south 10 m in under
+# the spur north of the summit (to -10 45.5; no wider room: it would drop the floor under 2.5 m). 11 m and more from the gull stacks' zone, Pip's note and the buried finds (cavecheck).
+# (Its first place, the stacks' west foot at -5 56, had no rock over it: the ground there is 7 m at most.)
+origin
+brush smooth at -10 55.5 r=5 s=8 frames=60
+clear at -10 55.5 r=3.5 only=(?i)boulder|rock|tree|bush|bamboo|plant|fern
+call kit_dig x=-10 z=55.5 yaw=180 len=10 flat=0 r=1.75 slope=0 room=0 dirt=0 mush=2 stone=0 vines=0 titanium=0 as=rkhollow
+prop rkhollow cave.rock=plain
+
+# (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
+#     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
+#     as on Caisson Yard; a pit or a dive shaft keeps its depth)
+# (keep=, lib 3.5.1 minor fixes 11-23: the talus filled or buried the bathhouse cellar's dive site - the cellar, the boat, its crate and the puffers - left as built)
+# (walls=, lib 3.5.1 extra fixes 11-23: the kept walls still showed as bare sheets - no talus there, so the pit keeps its depth, but rock is stood on its faces)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=21,-73,17
+save Rookery Stacks

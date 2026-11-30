@@ -1,0 +1,389 @@
+# Temperance Remade - an island of the library's plan Raft Remade (in place of Raft's Temperance)
+# Raft's Temperance made anew: a snowy ridge island - an igloo village on the north flats, Selene's station on a terrace
+# above it (its reactor tripped in a storm, its inner doors shut), the telescope on a terrace cut into the peak, and a
+# snowmobile that went through the ice in the bay. Quest "The Reactor's Last Breath" (10 steps): the village, the
+# station chief's note, three cable drums each from its crate (the village store, the sunken snowmobile, the telescope)
+# and all three carried, the station, the reactor started and the inner doors passed, the polar bear mother and the
+# chief's vault (Temperance's blueprints: the electric smelter, the advanced biofuel refiner, the advanced stationary
+# anchor).
+# RAFT REMADE 10-26 (1-hour pass): grown to Raft's size (r80 about 75) by land added round it: Frost Ridge (south, 22 m)
+# and its weather mast, the ice fishing camp (east), the west crags with a wrecked whaler and an ice cave (a locked
+# chest, its key in the whaler: a secret), the supply plane (north-east). The reactor now needs five drums: one more on
+# the weather mast, one in the fisherman's locker. Quest 13 -> 18 steps. Design: _ProjectDocs/plans/storylines_old/RAFT_REMADE.md.
+#
+# Built by the recipe player (CIRecipe temperance_remade) through the editor's own operations (macros from lib_selene).
+include lib_sea
+include lib_selene
+include lib_features
+include lib_highwater
+include lib_areas
+include lib_raft_remade
+include lib_caves
+new
+# (nature and the life under water: as on Raft's island itself - Randomize existing measures them)
+randomize Temperance like Seed=7107 Radius=62 Height=32 Cliffs=0.2 BeachWidth=0.5 Hostiles=0 Friendly=0 SeaLife=0.3
+
+# --- Terrain: the village's flats (4 m), the station's terrace (9 m), the road between them, the telescope's terrace
+# (18 m) cut into the peak and the path up to it -------------------------------------------------------------------
+brush flatten from -10 38 to 16 38 r=11 s=20 frames=60 h=4
+brush flatten from -22 18 to 6 18 r=9 s=20 frames=90 h=8.85
+for i 0 5 1
+brush flatten at {-2-$i*2.4} {31-$i*1.0} r=2.8 s=20 frames=30 h={4.2+$i*0.96}
+next
+brush smooth from -2 31 to -14 26 r=3 s=10 frames=20
+brush flatten at -5 -6 r=6 s=20 frames=40 h=18
+for i 0 6 1
+brush flatten at {8-$i*2.17} {12-$i*2.67} r=2.6 s=20 frames=30 h={9.2+$i*1.47}
+next
+brush smooth from 8 12 to -5 -4 r=3 s=10 frames=20
+origin
+clear at 2 38 r=16
+clear at -8 18 r=16
+clear from -2 31 to -14 26 r=4
+clear from 8 12 to -5 -4 r=4
+clear at -5 -6 r=7
+clear at -6 -9 r=8 only=Rock|Boulder
+clear at -32 51 r=5 only=Rock|Boulder|Barrel
+# (an ice shore stone the look left buried under the west shelf, X7 2026-10-17)
+clear at -49.1 -3.7 r=1.2 only=IceShore
+# (the look's antenna stood on the old peak, 5.4 m over the ground the telescope's terrace left: set down on it, X7 2026-10-17)
+clear at -7.56 -14.96 r=1.5 only=TelephoneAntenna
+place TP_TelephoneAntenna_NoQuestItem - at -7.56 -14.96 ground sit
+
+# --- The igloo village on the north flats: two Moontown igloos, the store, snow vehicles, the chief's note --------------
+place TP_Igloo_Small_1 igloo1 at -9 38 yaw=180
+place TP_Igloo_Small_2 igloo2 at 13 38.5 yaw=180
+place TP_Moontown_SealedCrate02_Clean noteCrate at 2 34 ground yaw=20
+place Note_Paper chiefsnote at 2 34 h=6 sit drop yaw=20
+place TP_Moontown_TarpCrate02_Clean - at 4.5 33 ground yaw=-10
+place TP_Moontown_Barrel02 - at 0 33.2 ground
+place TP_SnowVehicle01 - at 1.5 44 ground yaw=70
+place TP_SnowShovel02 - at 5.5 36.2 ground yaw=40 tilt=10
+place Loot_Crate cable1 at 4.5 40 ground yaw=30
+place Zone_Trigger village at 2 38 h=5.2
+
+# --- Selene's station on its terrace (9 m): the entrance hall, the reactor room, the inner doors, the inner hall --------
+push at -20 21 h=9
+call selene_cell 0 0 n=TP_Selene_Int_Room_Entrance e=none
+call selene_cell 6 0 w=none e=TP_Selene_Int_Room_Entrance
+call selene_cell 12 0 w=none e=none
+call selene_cell 18 0 w=none
+# (the inner doors: both leaves pivot on the doorway's middle, the left one reaching north, the right one south)
+place TP_Selene_Int_DoorLargeL innerdoorL at 12 -3 yaw=0 sy=1.051
+place TP_Selene_Int_DoorLargeR innerdoorR at 12 -3 yaw=0 sy=1.051
+place RT_PowerBox reactor at 9 -5.75 y=1.4 yaw=0
+place TP_LaboratoryMachine_Large01 - at 7.6 -4.9 sit
+place TP_LaboratoryMachine_Large02 - at 10.9 -4.9 sit
+place TP_Selene_ComputerRoom_Server01 - at 0.7 -2 sit yaw=90
+place TP_Selene_ComputerRoom_Server02 - at 0.7 -4 sit yaw=90
+place TP_FoldingTable_Large - at 16 -5.1 sit
+place TP_CabinetCharts01 - at 23.3 -1.5 sit yaw=270
+place Loot_ChestLarge chiefsvault at 23 -5 sit yaw=270
+place Zone_Atmosphere stationair at 12 -3 y=2
+# (Selene's rooms are made to be seen from inside: an outer skin of tower walls, stretched to their height, a roof)
+for wx 3 24 3
+place RT_Wall1 - at $wx -6.15 sy=1.58
+next
+for wx 7.5 24 3
+place RT_Wall1 - at $wx 0.15 sy=1.58
+next
+place RT_Wall1 - at -0.15 -6 sy=1.58 yaw=90
+place RT_Wall1 - at -0.15 -3 sy=1.58 yaw=90
+place RT_Wall1 - at 24.15 -6 sy=1.58 yaw=90
+place RT_Wall1 - at 24.15 -3 sy=1.58 yaw=90
+for rx 6.04 24.16 6.04
+place RT_Floor - at $rx 0.2 y=4.76
+next
+pop
+place Zone_Trigger station at -17 24 h=10.2
+place Zone_Trigger inner at -2 18 h=10.2
+place Creature_PolarBear bearmother at 0 18 h=9.4
+# (SL9: Temperance's puffins on the west ledge by the snowy pines - they fly off when players come near)
+place Creature_Puffin puffins at -30 6 ground
+place Creature_Puffin - at -32 1 ground
+
+# --- The telescope on its terrace cut into the peak (18 m): the survey team's cable drum beside it ---------------------
+place TP_Telescope telescope at -6 -8 ground yaw=200
+place Loot_Crate cable2 at -2.5 -5 ground yaw=-20
+place TP_Moontown_Barrel02 - at -9 -4 ground
+
+# --- A few snowy pines and drifts (Raft's Temperance is near bare) ---------------------------------------------------
+scatter TP_PineTreeSnowy 3 at -34 4 r=8 seed=71
+scatter TP_SnowDrift01 4 at 20 10 r=10 seed=72
+
+# --- In the bay north-west of the village: the snowmobile that went through the ice (3 m down), the third drum by it ---
+place TP_SnowVehicle02 sunksled at -32 52 ground tilt=10 yaw=40
+place Loot_Crate cable3 at -34 50 ground yaw=60
+
+# --- RAFT REMADE 10-26 (1-hour pass): the island grows to Raft's size by land added round it (the ridge, the village,
+# the station, the telescope and the bay as they were): Frost Ridge (south) and the weather mast on its top, the ice
+# fishing camp (east flats), the whaler run aground under the west crags and the ice cave in them, the supply plane
+# (north-east). Land bridges first, from the old shore outwards, then each area.
+call rr_land x1=6 z1=-40 x2=8 z2=-50 h=3 r=11
+call rr_land x1=40 z1=6 x2=56 z2=6 h=3 r=10
+call rr_land x1=-42 z1=-10 x2=-56 z2=-16 h=3 r=10
+call rr_land x1=32 z1=30 x2=42 z2=40 h=3 r=9
+call rr_land x1=30 z1=-30 x2=40 z2=-40 h=3 r=9
+# A Frost Ridge (south): summit 22 m, base r 20, the trail from its north-west foot, the weather mast on top
+call hw_mount x=10 z=-64 b=20 h=22
+call hw_trail x=10 z=-64 b=20 h=22 a0=330 turn=300 n=26 h0=3
+brush flatten at 10 -64 r=7 s=20 frames=400 h=22
+call hw_mast x=10 z=-64 h0=22 lv=5 a=weathermast chest=weatherbox top=Placeable_Lantern_Metal
+# B The ice fishing camp (east flats): the fisherman's hut, his holes in the ice, his sled
+call rr_pad x=66 z=6 h=3 r=14
+call rr_ruin x=66 z=10 h=3 yaw=0 w=3 d=2 al=fishhut
+place TP_Moontown_Barrel02 - at 60 0 ground sit
+place TP_Moontown_Barrel02 - at 61 -1.5 ground sit yaw=40
+place Loot_Crate icelocker at 70 12 ground sit yaw=180
+# C The west crags, the whaler run aground below them, the ice cave in the crags
+call ar_ridge x1=-58 z1=-26 x2=-44 z2=-50 h=4 top=7 r=9
+# (the whaler is wrecked further down, after the crag's smoothing - see 'reach 11-02')
+# 10-27: mouth turned inland (yaw 0): facing the sea, the mouth showed the hollow inside as a cut face
+call ar_cave x=-50 z=-40 h=4 yaw=0 al=icecaverock chest=icecavebox
+# 10-27 c: the crag built up over the cave - in a world the cave gets its own rock skin (a smooth dome draped over its
+# roof on a 1.25 m grid, sides falling 1.5 m per m out to 16 m past it, walled down to the ground where they stop: on
+# the coast that wall stood in the sea as steps). The crag's ground now holds the whole skin under it: a top over the
+# roof and the passage's arch, then ledges in rings round it (4 m apart, 6 m down each), out to the shelf under the sea; the way in (north)
+# left open between two shoulders
+brush flatten at -50 -50 r=11 s=20 frames=500 h=23
+brush flatten at -50 -42 r=7 s=20 frames=300 h=23
+brush flatten from -59 -40 to -59 -26 r=4 s=20 frames=300 h=22
+brush flatten from -43 -40 to -43 -26 r=4 s=20 frames=300 h=22
+brush flatten from -51 -40 to -51 -29 r=5 s=20 frames=300 h=21
+brush flatten from -69 -24 to -69 -52 r=4 s=20 frames=300 h=17
+brush flatten from -69 -52 to -60 -61 r=4 s=20 frames=300 h=17
+brush flatten from -60 -61 to -40 -61 r=4 s=20 frames=300 h=17
+brush flatten from -40 -61 to -31 -52 r=4 s=20 frames=300 h=17
+brush flatten from -31 -52 to -31 -21 r=4 s=20 frames=300 h=17
+brush flatten from -73 -25 to -73 -53 r=4 s=20 frames=300 h=11
+brush flatten from -73 -53 to -61 -65 r=4 s=20 frames=300 h=11
+brush flatten from -61 -65 to -39 -65 r=4 s=20 frames=300 h=11
+brush flatten from -39 -65 to -27 -53 r=4 s=20 frames=300 h=11
+brush flatten from -27 -53 to -27 -30 r=4 s=20 frames=300 h=11
+brush flatten from -77 -24 to -77 -55 r=4 s=20 frames=300 h=5
+brush flatten from -77 -55 to -63 -69 r=4 s=20 frames=300 h=5
+brush flatten from -63 -69 to -37 -69 r=4 s=20 frames=300 h=5
+brush flatten from -37 -69 to -23 -55 r=4 s=20 frames=300 h=5
+brush flatten from -23 -55 to -23 -34 r=4 s=20 frames=300 h=5
+brush flatten from -81 -22 to -81 -56 r=4 s=20 frames=300 h=-1
+brush flatten from -81 -56 to -64 -73 r=4 s=20 frames=300 h=-1
+brush flatten from -64 -73 to -36 -73 r=4 s=20 frames=300 h=-1
+brush flatten from -36 -73 to -19 -56 r=4 s=20 frames=300 h=-1
+brush flatten from -19 -56 to -19 -38 r=4 s=20 frames=300 h=-1
+brush flatten from -85 -20 to -85 -57 r=4 s=20 frames=200 h=-5
+brush flatten from -85 -57 to -65 -77 r=4 s=20 frames=200 h=-5
+brush flatten from -65 -77 to -35 -77 r=4 s=20 frames=200 h=-5
+brush flatten from -35 -77 to -15 -57 r=4 s=20 frames=200 h=-5
+brush flatten from -15 -57 to -15 -42 r=4 s=20 frames=200 h=-5
+brush flatten from -69 -24 to -58 -24 r=4 s=20 frames=200 h=12
+brush flatten from -42 -21 to -31 -21 r=4 s=20 frames=200 h=12
+brush smooth at -50 -46 r=40 s=5 frames=40
+# 10-27 d: solid cap over the whole cave box at 23 (chamfered corners), a ledge band at 20 round it, after the smooth, so no skin shows on top.
+brush flatten from -72 -27 to -72 -56 r=3.5 s=20 frames=200 h=20
+brush flatten from -72 -56 to -66 -62 r=3.5 s=20 frames=200 h=20
+brush flatten from -66 -62 to -36 -62 r=3.5 s=20 frames=200 h=20
+brush flatten from -36 -62 to -29 -55 r=3.5 s=20 frames=200 h=20
+brush flatten from -29 -55 to -29 -27 r=3.5 s=20 frames=200 h=20
+brush flatten from -60 -57 to -40 -57 r=5 s=20 frames=200 h=23
+brush flatten from -66 -53 to -35 -53 r=5 s=20 frames=200 h=23
+brush flatten from -67 -49 to -34 -49 r=5 s=20 frames=200 h=23
+brush flatten from -67 -45 to -34 -45 r=5 s=20 frames=200 h=23
+brush flatten from -67 -41 to -34 -41 r=5 s=20 frames=200 h=23
+brush flatten from -67 -37 to -34 -37 r=5 s=20 frames=200 h=23
+brush flatten from -66 -33 to -35 -33 r=5 s=20 frames=200 h=23
+brush flatten from -62 -29 to -39 -29 r=5 s=20 frames=200 h=23
+brush flatten at -74 -40 r=4 s=20 frames=150 h=15
+brush flatten at -71 -52 r=3.5 s=20 frames=150 h=10
+brush flatten at -52 -65 r=4 s=20 frames=150 h=13
+brush flatten at -32 -50 r=4 s=20 frames=150 h=16
+brush flatten at -30 -38 r=3.5 s=20 frames=150 h=9
+brush flatten from -51 -15 to -51 -23.5 r=4.5 s=20 frames=60 h=4.4
+brush auto at -50 -46 r=40 s=10 frames=25
+# (reach 11-02: the crag's smoothing reached out to the whaler's pad and raised the ground round the wreck - the
+# whaler's crate, the cave key in it, lay buried with nowhere to use it from: the wreck moved here, after the smoothing,
+# so its pad, hull and crate sit on the final ground)
+call hw_wreck x=-70 z=-12 h=2 yaw=110 obj=BoatStranded al=whaler crate=whalercrate r=9
+brush rock at -50 -43 r=15 s=10 frames=30
+place TP_IcePillar04_Snow - at -48 -69 ground sit yaw=200
+# D The supply plane (north-east): down on the flats past the village
+call ar_plane x=46 z=44 h=3 yaw=210 al=supplyplane crate=planecrate
+call rr_pad x=36 z=-38 h=3 r=10
+place TP_Moontown_Barrel02 - at 38 -36 ground sit
+# --- 11-12 (w13): the weather team's ice-core store - optional, no quest step (plan 13 row: ST ice cave; stone 2, a chest).
+# The station's weather team cut a cold store for their ice cores into a snow rise on the flats east of the barrel pad:
+# a level adit dug into the rise (kit_dig, mouth west to the bridge); the cores were thawed long ago, their chest was left. The land
+# is a new wide pad (rr_pad, 3 m) joined to the old pad by a short bridge, so the whole cave stands on dry flat ground
+# (the adit floor ~2, dug level under the 3 m pad). Ice look: plain mountain rock lightly tinted pale (one rock).
+# 18 m from the barrel and the old pad's things; the supply plane and the quest are far off.
+call rr_land x1=44 z1=-38 x2=54 z2=-38 h=3 r=8
+# (11-16 w13 build: with a pad of r 22 the den's hill mesh reached 4-6 m past the pad's edge, where the ground falls
+# into the sea - its pale skirt and rocks hung over open water. The pad r 28 now reaches well past the knoll.)
+call rr_pad x=74 z=-38 h=3 r=28
+# (11-17 w13: the straight cave (kit_st x=56 yaw=90 len=14.5 end=room hill=1) left its mouth tube in a cut through its
+# hill: sheer pale hill-skin sheets both sides of the tan mouth rock, a brown cut band; a dry foot (w13V) only added brown
+# flats. The bear den in its place (w13X/Y, dome 16) rose as a 40 m brown spire with a sky slit over the arch. Now the
+# Dark Lagoon / Varuna fuel works pattern: a snow knoll on the flat pad (hw_mount) and a level adit dug into it
+# (kit_dig), mouth b+1.5 m out at x 62.5, the room within 3 m of the knoll's heart.)
+brush flatten from 53 -38.5 to 61 -38.5 r=4.5 s=20 frames=60 h=3.2
+clear at 76 -38 r=16
+clear from 54 -39 to 48 -39 r=4
+call hw_mount x=76 z=-38 b=12 h=14
+# (11-17 w13Z: the knoll's sheer back face showed two thin pale slivers from the east (play_te_den_e); its back half
+# is smoothed to a less sheer slope, away from the mouth face and 3+ m clear of the room's end at 81.5.)
+brush smooth at 85.5 -38 r=8 s=5 frames=80
+brush auto at 85.5 -38 r=10 s=10 frames=25
+call kit_dig x=62.5 z=-38 yaw=90 len=8 flat=3 r=1.75 slope=0 room=1 roomr=3 roomlen=5 dirt=0 mush=0 stone=2 vines=0 titanium=0 light=0 as=teicestore
+prop teicestore cave.rock=plain
+prop teicestore tint.color=#d6e4ee
+prop teicestore tint.amount=0.35
+place Placeable_Lantern_Metal - at 75 -36.4 h=3 drop
+place Note_Sign teicesign at 53 -30 ground sit yaw=200
+note teicesign ICE-CORE STORE | WEATHER TEAM - ICE-CORE STORE. Cold store in the snow rise behind this sign, cut for the winter's cores. Keep the door shut. Spare gear in the back.\n- the weather team
+# cavecheck inside teicechest
+place Loot_ChestSmall teicechest at 77 -39.5 h=3 drop yaw=270
+prop teicechest obj.name=teicechest
+prop teicechest loot.refill=0
+note teicechest Ice-core chest | The weather team's chest at the back of the cold store: the cores are long thawed; their spare cells, rope and a bar of ore remain.
+loot teicechest Battery*1;TitaniumOre*1;CopperIngot*2;Rope*2
+# The new land's snowy pines, drifts and stones (Raft's Temperance is near bare: a few)
+scatter TP_PineTreeSnowy 6 at 10 -64 r=22 seed=26801
+scatter TP_PineTreeSnowy 3 at 66 6 r=14 seed=26802
+scatter TP_PineTreeSnowy 3 at -74 -22 r=5 seed=26803
+scatter TP_SnowDrift01 6 at 10 -50 r=18 seed=26804
+scatter TP_SnowDrift01 4 at 60 10 r=12 seed=26805
+scatter TP_SnowDrift01 3 at 44 42 r=10 seed=26806
+scatter SmallBoulder4 6 at -52 -34 r=16 seed=26807 free=2
+scatter "Pickup_Landmark_Tree_Pine" 3 at 36 -38 r=10 seed=26808 free=4
+scatter "Pickup_Landmark_BerryBush" 3 at 10 -50 r=12 seed=26809 free=3
+
+# --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+# --- Things to gather, as suits the island (the user, 2026-10-05): pines, flowers, berries ----------
+scatter "Pickup_Landmark_Tree_Pine" 6 at 0 0 r=43.4 seed=4524 free=5
+scatter "Pickup_Landmark_Flower_White" 4 at 0 0 r=43.4 seed=4534 free=3
+scatter "Pickup_Landmark_Flower_Blue" 4 at 0 0 r=43.4 seed=4535 free=3
+scatter "Pickup_Landmark_BerryBush" 6 at 0 0 r=43.4 seed=4544 free=3
+# --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
+call shallows r=82 deep=5 n=2
+
+# --- RAFT REMADE 10-26: the new areas' zones and notes, the two more cable drums, the secrets ---------------------------
+call hw_zone x=4 z=-48 al=ridgefootz id=ridgefoot r=6 msg="Frost Ridge. A path trodden round the hill to the weather mast on its top."
+call hw_zone x=10 z=-64 al=ridgetopz id=frostridge r=7 h=1 msg="The top of Frost Ridge. The weather mast's ladder runs up inside it - a box lashed to its deck."
+note weatherbox Weather mast box | The weather team's box on the mast deck: a drum of the reactor's cable, hauled up here before the storm.
+loot weatherbox story:cable*1;Rope*2;Bolt*2
+prop weatherbox loot.refill=0
+call hw_zone x=64 z=4 al=fishz id=fishcamp r=9 h=1 msg="The ice fishing camp. A stone hut, a sled, barrels of salted fish - and the holes in the ice frozen over."
+place Note_Paper fisherslog at 65.25 10 h=4.45 drop yaw=20
+note fisherslog Fisherman's log | ICE CAMP - FISHERMAN'S LOG\n\nThe chief came out herself for the last drum - she wants it kept away from the station in case the reactor goes. It's in my locker by the hut.\nMikkel went the short way over the bay ice. I told him not to.\nThe whalers' old cave key? Still in their wreck under the crags, if the sea left it.
+note icelocker Ice hut locker | The fisherman's locker: hooks, line, salted fish - and the chief's last drum of cable.
+loot icelocker story:cable*1;Rope*2;Scrap*2
+prop icelocker loot.refill=0
+# The whaler, its crate with the old cave key; the ice cave's chest opens only with it (a secret)
+story cavekey|Whalers' cave key|Bolt|An iron key on a strap of seal hide, from the wrecked whaler's crate.
+note whalercrate Whaler's crate | The whaler's crate: harpoon heads, blubber hooks - and an iron key on a strap of hide.
+loot whalercrate story:cavekey*1;Rope*2;Scrap*2
+prop whalercrate loot.refill=0
+call hw_zone x=-50 z=-35 al=icecavez id=icecave r=4 msg="A cave in the crags, its mouth half drifted shut - an iron-bound chest inside, locked."
+note icecavebox Whalers' chest | The whalers' iron-bound chest, kept in the cave out of the weather: their share of the last good season.
+loot icecavebox TitaniumIngot*1;TitaniumOre*2;CopperIngot*2;Leather*2
+prop icecavebox loot.refill=0
+prop icecavebox if.open=has|story:cavekey|1
+prop icecavebox else.open=message||Locked - an iron lock, old as the whalers. The fisherman's log said where their key went.
+note planecrate Supply plane's crate | The station's supply plane, down short of the strip: tins, candles, spares.
+loot planecrate Bolt*3;Glass*2;Wool*2;Scrap*3
+call treasure x=10 z=-64 r=14 n=1 seed=26898 kind=0
+prop treasure26898 treasure.loot=CopperIngot*2;TitaniumOre*1;Nail*8
+
+info title=Temperance Remade
+info author=Custom Islands
+info description=Raft's Temperance made anew, on an island as big as Raft's own: an igloo village on a snowy ridge island, Frost Ridge and its weather mast, an ice fishing camp, a wrecked whaler under the west crags, Selene's station on the terrace above it - its reactor tripped, its inner doors shut - the telescope on the peak and a snowmobile under the ice. Five cable drums, a reactor and a polar bear mother. Raft Remade's seventh island.
+island on.arrive=message||Snow, two igloos with their lamps out, a dark station on the terrace above - and the wind off the ice.
+
+story cable|Cable drum|quest:Temperance_ElectricalCable|A drum of the reactor's heavy cable - the reactor needs five.
+
+note chiefsnote Station chief's note | TEMPERANCE STATION - CHIEF'S NOTE\n\nThe storm tripped the reactor and tore out every cable run. Three drums of cable are left on the island: one in the village store, one up at the telescope where the survey team left it, and one went through the ice in the bay with Mikkel's snowmobile.\n\nWithout the reactor the inner doors stay shut - and my vault with them: the smelter plans, the refinery, the anchors.\n\nAnd something has moved into the inner hall. The big she-bear. Do not start the reactor unarmed.
+note cable1 Village store crate | The village store's crate: tinned fish, candles - and a drum of the reactor's cable.
+loot cable1 story:cable*1;Wool*2
+prop cable1 loot.refill=0
+note cable2 Survey crate | The survey team's crate by the telescope: star charts, a thermos - and a drum of cable.
+loot cable2 story:cable*1;Glass*2
+prop cable2 loot.refill=0
+note cable3 Sled crate | The crate from Mikkel's sled, under the ice: a drum of cable, his gloves.
+loot cable3 story:cable*1;Leather*2
+prop cable3 loot.refill=0
+note chiefsvault Chief's vault | The station chief's vault: the plans she kept for the day the station would run again - an electric smelter, an advanced refinery, an anchor that holds a raft in any storm.
+loot chiefsvault Blueprint_SmelterElectric*1;Blueprint_BiofuelExtractorAdvanced*1;Blueprint_AnchorStationaryAdvanced*1;Battery_Advanced*1
+prop chiefsvault loot.refill=0
+
+prop reactor obj.name=reactor
+prop reactor beh.use=Connect the cables and start the reactor
+prop reactor if.use=quest|11\ntake|story:cable|5
+prop reactor on.use=message||The cables lock in, the reactor wakes with a deep hum - lights run down the hall and the inner doors slide apart. Something big stirs behind them.\nopen|innerdoor\nsound||event:/raft/door/door_selene_open
+prop reactor else.use=message||The reactor is dead. Five cable runs are missing - the chief's note said where the drums are.
+prop innerdoorL obj.name=innerdoor
+prop innerdoorL beh.move=0,0,2.3
+prop innerdoorL beh.moveTime=1.5
+prop innerdoorL beh.moveMode=switch
+prop innerdoorR obj.name=innerdoor
+prop innerdoorR beh.move=0,0,-2.3
+prop innerdoorR beh.moveTime=1.5
+prop innerdoorR beh.moveMode=switch
+prop stationair atmo.light=#b8d4ff
+prop stationair atmo.lightAmount=0.35
+prop stationair zone.radius=13
+
+prop village zone.id=village
+prop village zone.radius=8
+prop village zone.message=The igloo village: two Moontown igloos, their lamps out, snow drifted against the doors.
+prop station zone.id=station
+prop station zone.radius=5
+prop station zone.message=Selene's station: dark, cold - the reactor room through the hall, the inner doors shut.
+prop inner zone.id=inner
+prop inner zone.radius=5
+prop inner zone.message=The inner hall - and the she-bear rising from her bed of torn insulation!
+prop bearmother creature.count=1
+prop bearmother creature.size=1.4
+prop bearmother creature.health=6
+prop bearmother creature.respawn=0
+prop bearmother creature.zone=inner
+
+quest title=The Reactor's Last Breath
+quest intro=A snowy island, an igloo village with its lamps out and Selene's station dark on the terrace above. Start at the village.
+step reach|village|1|Come to the igloo village
+step read|Station chief's note|1|Read the station chief's note
+step open|Village store crate|1|Open the village store's crate - the first drum of cable
+step open|Sled crate|1|Dive to Mikkel's snowmobile under the ice in the bay and open its crate
+step open|Survey crate|1|Climb to the telescope on the peak - the survey team left a drum there
+step reach|frostridge|1|Climb Frost Ridge below the peak to the weather mast
+step open|Weather mast box|1|Climb the weather mast and open the box on its deck - the fourth drum
+step reach|fishcamp|1|Cross the ice flats to the fishing camp
+step read|Fisherman's log|1|Read the fisherman's log in his hut
+step open|Ice hut locker|1|Open the fisherman's locker by the hut - the chief's last drum
+step collect|story:cable|5|Carry all five cable drums - one for each torn cable run
+step reach|station|1|Go up to Selene's station on the terrace
+step reach|inner|1|Connect the cables, start the reactor and go through the inner doors
+step kill|Polar bear|1|Face the polar bear mother in the inner hall
+step open|Chief's vault|1|Open the station chief's vault
+step blueprint|Blueprint_SmelterElectric|1|Take the electric smelter plans from the chief's vault
+step blueprint|Blueprint_BiofuelExtractorAdvanced|1|Take the advanced biofuel extractor plans from the chief's vault
+step blueprint|Blueprint_AnchorStationaryAdvanced|1|Take the advanced stationary anchor plans from the chief's vault
+quest done=The vault opens on the chief's plans: an electric smelter, an advanced refinery, an anchor for any storm. Behind you the reactor hums, and the station's lights burn over the snow again.
+quest reward=Wool*4;Plank*8;Glass*2
+
+# Buried treasure (one of the story line's last islands): titanium ore on top of Raft's own treasure loot - the metal detector finds it, the shovel digs it
+call treasure x=0 z=0 r=30 n=1 seed=8805
+prop treasure8805 treasure.loot=TitaniumOre*3
+
+# --- RAFT REMADE 10-27: groundall - rocks the scatters/randomizer left off a slope or edge (CIGroundIslands): taken away by their
+# bounds centre (the report's point; "body", as a rock's pivot can stand a metre or more off it)
+clear at -60.92 -36.48 r=0.5 all body only=SmallBoulder4
+
+# (reach 11-02: two of the randomizer's loot boxes left on the crag's ledges over the ice cave, 15 and 20 m up a wall
+# with no way up: taken away)
+clear at -29.3 -26.1 r=1.2 all only=^Loot_
+clear at -29.3 -24.1 r=1.2 all only=^Loot_
+
+# (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
+#     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
+#     as on Caisson Yard; a pit or a dive shaft keeps its depth)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+save Temperance Remade

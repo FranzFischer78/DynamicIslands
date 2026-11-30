@@ -1,0 +1,324 @@
+# Freehold Shoal - the epilogue of the library's plan The City That Never Sank (SL13, Highwater), only when the stranger
+# chose FREE on the Crown
+# A sandy shoal outside the city where the Rookery's people start over: frames of new huts (roofs on posts, walls still
+# missing), stacks of planks, a hen coop, berry bushes, a well with a crank, the Rookery's boats pulled up on the beach.
+# Quest "Freehold" (15 steps, STORY 10-24: Maud's chalk on the founding board, Pip's driftwood tram line and its crank,
+# Rook's van with Pip's tin tram, the drowned squatters' cash tin, Ines's spyglass on the lookout; the founding bell
+# machine gone): the landing, the founding board, three plank bundles, the well, a hen for the coop, the first night.
+#
+# Points: the shoal 0 0 (r about 34, levelled at 1.5 round 0 0); the landing 0 -18; the founding board -3 -10; the hut
+# frames round 0 4; the well 8 -4; the coop 12 8; the plank bundles at -10 6, 4 14, 14 -10.
+include lib_sea
+include lib_rt
+include lib_huts
+include lib_features
+include lib_verdance
+include lib_highwater
+include lib_areas
+include lib_caves
+# RESIZE 10-24: Radius 34 -> 60 (Height 3 -> 3), the old content moved 5.3 -13.3 as one frame (push) so its sea side stays at the coast; the island grows behind it.
+# DEEP 10-24: Lookout Hill: Freehold's first watch on a hill over the shoal, the first squatters' hut drowned off the beach, and a founding bell.
+# DEEP 10-24: Radius 60 -> 80 (the user: Raft-big islands, 80-95), the old content frame moved on 7.4 -18.6 to stay at the coast.
+new
+gen Trees=0.25 Bushes=0.35 Rocks=0.2 Harvest=0.4 BeachThings=0.4
+gen Seed=13961 Radius=80 Height=3 Roughness=0.2 Peaks=1 Shape=0 Style=0 PeakShape=0.3 Cliffs=0 BeachWidth=1
+gen Water=0.4 SeaRocks=0.2 SeaFinds=0.4 Sunken=0.1 Hostiles=0 Friendly=0.4 SeaLife=0.4
+generate
+push at 12.7 -31.9
+
+# --- Terrain: the shoal levelled for building -------------------------------------------------------------------------
+brush flatten at 0 0 r=13 s=20 frames=300 h=1.5
+pop
+# --- DEEP 10-24 terrain: Lookout Hill (south-west, summit 26 m, base r 24), its trail, the drowned squatters' hut (-12 m) ------------
+call hw_mount x=-26 z=-54 b=24 h=26
+call hw_trail x=-26 z=-54 b=24 h=26 a0=25.71 turn=300 n=40 h0=3
+brush flatten at -25.09 -66.07 r=2.6 s=20 frames=200 h=14.5
+clear at -25.09 -66.07 r=3
+call hw_basin x=-74 z=6 r=14 h=-12
+brush flatten at -58 -22 r=4 s=8 frames=60
+clear at -58 -22 r=6
+brush flatten at -25.5 8.8 r=5 s=8 frames=40
+origin
+clear at -25.5 8.8 r=6
+push at 12.7 -31.9
+clear at 0 0 r=13
+clear from 0 -10 to 0 -24 r=4
+
+# --- The landing: boats on the beach, the founding board ---------------------------------------------------------------
+place BoatMini - at -4 -20 ground sit yaw=20
+place RT_PlasticBoat - at 4 -21 ground sit yaw=-15
+place Note_Board founding at -3 -10 ground sit yaw=0
+place Zone_Trigger landingzone at 0 -16 ground y=1.5
+
+# --- New huts: roofs on posts, walls not yet up --------------------------------------------------------------------
+push at -8 2 h=1.5
+call stilt_hut y=2.6 w1=none w2=none w3=none w4=none w5=none w6=none
+place Placeable_Bed_Hammock - at 2.25 3.3 y=2.6 sit
+pop
+push at 2 2 h=1.5
+call stilt_hut y=2.6 w1=none w2=none w3=none w4=none
+pop
+push at -2 -6 h=1.5
+call hw_stall w=3 d=2
+place Placeable_CookingStand_Food_One - at 1.5 1.5 y=0.1 sit
+place Placeable_Lantern_Metal firstfire at 3 1.5 y=0.1 drop
+place Note_Paper firstnight at 3.8 1 y=0.1 drop
+pop
+
+# --- STORY 10-24: Pip's driftwood tram line along the beach, its crank (the engine), Pip's note -------------------------
+line Block_Foundation from -12 -13 to -6 -13 step=1.5
+call crank x=-13.5 z=-13 yaw=90 alias=tramcrank
+call hw_note x=-9 z=-15 yaw=0 al=pipline
+
+# --- The plank bundles -------------------------------------------------------------------------------------------------
+place Loot_ChestSmall bundle1 at -10 6 ground sit yaw=40
+place Loot_ChestSmall bundle2 at 4 14 ground sit yaw=200
+place Loot_ChestSmall bundle3 at 14 -10 ground sit yaw=300
+
+# --- The well and its crank -----------------------------------------------------------------------------------------
+place Placeable_WaterTank - at 8 -4 ground sit
+call crank x=9.5 z=-2.5 yaw=270 alias=wellcrank
+
+# --- The hen coop and the hens; berries; a planter -----------------------------------------------------------------
+line Block_Wall_Fence_Rope from 9.75 5 to 15.75 5 step=1.5
+line Block_Wall_Fence_Rope from 9.75 11 to 15.75 11 step=1.5
+place Bird_Nest coop at 15 8 ground sit
+place Creature_Chicken hens at 12 8 ground
+place Creature_Chicken wildhens at -14 -4 ground
+scatter Pickup_Landmark_BerryBush 4 at -12 10 r=6 seed=13962 free=2
+place Placeable_Cropplot_Medium - at 4 -12 ground sit
+place Placeable_Cropplot_Medium - at 7.5 -12 ground sit
+scatter "Pickup_Landmark_Tree_Palm 1" 3 at 16 16 r=8 seed=13963 free=3
+call shallows x=-5.3 z=13.3 r=88 deep=4 n=2 seed=13964
+call hw_reef x=20 z=-18 r=4 seed=13965
+call hw_skyline x=60 z=140 a=skyline
+pop
+
+# --- DISCOVERIES 10-24 (optional, no quest needs them): camp + note; Van_4 + chest; hatch with a chest; viewpoint ---
+place campfire_1 - at -25.5 8.8 ground sit
+place Balboa_DecorationPrefabBase_SimpleTent - at -22.5 10.8 ground sit yaw=317
+place "Box Small" - at -27.5 11.3 ground sit
+place Note_Paper dnote at -27.5 11.3 ground y=1.6 drop yaw=20
+note dnote Fleet runner's note | Waiting for the Free Fleet's boat. Three days now.\nI hid my share where the Authority won't look. You won't either, unless you dig.
+place Van_4 dvan at 17 21 ground yaw=77
+prop dvan tint.color=#6b4a32
+prop dvan tint.amount=0.5
+place Loot_ChestSmall dwreckchest at 13 24 ground sit yaw=17
+note dwreckchest Salvage chest | A salvager's chest: copper, bolts and a coil of rope.
+loot dwreckchest CopperIngot*2;Bolt*2;Rope*2
+prop dwreckchest loot.refill=0
+call hatchcache x=-17 z=-21 r=4 seed=14051 alias=dhatch chest=dhatchchest items=MetalIngot*2;CopperIngot*2;Bolt*3
+place Zone_Trigger dview at -9.7 25.2 ground
+prop dview zone.id=freehold_shoal_view
+prop dview zone.radius=7
+prop dview zone.repeat=never
+prop dview zone.message=A small free place on a big sea - and behind it, the drowned city, quiet now.
+
+# --- Areas (10-24: every story island has places all over it and its quest crosses it): the dune in the north (buried salvage), the
+# hauled-up van in the east, the old squatter's shack in the west
+call ar_ridge x1=-35 z1=32 x2=-5 z2=45 h=7 top=4 r=7
+call ar_plants_hill x=-20 z=38 r=18 seed=13181
+call hw_zone x=-20 z=38 al=dunetop id=dune_top r=6 msg="The dune: the highest ground on the shoal. From here you can see the Crown's roofs - small now, and far behind you."
+call treasure x=-20 z=38 r=10 n=2 seed=13183
+prop treasure13183 treasure.loot=TitaniumOre*2;CopperOre*1
+call hw_wreck x=42 z=-8 h=2 yaw=100 obj=Van_5 al=hauledvan crate=hauledcrate r=9
+call ar_ruin x=-40 z=-16 h=3 yaw=0 al=squattershack
+call hw_note x=-37.5 z=-20.5 yaw=10 al=squatterslate
+call ar_plants_hill x=30 z=35 r=12 seed=13182
+
+# --- DEEP 10-24 (the user: one hour per island - real height, a big climb, a deep dive): Lookout Hill: Freehold's first watch on a hill over the shoal, the first squatters' hut drowned off the beach, and a founding bell. ------
+# the climb: the trail spirals up from the north-east foot; on the summit the Freehold lookout (7 storeys, a ladder inside), its deck chest
+# and a zipline down to the hub (the shortcut back); the dive: the squatters' hut on a basin floor -12 m down, an air pocket
+# in its front room; the hub: the Founding bell that wants both, the notice; secrets: the trail ledge cache, the summit treasure,
+# the sunk boat's crate
+call hw_zone x=-15.15 z=-31.47 al=fh_trailz id=fh_trail r=5 msg="The trail up Lookout Hill starts here - cut into the slope, round and up."
+call hw_zone x=-26 z=-54 al=fh_summitz id=fh_summit r=8 h=1 msg="The top of Lookout Hill. The whole island below, the city beyond it, and the Freehold lookout still higher."
+call hw_mast x=-23.17 z=-56.83 h0=26 lv=7 a=fh_mast chest=fh_topchest top=Placeable_Flag_05
+place ZiplinePath_Landmark fh_zip at -25.26 -52.37 h=27.35
+# (c3 round 4, 11-21: the far end where the save moved it back in c3z38 - its rope was in the ground between the ends)
+zipto fh_zip -54.09 -27.29
+prop fh_zip zip.slack=-1.73
+place Loot_ChestSmall fh_ledge at -25.09 -66.07 ground sit yaw=355.71
+call treasure x=-23.17 z=-51.17 r=5 n=1 seed=14038 kind=0
+prop treasure14038 treasure.loot=CopperOre*2;MetalOre*2;TradeToken*1
+place Creature_Goat fh_goats at -11.62 -27.94 ground
+prop fh_goats creature.count=2
+place Creature_Goat fh_summitgoat at -28.12 -56.12 ground
+prop fh_summitgoat creature.count=1
+scatter "Pickup_Landmark_Copper 1" 2 at -26 -54 r=20 seed=14042 free=2
+scatter "Pickup_Landmark_Clay 1" 2 at -26 -54 r=22 seed=14043 free=2
+scatter "Pickup_Landmark_Rock 1" 2 at -26 -54 r=18 seed=14044 free=2
+call hw_sunkhouse x=-74 z=6 h=-12 yaw=0 a=fh_sunk chest=fh_deepchest air=fh_air bub=fh_airbub dal=fh_sunkdoor
+call hw_zone x=-74 z=6 al=fh_deepz id=fh_deep r=7 h=1 msg="The squatters' hut, 12 metres down. The front room still holds a pocket of air."
+place RT_PlasticBoat fh_sunkboat at -66 8 ground sit yaw=35
+prop fh_sunkboat tint.color=#5a5048
+prop fh_sunkboat tint.amount=0.45
+place Loot_Crate fh_boatcrate at -67 2 ground sit yaw=10
+prop fh_boatcrate loot.refill=0
+call hw_reef x=-81 z=11 r=3 seed=14046
+place Creature_PufferFish fh_puffers at -80 -1 h=-8
+prop fh_puffers creature.count=2
+story fh_top|Ines's spyglass|Bolt|Ines Marlowe's brass spyglass, left in the Freehold lookout's deck box.
+story fh_deep|Squatters' cash tin|Bolt|The first squatters' cash tin, drowned with their hut - Freehold's first purse.
+note fh_topchest Freehold lookout deck box | A box lashed to the deck rail at the top of the Freehold lookout.
+loot fh_topchest story:fh_top*1;Scrap*2;Bolt*2
+prop fh_topchest on.open=message||Ines's brass spyglass, wrapped in her diving shirt, and a chalk note: For you. Look out past the piles on a clear day - there is a light on the old Concord band that nobody in Highwater ever answered. I am going to answer it. Come if you like. - I.M.
+note fh_deepchest Squatters' hut strongbox | A strongbox in the back room of the squatters' hut.
+loot fh_deepchest story:fh_deep*1;TradeToken*2;Plastic*2
+prop fh_deepchest on.open=message||The cash tin, rusted shut and still heavy. Scratched on the lid: FREEHOLD - FOR WHOEVER COMES NEXT. Thirty years ago the first squatters had the same idea, and the Authority drowned their hut for it. Maud will want it on the founding board.
+note fh_ledge Climber's cache | A climber's cache on a ledge off the trail - rope, a flask, a few bolts.
+loot fh_ledge Rope*2;Bolt*2;Scrap*2
+prop fh_ledge loot.refill=0
+loot fh_boatcrate Plastic*3;Scrap*2;MetalIngot*1
+prop fh_ledge if.open=has|Tangaroa_KeyCard|1
+prop fh_ledge else.open=message||A card lock on the box - a Tangaroa keycard would open it.
+
+# --- Settings, story items, notes, behaviours, quest ------------------------------------------------------------------
+info title=Freehold Shoal
+info author=Custom Islands
+info description=A sandy shoal outside Highwater, where the Rookery's people start over: hut frames on posts, a well, a hen coop, berries, and boats pulled up on the beach. The epilogue of The City That Never Sank.
+island on.arrive=message||Boats on the beach. Hammering. Somebody is singing. The Rookery has come ashore.
+
+story plankbundle|Plank bundle|Placeable_PaperBundle|A bundle of planks for the Freehold's huts.
+story wellwater|Well running|Bolt|You wound the Freehold's well crank - the first clean water of their own.
+
+prop skyline tint.color=#8a9098
+prop skyline tint.amount=0.3
+prop hens creature.count=2
+prop wildhens creature.count=2
+prop firstnight beh.hidden=1
+prop firstnight obj.name=firstnight
+
+prop wellcrank beh.use=Wind the well crank
+prop wellcrank if.use=!signal|well
+prop wellcrank on.use=signal||well\ngive||story:wellwater*1\nshow|firstnight\nsound||event:/raft/radar/lever\nmessage||The rope creaks round. The bucket comes up full - fresh water, nobody's but theirs.
+prop wellcrank else.use=message||The well is running.
+
+note founding Freehold founding | FREEHOLD - FOUNDED THE NIGHT OF THE STORM\n\nNo Authority. No Fleet. No Union.\n\nEveryone here owns a share of the well, the coop and the boats. Bring planks. Mind the hens.\n\n(Under it, chalked in a careful old hand: Stranger - you spoke for us on the roofs, and they heard you, which is more than they ever did for me. We took the boats the same night. Two thousand of us went up to the Rookery from Lowstreet; nine hundred came on to the shoal. The rest will follow when the roofs stop shaking.\n\nThe well wants winding, the huts want planks, and the hens want catching, in that order of temper. Pip wants all three and a tram line. Ask her - she is at the end of the driftwood rails, by the boats. - Maud Penn)
+note firstnight Freehold's first night | Pinned by the first fire, in two hands, one careful and old, one large and wobbly -\n\nOur first night on our own shoal. The children drank from our own well. Nobody counted the cups.\n\nThe Crown sent a boat at dusk: Nell Abernethy, with the Councillor's last page and a pardon nobody asked for. We gave her soup. She is staying the night. She says the Fleet and the Union are still arguing on the roofs, and that the piles hold.\n\nJonah would have liked this place. He liked anywhere with a straight line in it.\n\n(The wobbly hand: THE TRAM RAN NINE TIMES. NAN RODE IT ONCE. SHE SAYS SHE DID NOT BUT SHE DID.)\n\nWhoever you were - stranger, the one who spoke for us - there's a hut here with your name on it, and a seat on the tram that is always yours.\n\n- Maud and Pip Penn
+note bundle1 Plank bundle | Planks tied with rope, a bundle saved from the city.
+note bundle2 Plank bundle | Planks tied with rope, a bundle saved from the city.
+note bundle3 Plank bundle | Planks tied with rope, a bundle saved from the city.
+loot bundle1 story:plankbundle*1;Plank*4
+prop bundle1 loot.refill=0
+loot bundle2 story:plankbundle*1;Plank*4
+prop bundle2 loot.refill=0
+loot bundle3 story:plankbundle*1;Plank*4;Egg*2;Feather*2
+prop bundle3 loot.refill=0
+
+prop landingzone zone.id=landing
+prop landingzone zone.radius=4
+prop landingzone zone.message=Freehold Shoal. The Rookery's boats, pulled up on the sand.
+
+note hauledcrate Rook's van crate | The Freeholders hauled this van out of the shallows with ropes and oxen. In the crate, on top of the rope and the ingots, wrapped in a clean handkerchief: a little blue tin tram, with a dent.\n\nA card is tied to it, in a pedlar's flourish -\n\nFor the Tramway Manager, with the compliments of Rook. Paid in full.\n\nI took a tram for a flask of water when water was dear. Water is not dear on the shoal - they have a well, and nobody counts the cups. So the tram goes back. If anybody asks, Rook was robbed, and it was a very large stranger with a chalk hook, and there were six of them.\n\n- R.
+story tintram|Pip's tin tram|Bolt|A little blue tin tram with a dent - Pip Penn's, back from Rook the pedlar.
+story tramrun|Freehold tramway running|Bolt|Pip's tin tram, running on the driftwood line from the beach to Nan's hut.
+loot hauledcrate story:tintram*1;Plastic*2;Rope*3;MetalIngot*2
+note pipline Pip's tram line | Weighed down with a shell -\n\nTHE FREEHOLD TRAMWAY. Route 1: Beach to Nan's hut. Stops: Boats, Board, Well, Nan.\n\nI have laid the rails out of driftwood. Mr Carver from the Union helped with the hard bits and said tramways are not built in a day. I said this one is.\n\nThere is only one problem. I have no tram. My tram is the little blue one with the dent, and Rook the pedlar has it, because I swapped it for Nan's water. Rook has a van somewhere on this shoal - the Freeholders hauled it out of the sea. If you find him, tell him I can pay. I have nine buttons and a gull egg (empty).\n\nThe crank at the end of the line is the engine. You wind it. I do the shouting.\n\n- Pip Penn, Tramway Manager
+prop tramcrank beh.use=Wind the tramway crank
+prop tramcrank if.use=has|story:tintram|1\n!signal|tram
+prop tramcrank on.use=signal||tram\ngive||story:tramrun*1\nsound||event:/raft/radar/lever\nmessage||You set the little blue tram on the driftwood rails and wind. It rattles all the way down the line to the boats, and Pip runs beside it shouting the stops - Boats! Board! Well! Nan!
+prop tramcrank else.use=message||A crank at the end of a driftwood tram line - and no tram on it. Pip's note says Rook the pedlar has it.
+note squatterslate Old squatter's slate | Chalked on a slate inside the shack:\n\nI lived here eleven years before any of them came. Nobody counted my cups either.\nWelcome, Freehold. Mind the well - it is sweet at low tide only.
+quest title=Freehold
+quest intro=The Rookery has left the city for a shoal of its own - Maud Penn's boats, nine hundred people, and Pip with a tram line to build. Land with them.
+step reach|landing|1|Land on Freehold Shoal
+step read|Freehold founding|1|Read the founding board - and Maud's chalk under it
+step read|Pip's tram line|1|Read Pip's note at the end of her driftwood tram line
+step collect|story:plankbundle|3|Find three plank bundles in the small chests around the shoal
+step collect|story:wellwater|1|Wind the well crank
+step catch|Chicken|1|Catch a hen for the coop
+step read|Old squatter's slate|1|Read the slate in the old squatter's shack, the ruin on the shoal
+step reach|fh_deep|1|Dive to the first squatters' hut, drowned off the shore
+step collect|story:fh_deep|1|Bring up their cash tin from its back room - Freehold's first purse
+step reach|dune_top|1|Climb the dune, the highest sand on the shoal, and look back at the Crown
+step open|Rook's van crate|1|Find Rook the pedlar's van, hauled up on the beach, and open its crate
+step collect|story:tramrun|1|Set Pip's tin tram on the driftwood line and wind the tramway crank
+step reach|fh_summit|1|Climb Lookout Hill, the tall hill on the shoal
+step collect|story:fh_top|1|Climb the Freehold lookout and take what Ines left in its deck box
+step read|Freehold's first night|1|Read the note by the first fire
+quest done=The Freehold has its first night, its first purse and its first tram. Highwater is behind you - and somewhere out on the old Concord band, the light Ines saw is still calling.
+quest reward=HoneyComb*2;TradeToken*4
+
+# --- 10-25: the open sand filled - hills where nothing stands, a ruin on the biggest, a wreck, plants over all
+# (plan.py from the built island: every hill at least 8 m clear of anything the recipe placed; frame = the land centre)
+origin
+# hill 1: 40 m across, 15 m over the sea
+brush flatten at 40 54 r=20 s=20 frames=600 h=5.2
+brush flatten at 40 54 r=14.4 s=20 frames=600 h=9.8
+# (11-11 w04: a spur south over the squatters' shelter cave, so the dug way and its room lie deep under the hill)
+brush flatten at 40 41 r=5 s=20 frames=600 h=9.8
+brush flatten at 40 54 r=9.0 s=20 frames=600 h=13.5
+brush flatten at 40 46.5 r=4.5 s=20 frames=600 h=13.5
+brush flatten at 40 54 r=6 s=20 frames=500 h=15
+brush smooth at 40 54 r=23.0 s=5 frames=70
+brush flatten at 40 54 r=6 s=20 frames=400 h=15
+brush auto at 40 54 r=24.0 s=10 frames=25
+clear at 40 54 r=23
+# hill 2: 36 m across, 14 m over the sea
+brush flatten at -10 68 r=18 s=20 frames=600 h=4.9
+brush flatten at -10 68 r=13.0 s=20 frames=600 h=9.1
+brush flatten at -10 68 r=8.1 s=20 frames=600 h=12.6
+brush flatten at -10 68 r=6 s=20 frames=500 h=14
+brush smooth at -10 68 r=20.7 s=5 frames=70
+brush flatten at -10 68 r=6 s=20 frames=400 h=14
+brush auto at -10 68 r=21.6 s=10 frames=25
+clear at -10 68 r=21
+# hill 3: 32 m across, 12 m over the sea
+brush flatten at -64 -30 r=16 s=20 frames=600 h=4.2
+brush flatten at -64 -30 r=11.5 s=20 frames=600 h=7.8
+brush flatten at -64 -30 r=7.2 s=20 frames=600 h=10.8
+brush flatten at -64 -30 r=6 s=20 frames=500 h=12
+brush smooth at -64 -30 r=18.4 s=5 frames=70
+brush flatten at -64 -30 r=6 s=20 frames=400 h=12
+brush auto at -64 -30 r=19.2 s=10 frames=25
+clear at -64 -30 r=19
+# a ruin on hill 1: someone lived up here before the water rose
+call ar_ruin x=40 z=54 h=15 yaw=200 w=3 d=2 al=fillfsruin
+call ar_plants_hill x=40 z=54 r=20 seed=5600
+call ar_plants_hill x=-10 z=68 r=18 seed=5610
+call ar_plants_hill x=-64 z=-30 r=16 seed=5620
+call ar_plants_hill x=-54 z=-48 r=12 seed=5630
+call ar_plants_hill x=-48 z=26 r=12 seed=5640
+call ar_plants_hill x=8 z=48 r=12 seed=5650
+call ar_plants_hill x=68 z=4 r=12 seed=5660
+call ar_plants_hill x=0 z=2 r=12 seed=5670
+call ar_plants_hill x=-2 z=-72 r=12 seed=5680
+call ar_plants_hill x=50 z=-52 r=12 seed=5690
+call ar_plants_hill x=24 z=2 r=12 seed=5700
+call ar_plants_hill x=-38 z=46 r=12 seed=5710
+call ar_plants_hill x=-44 z=-70 r=12 seed=5720
+
+# (generator stones left in the air by the shaping - taken out, 10-25)
+clear at -5.86 33.61 r=1 only=SmallBoulder2
+clear at -35.79 45.55 r=1 only=SmallBoulder2
+clear at -36.6 -14.69 r=1 only=SmallBoulder2
+clear at 21.88 36.42 r=1 only=SmallBoulder2
+clear at 22.68 39.76 r=1 only=SmallBoulder2
+clear at 23.26 33.06 r=1 only=SmallBoulder2
+clear at 29.11 26.19 r=1 only=SmallBoulder2
+# --- 11-11 (w04): the squatters' shelter cave (plan 04 row: ST shelter cave; dirt 3, mushrooms 2, chest).
+# No quest step. Before the first huts stood, the squatters slept in a hollow they dug into the foot of hill 1 (the ruin
+# hill) on the open north-east sand, its mouth turned south to the landing; a few blankets and a tin chest are still in
+# it. A dug tunnel (the Dig brush; the den on its own mound showed holes in its shell and was dropped, 11-11) from the
+# sand at 40 32.6 (the foot of a spur of the hill), climbing 8 deg north in under it to a dry room round 40 47 (its end 48.2); the chest
+# past the room's end. Away from Rook's van, the salvage
+# chest and the view (cavecheck).
+origin
+clear at 40 33 r=3.5 only=(?i)boulder|rock|tree|bush|bamboo|plant|palm
+call kit_dig x=40 z=32.6 yaw=0 len=13 flat=0 r=1.75 slope=8 room=1 roomr=2.5 roomlen=4 dirt=3 mush=2 stone=0 vines=0 titanium=0 as=fhshelter
+prop fhshelter cave.rock=plain
+# cavecheck inside fhshelterchest
+place Loot_ChestSmall fhshelterchest at 40.2 49.6 h=6.5 drop yaw=200
+prop fhshelterchest obj.name=fhshelterchest
+prop fhshelterchest loot.refill=0
+note fhshelterchest Squatters' tin chest | The squatters' tin chest at the back of the shelter: what they kept dry before there was a roof on the shoal.
+loot fhshelterchest Rope*2;Nail*6;CopperIngot*1;Plastic*2
+
+# (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
+#     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
+#     as on Caisson Yard; a pit or a dive shaft keeps its depth)
+# (keep=, lib 3.5.1 minor fixes 11-23: the talus filled or buried the sunk house's dive site - the house, the boat, its crate and the puffers - left as built)
+# (walls=, lib 3.5.1 extra fixes 11-23: the kept walls still showed as bare sheets - no talus there, so the pit keeps its depth, but rock is stood on its faces)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low walls=-72,6,16
+save Freehold Shoal

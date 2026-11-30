@@ -1,0 +1,478 @@
+# Spirecrest Roofs - an island of the library's plan The Sunken Kingdom (sea level; chapter 1, the rooftops)
+# Five drowned skyscraper tops stand out of the clear sea, the city's streets 7 m below them. Fallen antenna masts are
+# laid as footbridges from the middle tower (the beacon tower, the Network's surface beacon still blinking on its roof)
+# to the four others: a roof garden (birch and flowers in planter boxes) to the north, a hen coop under a roof on posts
+# to the south. Coral grows up the tower walls from the seabed. Quest "The Rooftops" (13 steps): the beacon roof, the
+# distress card, the screechers, the Receiver plans in the beacon hut, the antenna plans on the bridge mast, the
+# caretaker's diary.
+#
+# Points (metres over the sea): the seabed at -7 (r 28 round 0 0); every tower 4 storeys from the seabed, its roof at
+# 5 m. Towers (6 x 9 m): beacon x -3..3, z -4.5..4.5; east x 12..18; west x -18..-12 (both z -4.5..4.5); garden (north)
+# x -3..3, z 11.5..20.5; coop (south) z -20.5..-11.5. Bridges on the middle line of each side.
+include lib_features
+include lib_huts
+include lib_gravity
+include lib_rt
+include lib_sunken
+new
+gen Trees=0.22 Bushes=0.28 Rocks=0.35 Harvest=0.1 BeachThings=0.2
+# RESIZE 10-24: Radius 30 -> 85 (an atoll: the city's rubble ring round a drowned lagoon; the tower complex in the middle
+# stays as it was - its mast bridges span at most 12 m - and the lagoon floor grows round it)
+gen Seed=10101 Radius=85 Height=12 Roughness=0.3 Peaks=3 Shape=1 Style=0 BeachWidth=0.1 Cliffs=0.2 PeakShape=0.5
+gen Water=0.6 SeaRocks=0.3 SeaFinds=0.3 Sunken=0.3 Hostiles=0 Friendly=0 SeaLife=0.3
+generate
+elevation 0
+
+# --- Terrain: the drowned street level at -7 ---------------------------------------------------------------------------
+brush flatten at 0 0 r=46 s=20 frames=400 h=-7
+# discoveries: a level spot for the camp on the ring
+# (11-26 REACH: that spot lay 3 m under the sea - the tent, the fire and the note's box on the lagoon floor, the note
+# out of reach: raised to a rubble mound 1.2 m over the water, its sides smoothed so a swimmer climbs out onto it)
+brush flatten at 4 63 r=6 s=20 frames=300 h=1.2
+brush smooth at 4 63 r=9 s=6 frames=20
+origin
+clear at 0 0 r=44
+clear at 4 63 r=6
+
+# --- The five tower tops (railing round each roof, open where a bridge or a ladder arrives) -------------------------
+call tower x=3 z=0 h=-7 n=4 a=towers
+call tower x=18 z=0 h=-7 n=4 a=towers
+call tower x=-12 z=0 h=-7 n=4 a=towers
+call tower x=3 z=16 h=-7 n=4 a=towers
+call tower x=3 z=-16 h=-7 n=4 a=towers
+prop towers tint.color=#7d8a8c
+prop towers tint.amount=0.35
+push at 3 0 h=5
+call rt_railing y=0 bm=none fm=none lm=none rm=none
+pop
+push at 18 0 h=5
+call rt_railing y=0 lm=none
+pop
+push at -12 0 h=5
+call rt_railing y=0 lm=none rm=none
+pop
+push at 3 16 h=5
+call rt_railing y=0 fm=none
+pop
+push at 3 -16 h=5
+call rt_railing y=0 bm=none fm=none
+pop
+
+# --- Fallen masts as footbridges from the beacon tower to the four others ------------------------------------------
+# (push at h=0: the mast poles use y=, which at top level is above the ground - the street at -7 - so they hung 7.5 m
+# under the decks; inside a push at the sea line y= is the same height as h=, rg8a2 11-28)
+push at 0 0 h=0
+call mastbridge x1=3 x2=12 z=0 h=5
+call mastbridge x1=-12 x2=-3 z=0 h=5
+call mastbridgez z1=4.5 z2=11.5 x=0 h=5
+call mastbridgez z1=-11.5 z2=-4.5 x=0 h=5
+pop
+# (each mast deck stops 0.75 m short of the roofs at both ends - a gap a walker falls through to the street: a short
+# deck piece closes each, G1 10-31)
+ramp Block_Floor_Tier3 from 3 0 5 to 3.75 0 5 len=1.5 top=0
+ramp Block_Floor_Tier3 from 11.25 0 5 to 12 0 5 len=1.5 top=0
+ramp Block_Floor_Tier3 from -12 0 5 to -11.25 0 5 len=1.5 top=0
+ramp Block_Floor_Tier3 from -3.75 0 5 to -3 0 5 len=1.5 top=0
+ramp Block_Floor_Tier3 from 0 4.5 5 to 0 5.25 5 len=1.5 top=0
+ramp Block_Floor_Tier3 from 0 10.75 5 to 0 11.5 5 len=1.5 top=0
+ramp Block_Floor_Tier3 from 0 -11.5 5 to 0 -10.75 5 len=1.5 top=0
+ramp Block_Floor_Tier3 from 0 -5.25 5 to 0 -4.5 5 len=1.5 top=0
+
+# --- Ladders up from the water: the coop tower's south face, the west tower's west face -------------------------------
+# (fixA 11-03, REACH: from the water nothing could take hold of the coop ladder (a swimmer's hand at the water line meets
+# the wall, not the rungs) - the ladder moved onto the window panel, and a boat landing (a deck tile on two posts down to
+# the street) in front of its foot: climb out of the water onto it (0.3 m), then up the ladder; the ladder stands 0.5 m off
+# the wall, since at 0.2 m the window frame kept the walks from taking hold of it)
+# (11-26 REACH scp: the deck stood in front of the ladder, over the climber - a swimmer took hold under it and climbed
+# into its underside. The landings now stand beside the ladders, against the wall: the ladder's front is open water,
+# step off the deck sideways onto it. The west tower's ladder, 0.2 m off the wall and facing it as the coop's did before
+# fixA, its rungs walled in, now faces out 0.5 m off the window panel with its own landing)
+place LandmarkLadder_6m - at -1 -21.0 h=-1.2 yaw=180
+place Block_Floor_Tier3 - at -2.5 -21.25 h=0.3
+place Block_Pillar_Tier3 - at -2.9 -21.55 h=-7.6
+place Block_Pillar_Tier3 - at -2.9 -21.55 h=-5.05
+place Block_Pillar_Tier3 - at -2.9 -21.55 h=-2.5
+place Block_Pillar_Tier3 - at -2.1 -21.55 h=-7.6
+place Block_Pillar_Tier3 - at -2.1 -21.55 h=-5.05
+place Block_Pillar_Tier3 - at -2.1 -21.55 h=-2.5
+place LandmarkLadder_6m - at -18.5 0 h=-1.2 yaw=270
+place Block_Floor_Tier3 - at -18.75 1.5 h=0.3
+place Block_Pillar_Tier3 - at -19.05 1.1 h=-7.6
+place Block_Pillar_Tier3 - at -19.05 1.1 h=-5.05
+place Block_Pillar_Tier3 - at -19.05 1.1 h=-2.5
+place Block_Pillar_Tier3 - at -19.05 1.9 h=-7.6
+place Block_Pillar_Tier3 - at -19.05 1.9 h=-5.05
+place Block_Pillar_Tier3 - at -19.05 1.9 h=-2.5
+
+# --- The beacon roof: the beacon hut (distress card, the Receiver plans), the beacon mast and its light ---------------
+push at -2.5 0.5 h=5
+call hut w=2 d=2 y=0.05
+place "Box Small" - at 0.8 2.3 y=0.05 sit
+place Note_Paper distresscard at 0.8 2.3 y=1.65 drop yaw=15
+place Loot_Chest beaconchest at 2.2 2.2 y=0.05 sit yaw=270
+pop
+place Antenna_pole - at 2.2 -3.6 h=5 sy=1
+place Antenna_pole - at 2.2 -3.6 h=11.3 sy=0.6
+place TP_RotatingRedLight beaconlight at 2.2 -3.6 h=15.2 drop
+place Zone_Trigger beaconzone at 0 -2 h=6
+place Creature_StoneBird screechers at 0 0 h=14
+
+# --- The mast toolbox in the middle of the east bridge (the antenna plans) --------------------------------------------
+place Loot_ChestSmall masttoolbox at 7.5 0 h=5 sit yaw=0
+
+# --- The roof garden (north tower): planter boxes with birch and flowers, the caretaker's diary ----------------------
+place Block_Foundation - at -1.5 13.5 h=5.68
+place Block_Foundation - at 1.5 13.5 h=5.68
+place Block_Foundation - at -1.5 18.5 h=5.68
+place Block_Foundation - at 1.5 18.5 h=5.68
+place Block_Foundation - at -1.5 16 h=5.68
+place Pickup_Landmark_Tree_Birch - at -1.5 18.5 h=5.68 sit
+place Pickup_Landmark_Tree_Birch - at 1.5 18.5 h=5.68 sit
+place Pickup_Landmark_Flower_Red - at -1.5 13.5 h=5.68 sit
+place Pickup_Landmark_Flower_Yellow - at 1.5 13.5 h=5.68 sit
+place Pickup_Landmark_Flower_Red - at -1.5 16 h=5.68 sit
+place Pickup_Landmark_BerryBush - at 1.8 16.2 h=5.05 sit
+place "Box Small" - at 2.2 19.8 h=5.05 sit
+place Note_Paper diary at 2.2 19.8 h=6.3 drop yaw=40
+# STORY 10-24s: Ines's first slate on the coop roof, by the hens
+# (11-26: notes drop from above the box top at 5.94 - from 5.75 they started inside it and fell into it)
+place "Box Small" - at -2.2 -19.6 h=5.05 sit
+place Note_Paper inesslate1 at -2.2 -19.6 h=6.3 drop yaw=-20
+
+# --- The hen coop (south tower): a roof on four posts, hens ---------------------------------------------------------
+push at -2.5 -15.5 h=5
+call corners w=2 d=2 y=0.05
+roof 2 2 at 0 0 y=0.05 wood
+place Placeable_Lantern_Metal - at 1.5 1.5 y=0.05 sit
+pop
+place Creature_Chicken hens at 1.5 -18.5 h=5.3
+
+# --- Coral up the tower walls, two reefs at the tower feet, kelp -----------------------------------------------------
+call coralwall x=18.4 z=2.8 n=4 yaw=90 seed=10102
+call coralwall x=-18.4 z=-2.8 n=4 yaw=270 seed=10103
+call coralwall x=-2.2 z=20.9 n=3 yaw=0 seed=10104
+call coralwall x=2.4 z=-20.9 n=3 yaw=180 seed=10105
+scatter VP_CoralDigitate01 5 at 11 11 r=3 seed=10106 free=1
+scatter VP_CoralBulb04 4 at 11 11 r=3 seed=10107 free=1
+scatter VP_CoralFoliose03 5 at -11 -11 r=3 seed=10108 free=1
+scatter TinyCoral 6 at -11 -11 r=3 seed=10109 free=1
+scatter SeaVine3 44 at 0 0 r=44 seed=10110 free=2
+scatter SeaVine3_klump 14 at 0 0 r=44 seed=10111 free=2
+
+# --- DISCOVERIES 10-24 (optional, no quest needs them): an outlying drowned tower with a chest on its roof, a sunken
+# boat in the lagoon, a castaway camp on the rubble ring (a note), a van on the ring, a viewpoint over the city ---------
+call tower x=-24 z=26 h=-7 n=3 a=towers2
+prop towers2 tint.color=#7d8a8c
+prop towers2 tint.amount=0.35
+# (fixA 11-03, REACH: as the coop ladder - moved onto the window panel, a boat landing in front of its foot)
+# (11-26 REACH scp: still 0.2 m off the wall, where the window frame keeps a hand off the rungs - nothing took hold of it:
+# 0.5 m off as the coop's, its landing beside it against the wall)
+# (the ladder itself placed after the street flattens below - see there)
+# (11-28 scp1 CIFloating: the landing 17 cm over its pillars' tops (-0.08) - let down onto them, h=0.1)
+place Block_Floor_Tier3 - at -26.5 20.75 h=0.1
+place Block_Pillar_Tier3 - at -26.9 20.45 h=-7.6
+place Block_Pillar_Tier3 - at -26.9 20.45 h=-5.05
+place Block_Pillar_Tier3 - at -26.9 20.45 h=-2.5
+place Block_Pillar_Tier3 - at -26.1 20.45 h=-5.05
+place Block_Pillar_Tier3 - at -26.1 20.45 h=-7.6
+place Block_Pillar_Tier3 - at -26.1 20.45 h=-2.5
+place Loot_Chest annexchest at -27.5 27.5 h=2.05 sit yaw=90
+place BoatStranded - at 26 -28 ground yaw=35
+place Loot_ChestSmall wreckchest at 22 -24 ground sit yaw=200
+scatter "Pickup_Landmark_Scrap 1_OceanBottom" 3 at 26 -28 r=6 seed=10112 free=1
+place campfire_1 - at 4 63 ground sit
+place Balboa_DecorationPrefabBase_SimpleTent - at 7 65 ground sit yaw=200
+place "Box Small" - at 2 65.5 ground sit
+place Note_Paper campnote at 2 65.5 ground y=1.6 drop yaw=20
+# (11-26 REACH sc3: the van stood in a fold of the slope - the hill over it on one side, the van's flank across the
+# fold's low end: a player who dropped into the 6 x 4 m gap had no way out. The ground under it is levelled first)
+brush flatten at -56 -34 r=6 s=20 frames=120 h=7
+clear at -56 -34 r=6
+place Van_5 ringvan at -56 -34 ground yaw=60
+prop ringvan tint.color=#6b4a32
+prop ringvan tint.amount=0.55
+place Zone_Trigger viewzone at 48 44 ground
+note annexchest Annex roof chest | A maintenance chest on the annex roof, left for later.
+loot annexchest MetalIngot*2;CopperIngot*2;Rope*3;Glass*2
+prop annexchest loot.refill=0
+note wreckchest Wreck's chest | The sunken boat's chest, its lid swollen with salt.
+loot wreckchest Scrap*4;Plastic*6;Nail*8
+prop wreckchest loot.refill=0
+note campnote Ring camp note | THE RING - CAMP 2\n\nWe walked the old ring road round the city. Every street goes down into the water, like stairs nobody comes back up.\nFrom the high rubble you can see the beacon blink. Teo the caretaker rowed out with eggs for us twice. He says the beacon calls the Commons home. Danni says it calls something else, and that nobody should sleep on the side that faces the trench.\nWe stopped counting the drowned towers at forty. Danni counts the nights the teal light comes instead. Nine so far. We move camp to the far side of the ring tomorrow, and Teo can keep his eggs.
+prop viewzone zone.id=spirecrest_view
+prop viewzone zone.radius=6
+prop viewzone zone.repeat=never
+prop viewzone zone.message=From the rubble ring the whole drowned city lies below you: five tower tops, the beacon's red blink - and streets running down into the blue.
+
+# --- Areas (10-24: every story island has places all over it and its quest crosses it): the rubble ridge in the east, a rock cave in the west, the pump-man's
+# ruin in the south and a courier plane in the north-west - and on each a few old signal masts (the blink code)
+call sk_ridge x1=58 z1=-30 x2=72 z2=24 h=5 top=8 r=10
+call sk_plants x=65 z=-3 r=16 seed=10161
+call sk_zone x=65 z=-3 al=sc_ridge id=sc_ridge r=7 msg="The rubble ridge. Under the water the drowned rooftops lie in a grid - streets, once. Two masts still stand up here."
+# (11-28 pfsc: the caves' hills ran 31-37 m out even with their domes at 18 m and raised the sunk street round the towers
+#  1.3-4 m - 30 walls, floors and pillars buried, 2 pillars stood over it: both caves 15 m further out, towers 44+ m off)
+call sk_cave x=-56 z=-16 h=3 yaw=0 al=sc_caverock chest=sc_cavechest
+# (11-26 REACH: the cave's dry dome, uncapped, ran 64 m back - over the scaffold of the jump course: capped at 30 m)
+prop sc_caverock cave.dome=18
+call sk_zone x=-56 z=-11 al=sc_cave id=sc_cave r=4 msg="A cave in the rock. Somebody slept here and kept a mast by the door."
+call sk_ruin x=-8 z=-66 h=3 al=sc_ruin
+call sk_notebox x=-5.5 z=-70.5 yaw=10 al=sc_ruinnote
+# (11-26 REACH: the plane's pad sat in a bowl - Signal Hill's first terrace a cliff on one side, the ring's rubble higher
+# than a step all round the rest: a player who dropped in had no way out. The plane ploughed a gap out through the
+# rubble to the sea, at the pad's height)
+brush flatten from -46 58 to -64.6 81.4 r=4 s=20 frames=120 h=3
+clear from -46 58 to -64.6 81.4 r=4
+call sk_plane x=-46 z=58 h=3 yaw=60 al=sc_plane crate=sc_wreckcrate
+call sk_notebox x=-51 z=63.5 yaw=70 al=sc_wrecknote
+
+# --- Unique layer (10-24): the blink code: the masts left standing at the four areas (2, 1, 3, 1) are the code of the
+# pump-man's strongbox keypad on his ruin's wall
+place Antenna_pole - at 64 9 ground sy=0.5
+place Antenna_pole - at 68 1 ground sy=0.5
+place Antenna_pole - at -62 -14 ground sy=0.5
+place Antenna_pole - at -14 -62 ground sy=0.5
+place Antenna_pole - at -3 -61 ground sy=0.5
+place Antenna_pole - at -15 -70 ground sy=0.5
+place Antenna_pole - at -38 66 ground sy=0.5
+place RT_PowerBox mastpad at -5.55 -66.75 h=4.4 yaw=90
+place Loot_Chest mastbox at -10.5 -70.5 ground sit yaw=180
+
+# --- DEEP 1-HOUR (10-24): Signal Hill (a 22 m climb, a zipline down) and the drowned telephone exchange in the south-east pit
+# the mountain: a stepped path spirals up from its east foot (-43.76 28) to the summit tower
+call sk_peak x=-64 z=28 h=22 r=22
+call sk_pit x=36 z=-60 h0=-9
+call sk_cave x=32 z=48 h=3 yaw=180 al=sccave2 chest=sccave2chest
+# (rg8a2 11-28, CIFloating: the two caves' pads at h=3 (-46 -4 and 24 36) raised the drowned street round the west,
+#  annex and garden towers to -2..-4.6, burying their lowest rooms up to 4 m (ground probe scgdiag 11-28: -7 after the
+#  street flatten, raised by each sk_cave) - the street is flattened back to -7 at those three towers)
+# (11-28 scp1 CIFloating: 43 buried after that, up to 7 m - the hill the world builds over the two caves (Cave mountain,
+#  uncapped: reach side 40.7 back 63.9 front 18.6) covered the west, annex and garden towers; the caves' domes capped at
+#  30 m as on Brinelab and Caisson Yard (cave.dome). The street flattens brought it to -6.988 only, 5 mm over the lowest
+#  floors' tops at all five city towers: the pads under all six towers go to -7.03)
+# (11-28 scp2 CIFloating: still 38 buried at 30 m - the hills (side 19, back 30) still ran out 31-37 m over the street
+#  to the four city towers at -2..-3.4: both domes capped at 18 m, as most dens are (14-18))
+prop sc_caverock cave.dome=18
+prop sccave2 cave.dome=18
+brush flatten at -15 0 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at -27 26 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at 0 16 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at 0 0 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at 15 0 r=6.5 s=20 frames=300 h=-7.03
+brush flatten at 0 -16 r=6.5 s=20 frames=300 h=-7.03
+# (11-28 scp1 REACH: the annex ladder placed before these went down 4.6 m with the ground (f285a586's flatten):
+#  its top at -2.0 under the roof, 'no floor to step off onto at its top' - placed after them it stays at h=-4.2)
+# (11-28 scp3 REACH: that ladder stood at the tower's south-west corner, half past the roof's west edge - up worked, but
+#  down from the roof Raft took hold with the player still on the roof and the body ran into it: on the window panel
+#  1 m west of the middle now, as the coop ladder, its landing beside it)
+place LandmarkLadder_6m - at -25.0 21.0 h=-4.2 yaw=180
+call sk_plants x=-64 z=28 r=24.2 seed=24010
+call sk_reef x=46 z=-54 r=5 seed=24030
+# (11-26 REACH sc3: the way up from the south shore to the ridge ran along the pit's east rim, a 45 degree slope with
+# the rim falling away at its side - a player slid off it into the pit's edge. Steps cut into it, 0.94 m each, a
+# 4 m wide stair from the shore at 1.2 m to the top at 7.8)
+for k 0 6
+brush flatten at 47 {-64.7+1.2*$k} r=2 s=20 frames=60 h={1.2+0.94*$k}
+next
+
+# the summit: Signal Hill - the tower (ladder inside), the locker, the note, the zone, the zipline down
+call ladtower x=-64 z=28 h0=22 lv=6 a=sctower
+# (rg8a2 11-28, CIFloating: at h=36.73 sit the locker stood 0.16 m over the top floor (its top is 36.57), touching
+#  nothing, as the Overpass lantern did - now dropped onto the floor)
+place Loot_ChestSmall sclocker at -64.75 28.75 h=37.2 drop yaw=180
+# (11-26 REACH sc3: the tower top is a 3 x 3 m deck round the ladder's hole, the locker, the zipline post and the slate
+# each on a tile of it; the slate, on the far tile behind the post, was 3 m from where the ladder lets a player off, the
+# zone's middle 2.7 m: the slate lies on the locker by the ladder's top, the zone's middle over the ladder's hole)
+place Note_Paper scsumnote at -64.75 28.75 h=37.6 drop yaw=20
+# (11-26 REACH sc4: the middle 1 m over the hole was 1.6 m from the nearest deck spot - a zone wants feet within 1.5 m of
+# it: on the deck tile beside the hole, a hand over the boards, still inside the zone from the ladder's top)
+place Zone_Trigger scsummit at -63.6 29.6 h=37.0
+place ZiplinePath_Landmark sczip at -63.25 27.25 h=36.73 yaw=0
+zipfrom sczip -63.25 27.25 h=36.73
+# (c3z37 11-21: the far end at -32 14 lay at the waterline, its rope 0.57 m in the shore in its last 3 m - on the dry shore 10 m back)
+zipto sczip -42 16
+# (11-26 REACH scp: at -73.33 37.33 it stood on the second terrace's cliff, 6 m under the path's second round and its
+# first round pads 3-4 m below - no way to it from either: on the terrace's lip beside the path, still off it)
+# (11-26 REACH sc3: at -70.4 38.4 it slid off the pad's edge 1.7 m down the slope - on the second round's pad, 1.2 m
+# out from its middle, beside the way up)
+place Loot_ChestSmall scledge at -69.5 37.5 ground sit yaw=40
+place SmallRock_02 - at -39.34 34.51 ground sit scale=0.5
+place SmallRock_02 - at -39.34 34.51 ground y=0.6 sit scale=0.32 yaw=40
+call treasure x=-41.84 z=34.51 r=12 n=1 seed=24011
+prop treasure24011 treasure.loot=MetalIngot*2;CopperIngot*2;Bolt*2
+call treasure x=-52 z=12 r=14 n=1 seed=24012
+prop treasure24012 treasure.loot=Scrap*4;Nail*10;Plastic*4;Glass*2
+call sk_dark x=32 z=46 h=1 r=7 al=sccave2dark
+
+# the drowned building: the telephone exchange, its ground floor 9 m down; the deep chest at the bottom, air on storey 1
+call sk_drowned x=36 z=-60 h0=-9 n=2 w=RT_WallWindowBroken a=scbld cap=0 cal=sccap
+place Loot_Chest scdeep at 34.2 -62.5 h=-9 sit yaw=0
+place Placeable_Table_Basic - at 34.5 -59 h=-6 sit yaw=0
+place Note_Paper scbldnote at 34.5 -59 h=-4.7 drop yaw=10
+call airpocketat x=35.5 z=-62 h=-6 id=sc_dair al=scdair bub=scdbub r=2.2 msg="Air trapped under the stairs of the drowned building. Breathe."
+call sk_zone x=36 z=-71 al=scdeepzone id=sc_deep r=4 msg="The pit floor: the drowned building stands below you."
+
+# --- Settings, notes, behaviours, quest ------------------------------------------------------------------------------
+info title=Spirecrest Roofs
+info author=Custom Islands
+info description=Five drowned skyscraper tops in a clear sea, linked by fallen antenna masts: a beacon still blinking, a roof garden, a hen coop. The first island of The Sunken Kingdom.
+island reach.byplay=jump_sc_top;jump_sc_finale;Scaffold cap
+island on.arrive=message||Roofs. Five of them, standing out of the sea - and through the clear water, the streets below.
+
+note distresscard Pelagic Network distress card | PELAGIC NETWORK - AUTOMATED NOTICE\n\nThis is the Sealkeeper. The Commons are sealed and safe.\nStay where you are. Keep your lights low. Do not answer the deep.\nThis is the Sealkeeper. The Commons are sealed and safe...\n\n(A printout of the beacon's loop: the same three lines, again and again, down the whole page.)\n\nIn pencil at the bottom: "Then why is HIS light the only one still on? - T."\nUnder that, in a neat hand: "That is Director Rook's voice. He read the weather at the regatta once and nobody heard a word. He has found his volume now. - I.M."
+note beaconchest Beacon hut chest | The beacon keeper's chest: receiver plans and a spare cable.
+note masttoolbox Mast toolbox | A rigger's toolbox wedged in the fallen mast: antenna plans.
+note inesslate1 Ines's slate (the coop) | DIVE SLATE - I. MARLOWE (chalk)\n\nMilo, you made me promise to write down everything I see, so here it is: the coop roof, at night, with a hen asleep on my boot.\nTeo says the beacon is a distress call. I worked the Network's cables for eleven years and I have never heard a distress call that says "do not answer".\nAnd there is something else. Out past the drowned streets, under the water, a light. Teal, small, very steady. The wind is blowing hard tonight and every fleck of foam on the sea runs before it. The light goes the other way. Against the wind. Slowly, like it is looking for something.\nI have put our lamp out. Mo the whale is in your bag - I checked twice. Sleep, love.
+note diary Rooftop caretaker's diary | ROOF CARETAKER - SPIRECREST (T. Brask)\n\nDay 31 of the water. The hens lay on the coop roof and the birches don't care what floor they are on. I envy them.\nThe beacon keeps calling the Commons. Nobody calls back, except the gulls, and they are rude.\nInes went down to the street today and came back with a kettle and a face like thunder. The children's shuttle leaves from the toll booth on the overpass. She has put Milo's name down. She has knitted him a whale for the trip. It is yellow. It is the yellowest thing left in the world.\nDay 34. Shuttle gone. Ines gone after it, down the road. Somebody has to follow her with the oxygen she forgot, and it seems to be me.\nIf you read this: feed the hens, mind the screechers, and follow the road out over the water. It goes into the blue and comes up again at the toll booth.
+loot beaconchest Blueprint_Reciever*1;Rope*2;Scrap*2
+prop beaconchest loot.refill=0
+loot masttoolbox Blueprint_Antenna*1;Bolt*2
+prop masttoolbox loot.refill=0
+
+prop beaconlight obj.name=beaconlight
+prop beaconzone zone.id=beacon
+prop beaconzone zone.radius=6
+prop beaconzone zone.repeat=never
+prop beaconzone zone.message=The beacon roof. The light on the mast still turns - and screechers nest round it!
+prop screechers creature.count=3
+prop screechers creature.respawn=0
+prop screechers creature.zone=beacon
+prop hens creature.count=3
+
+note sc_cavechest Signalman's chest | A signalman's chest: wire, a battery, rope.
+loot sc_cavechest CopperOre*2;Battery*1;Rope*3;CircuitBoard*1
+prop sc_cavechest loot.refill=0
+note sc_ruinnote Pump-man's slate | PUMP-MAN'S SLATE\n\nForty years I kept the roof pumps going. When the sea came over the parapets they were still running, I'll have you know.\nThen one night the board in my hut went from LOCAL to REMOTE all by itself, and every pump on every roof stopped at once. Not broken. Stopped. Somebody far away pressed a button, and the water came in like it had been invited.\nMy spares are in the strongbox by my wall. My wife always said I counted masts the way other men count sheep, so that is the lock: the poles still standing on the ridge, the cave, my house and the courier's plane, in that order.
+note sc_wrecknote Courier's logbook | COURIER'S LOGBOOK - AIR MAIL, SUCH AS IT IS\n\nLast run to the Spirecrest roofs: one sack of mail for addresses that are now under water, two oxygen tanks, a crate of fuses, and a jar of pickled herring nobody ordered.\nPut down on the rocks. Nobody came to the lamp. The caretaker came at last, with a hen under one arm, as if that were normal.\nThe tanks were for the diver, Marlowe. She had already gone down the road after the children's shuttle. He said he would carry them after her. He is seventy if he is a day.\nI asked him what the beacon was for. He said "company". Flying home over the city I saw a teal light under the water, keeping pace with my shadow. I did not log that. I am logging it now.
+note sc_wreckcrate Courier's crate | The courier's crate. The mail is pulp; the rest kept dry.
+loot sc_wreckcrate Plank*4;Nail*8;Rope*2;Scrap*3
+prop sc_wreckcrate loot.refill=0
+prop mastpad obj.name=mastpad
+prop mastpad beh.use=Key in the code
+prop mastpad lock.code=2131
+prop mastpad on.use=sound||event:/exploring/obstacles/keypad/keypad_correct\nsignal||mastcode\nmessage||The keypad blinks green. The strongbox by the wall clicks open.
+prop mastpad else.use=message||Four digits. The pump-man counted something.
+note mastbox Pump-man's strongbox | The pump-man's strongbox: pump spares, kept dry.
+loot mastbox Bolt*4;Hinge*2;MetalIngot*2;Battery*1
+prop mastbox loot.refill=0
+prop mastbox if.open=signal|mastcode
+prop mastbox else.open=message||Locked - wired to the keypad on the wall.
+# --- DEEP 1-HOUR (10-24): story items, notes and checks
+story sc_key|Exchange key|Hinge|The telephone exchange's key, from the chest in its drowned switch room.
+story sk_crest|Kingdom crest shard|Bolt|A shard of the Sunken Kingdom's crest, from a drowned building. The Hollow's crown vault wants nine.
+note scdeep Exchange strongbox | The exchange strongbox: the relay locker key and a crest shard.
+loot scdeep story:sc_key*1;story:sk_crest*1;MetalIngot*2;Bolt*3;OxygenBottle*1
+prop scdeep loot.refill=0
+prop scdeep if.open=quest|10
+prop scdeep else.open=message||The strongbox is rusted shut. The courier's logbook, at the crashed plane, comes first.
+note sclocker Relay locker | The linemen's relay locker, high above the water.
+loot sclocker MetalIngot*3;CopperIngot*2;Rope*3;Cooked_Potato*2
+prop sclocker loot.refill=0
+prop sclocker if.open=has|story:sc_key|1
+prop sclocker else.open=message||Padlocked. The tag: "key in the exchange strongbox, at the bottom".
+note scsumnote Ines's slate (Signal Hill) | DIVE SLATE - I. MARLOWE, SIGNAL HILL\n\nMilo, I climbed the linemen's tower to see the road, because the radio says your shuttle never reached the Yard. It says it went down on a reef. It says twelve got off and walked to the Caisson Yard. It does not say which twelve.\nFrom up here the old highway runs out of the sea and back into it, on to the toll booth on the overpass. That is where you got on. That is where I start.\nThe teal light was out there again tonight, under the road. It stopped when I lit my torch. I put the torch out and it moved on.\nThis slate is not goodbye. It is so you know which way I went. The overpass. Then the labs. Then wherever you are.
+note scbldnote Switchboard log | SWITCHBOARD LOG - NIGHT SHIFT, V. OKAFOR\n\n23:10 Call from the Spire, the Director's office: keep the beacon line open whatever happens. Keep it LIT. Yes, Director.\n23:40 A woman asking which seat her boy has on the night shuttle. Seat 14. She thanked me like I had done something.\n01:05 The water is at the windows. I put the relay locker key in the strongbox downstairs, safe from thieves. Which is a joke. Who is left?\n01:30 Nobody calls now. But the line to the trench is not quiet. Something on it, very low, saying the word I say when I pick up. "Calling. Calling."\nI am going up. There is air under the stairs if the water beats me to them.
+note scledge Climber's cache | A climber's cache on a ledge, off the path.
+loot scledge Rope*3;Bolt*2;Feather*3
+prop scledge loot.refill=0
+note sccave2chest Signalman's spare chest | A second signalman's chest, at the back of the rock.
+loot sccave2chest CopperOre*3;Rope*2;Battery*1
+prop sccave2chest loot.refill=0
+prop scsummit zone.id=sc_summit
+prop scsummit zone.radius=2.5
+prop scsummit zone.message=The top of Signal Hill. The whole island lies below.
+
+# --- JUMP COURSE sc (U22, 10-24): a kz-style hop course of floor slabs on its own flattened pad -----------------
+# Every gap and rise is within the U22 jump limits (reach_audit/jumps.py checks them). A fall lands on the pad.
+# JUMP sc pad=3 at=-42 -57
+push at -42 -57
+clear at 0 0 r=17 all
+brush flatten at 0 0 r=14 s=20 frames=300 h=3
+brush smooth at 0 0 r=18 s=4 frames=40
+brush flatten at 0 0 r=12 s=20 frames=300 h=3
+brush auto at 0 0 r=18 s=10 frames=25
+clear at 0 0 r=18
+place Block_Foundation_Tier3 jpsc at -3.36 -7.80 h=3.50
+place Block_Foundation_Tier3 jpsc at -0.75 -7.80 h=3.90
+place Block_Foundation_Tier3 jpsc at 2.06 -7.80 h=4.40
+place Block_Foundation_Tier3 jpsc at 2.06 -4.88 h=5.00
+place Block_Foundation_Tier3 jpsc at 2.06 -2.06 h=5.80
+place Block_Foundation_Tier3 jpsc at -0.75 -2.06 h=6.70
+place Block_Foundation_Tier3 jpsc at -3.46 -2.06 h=7.65
+place Block_Foundation_Tier3 jpsc at -6.38 -2.06 h=8.45
+place Block_Foundation_Tier3 jpsc at -6.38 1.56 h=9.35 sx=2 sz=2
+# JUMP from 9
+place Block_Foundation_Tier3 jpsc at -6.38 6.99 h=9.35 sx=2
+place Block_Foundation_Tier3 jpsc at -0.05 6.99 h=9.65 sx=2
+place Block_Foundation_Tier3 jpsc at 6.38 6.99 h=9.65 sx=2 sz=2
+# JUMP end
+# (10-25: each slab stands on one solid column - a stretched foundation of its own footprint, from 0.6 m under the pad flush up to the slab)
+place Block_Foundation_Tier3 jppsc at -0.75 -7.80 h=3.218 sy=1.199
+place Block_Foundation_Tier3 jppsc at 2.06 -7.80 h=3.718 sy=1.933
+place Block_Foundation_Tier3 jppsc at 2.06 -4.88 h=4.318 sy=2.812
+place Block_Foundation_Tier3 jppsc at 2.06 -2.06 h=5.118 sy=3.985
+place Block_Foundation_Tier3 jppsc at -0.75 -2.06 h=6.018 sy=5.305
+place Block_Foundation_Tier3 jppsc at -3.46 -2.06 h=6.968 sy=6.698
+place Block_Foundation_Tier3 jppsc at -6.38 -2.06 h=7.768 sy=7.871
+place Block_Foundation_Tier3 jppsc at -6.38 1.56 h=8.668 sy=9.191 sx=2 sz=2
+place Block_Foundation_Tier3 jppsc at -6.38 6.99 h=8.668 sy=9.191 sx=2
+place Block_Foundation_Tier3 jppsc at -0.05 6.99 h=8.968 sy=9.63 sx=2
+place Block_Foundation_Tier3 jppsc at 6.38 6.99 h=8.968 sy=9.63 sx=2 sz=2
+prop jpsc tint.color=#8f8a80
+prop jpsc tint.amount=0.35
+prop jppsc tint.color=#8f8a80
+prop jppsc tint.amount=0.35
+place Zone_Trigger jzsc at -6.38 1.56 h=10.35
+prop jzsc zone.id=jump_sc_top
+prop jzsc zone.radius=1.8
+prop jzsc zone.repeat=never
+prop jzsc zone.message=From the top of the caretaker's slab scaffold you see it: the old highway's lamp posts marching out of the sea towards the labs.
+place Loot_ChestSmall jbsc at 6.38 6.99 h=9.65 sit yaw=0
+note jbsc Scaffold cap | Teo's spare kit. He jumped this every morning for his legs.
+loot jbsc MetalIngot*2;Rope*2;Glass*1
+prop jbsc loot.refill=0
+place Zone_Trigger jysc at 6.38 6.99 h=10.65
+prop jysc zone.id=jump_sc_finale
+prop jysc zone.radius=1.8
+prop jysc zone.repeat=never
+prop jysc zone.message=The far slab of the scaffold: only the long jumpers stand here.
+pop
+# --- end of jump course sc ---
+
+quest title=The Rooftops
+quest intro=A beacon on drowned rooftops, still calling: "Commons sealed. Do not answer." Climb onto the beacon roof.
+step reach|beacon|1|Climb onto the beacon roof in the middle
+step read|Pelagic Network distress card|1|Read the distress card in the beacon hut
+step kill|Screecher|3|Drive the screechers off the beacon
+step blueprint|Blueprint_Reciever|1|Take the receiver plans from the beacon hut's chest
+step blueprint|Blueprint_Antenna|1|Take the antenna plans from the toolbox on the bridge by the beacon
+step read|Rooftop caretaker's diary|1|Read the caretaker's diary in the roof garden
+step read|Ines's slate (the coop)|1|Find the diver's slate by the hen coop on its roof
+step reach|sc_ridge|1|Climb the rubble ridge with the old signal poles
+step read|Pump-man's slate|1|Read the slate in the pump-man's ruin, a small house on the rubble
+step read|Courier's logbook|1|Read the logbook at the crashed courier plane
+step collect|story:sc_key|1|Dive into the drowned telephone exchange pit and open its strongbox for the key
+step reach|sc_summit|1|Climb Signal Hill, the tall hill with the linemen's tower
+step open|Relay locker|1|Open the relay locker with the exchange key
+step read|Ines's slate (Signal Hill)|1|Read the diver's slate on Signal Hill
+step reach|jump_sc_top|1|Hop up the caretaker's slab scaffold by the water and look for the highway from its top
+quest done=Ines went down the road after her son's shuttle, and Teo after her with the oxygen. The Receiver finds the toll booth's radio on band 700.
+quest reward=Plank*8;Rope*3;OxygenBottle*1;Flipper*1
+
+# (lib 3.5.1 minor fixes 11-23: the summit zipline's rope still ended 0.36 m in the shore at -38.35 12.70, in its last
+#     3 m, the rope 2.48 m up there - the shore under that last stretch taken down to 1.9 m and smoothed out)
+brush flatten from -41.2 14.4 to -37.9 12.4 r=1.6 s=20 frames=60 h=1.9
+brush smooth from -41.6 14.6 to -37.5 12.2 r=3 s=6 frames=12
+# (11-26 REACH sc6: the way out of the lagoon below the annex tower came up a bank 1.8 m high in 1.8 m - a swimmer the
+#     waves set a step east of the way met it head on and could not climb out: a 6 m wide ramp from 1.4 m under the
+#     water to the ring's top at 1.8, 0.53 m a step, its sides smoothed)
+for k 0 6
+brush flatten at {-12.6+1.0*$k} {45.0+1.0*$k} r=3 s=20 frames=60 h={-1.4+0.53*$k}
+next
+brush smooth from -13.2 44.4 to -6.2 51.4 r=4.5 s=6 frames=12
+# (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
+#     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
+#     as on Caisson Yard; a pit or a dive shaft keeps its depth)
+# (11-28 scp3 CIFloating: 40 buried, 2 floating, 1 under a deck - the talus refilled the towers' -7.03 pads (pits to it)
+#  up to 4-7 m over the lowest floors and the landing pillars: the six pads kept out of it, keep= circles r=10)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low keep=0,0,10|15,0,10|-15,0,10|0,16,10|0,-16,10|-27,26,10
+save Spirecrest Roofs

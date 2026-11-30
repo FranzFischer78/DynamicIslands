@@ -1,0 +1,502 @@
+# The Tide Engine - the last island of the library's plan Relic of the Seventh Tide (the finale)
+# A ring of desert rock round a vast well, and in the well the Engine's heart: Temperance's reactor controls as its
+# core, a laser panel fed through two of Temperance's turning mirrors, the Seventh lever. On the ring, three machine
+# halls of sandstone and brass - the wheel hall with three tide wheels and the sluice lever, the crane hall where
+# Utopia's cranes are the Engine's arms, the piston hall on the way to the ring's top - and in the south the landing
+# with Kett's last camp. Quest "The Seventh Tide" (36 steps) in four parts: the landing (the ambush, the supply crate,
+# the radio codes, the Syndicate's radio); the tide wheels (the diagram, three wheels, the sluice, the stingrays in
+# the flooded sluice gallery, its cache); the arms (the claw, the tablet, the crane cab, the zipline across the well,
+# Kett in her cage, her warning); the heart (the boss's beast, the beam, the inscription, the Seventh lever, the
+# treasury, the relic, the ring's top); then the epilogue (8 more steps, 36 in all): the Watch Hill in the north-west
+# and Silas Grey's last log and the tide vault key on his mast, Nell Okafor's note in her cave on the east shore, the
+# 1931 expedition's tide-gauge house drowned off the south-west (its tide vault needs the key) and Dr. Ostrander's
+# last letter in it.
+# DEEP 10-25 (Relic deep pass): Radius 70 -> 110, the finale as big as Raft's biggest islands: the ring and its halls
+# unchanged in the middle, a wide desert skirt round it; the landing path runs on out to the new south shore and the
+# sluice channel on out to the east. The Watch Hill (26 m, trail + Grey's last lookout mast), Okafor's cave on the east
+# shore, the tide-gauge house drowned off the south-west (-10 m, an air pocket), three buried caches (one titanium).
+# Voices: Silas Grey, Nell Okafor, Dr. Hal Ostrander (1931).
+#
+# Built by the recipe player (CIRecipe the_tide_engine) through the editor's own operations.
+include lib_sea
+include lib_features
+include lib_areas
+include lib_highwater
+new
+# (nature: desert rock at Raft's density - cacti and dry grass, a few rocks; three reefs round the ring)
+gen Trees=0.5 Bushes=0.8 Rocks=0.6 Harvest=0.25 BeachThings=0.3
+gen Seed=9701 Radius=110 Height=6 Roughness=0.3 Peaks=1 Shape=0 Style=2 PeakShape=0.3 Cliffs=0.4 BeachWidth=0.6
+gen Water=0.5 SeaRocks=0.4 SeaFinds=0.2 Sunken=0.3 Hostiles=0 Friendly=0.1 SeaLife=0.3
+generate
+
+# --- Terrain: the ring at 5 m, the well (the heart) at 2 m with a ramp down from the south rim, the ring's top in the
+# west, the landing path in the south, the sluice channel from the wheel hall out to the sea in the east --------------
+brush flatten at 0 0 r=50 s=20 frames=400 h=5
+brush flatten at 0 0 r=13 s=20 frames=200 h=2
+brush smooth from 0 -22 to 0 -10 r=3 s=8 frames=40
+brush flatten at -44.5 0 r=3.8 s=20 frames=300 h=9.5
+# (10-25: pads 0.5 m apart and 5 m wide - on the 3 m ramp the walker slid off its side at -40.7 and caught on a step)
+# (later 10-25: each pad a 0.5 m-wide line across the ramp, 0.25 m apart - round pads 2.5 m wide set each spot to the
+# highest pad over it, which left a 1.5 m step at the ramp's foot)
+for k 0 6.5 0.25
+brush flatten from {-34-$k} -2.5 to {-34-$k} 2.5 r=0.5 s=20 frames=150 h={5.6+0.6*$k}
+next
+brush smooth from -41 0 to -33.5 0 r=2.5 s=6 frames=20
+brush flatten from 0 -106 to 0 -54 r=4 s=20 frames=300 h=1.2
+brush smooth from 0 -56 to 0 -48 r=4 s=6 frames=30
+brush flatten from 36 -12 to 114 -12 r=4 s=20 frames=420 h=-3
+# --- DEEP 10-25 terrain: the Watch Hill (north-west, summit 26 m, base r 20) and its trail from the south, Okafor's cave
+# on the east shore, the tide-gauge house's basin off the south-west (-10 m) ------------------------------------------
+call hw_mount x=-60 z=45 b=20 h=26
+call hw_trail x=-60 z=45 b=20 h=26 a0=180 turn=300 n=36 h0=4
+call ar_cave x=66 z=44 h=2 yaw=180 al=okarock chest=okachest
+call hw_basin x=-62 z=-84 r=12 h=-10
+origin
+clear at 0 0 r=24
+clear from 0 -106 to 0 -24 r=5
+clear at 0 -44 r=12
+clear at 28.5 0 r=8
+clear at 0 32 r=10
+clear at -28.5 0 r=8
+clear at -42 0 r=6
+clear from -40 0 to -33.5 0 r=2.5
+clear at 18 -44 r=6
+
+# --- The machine halls: sandstone walls 9 x 9 m with a 3 m gap in the middle of every side, brass pillars ----------
+macro hall x=0 z=0
+push at {$x-4.5} {$z-4.5} h=5
+for hw 0.75 2.25 1.5
+place Block_Wall_Tier3 hallwalls at $hw 0 y=0.2
+place Block_Wall_Tier3 hallwalls at $hw 9 y=0.2
+place Block_Wall_Tier3 hallwalls at 0 $hw y=0.2 yaw=90
+place Block_Wall_Tier3 hallwalls at 9 $hw y=0.2 yaw=90
+next
+for hw 6.75 8.25 1.5
+place Block_Wall_Tier3 hallwalls at $hw 0 y=0.2
+place Block_Wall_Tier3 hallwalls at $hw 9 y=0.2
+place Block_Wall_Tier3 hallwalls at 0 $hw y=0.2 yaw=90
+place Block_Wall_Tier3 hallwalls at 9 $hw y=0.2 yaw=90
+next
+for hp 0 9 3
+place Block_Pillar_Tier3 hallpillars at $hp 0 y=0.2 sy=1.2
+place Block_Pillar_Tier3 hallpillars at $hp 9 y=0.2 sy=1.2
+next
+for hp 3 6 3
+place Block_Pillar_Tier3 hallpillars at 0 $hp y=0.2 sy=1.2
+place Block_Pillar_Tier3 hallpillars at 9 $hp y=0.2 sy=1.2
+next
+pop
+end
+call hall x=28.5 z=0
+call hall x=0 z=28.5
+call hall x=-28.5 z=0
+prop hallwalls tint.color=#c9a77a
+prop hallpillars tint.color=#a8743c
+
+# --- Area A, the landing: Kett's last camp, the Syndicate's supply crate and radio, their dogs ----------------------
+place Zone_Trigger landing at 0 -44 h=5
+place Balboa_DecorationPrefabBase_SimpleTent - at -8 -50 ground sit yaw=15
+place "Box Small" campdesk at 3 -46 ground sit
+place Note_Paper camplog at 3 -46 h=6 sit drop yaw=10
+place Loot_Chest supplycrate at -4 -48 ground sit yaw=160
+place "Box Big" - at 6 -40 ground sit yaw=10
+place RT_CommRadio radio at 6 -40 h=7 sit drop yaw=190
+place Creature_Hyena ambushdogs at -10 -38 ground
+store engineshop at 18 -44 ground
+
+# --- Area B, the wheel hall (east): three tide wheels on their axles, the engine diagram, the sluice lever; the sluice
+# gate on the channel to the south-east, the flooded sluice gallery with its stingrays and its cache ------------------
+for wx 25.5 31.5 3
+place RT_Pillar - at $wx 2.5 h=5 sy=0.6
+next
+place UT_WaterChallengeWheel3 wheel1 at 25.5 2.75 h=6.6 rot=90,0,0 scale=0.4
+place UT_WaterChallengeWheel3 wheel2 at 28.5 2.75 h=6.6 rot=90,0,0 scale=0.4
+place UT_WaterChallengeWheel3 wheel3 at 31.5 2.75 h=6.6 rot=90,0,0 scale=0.4
+place Zone_Trigger wheelhall at 28.5 0 h=5
+place Note_Sign diagram at 27 -3.5 ground sit yaw=0
+place RT_Pillar - at 31.5 -2.5 h=5 sy=0.4
+place TP_LaserControlPanel_lever sluicelever at 31.5 -2.5 h=6.25 sit scale=3 yaw=180
+place UT_Drawbridge sluicegate at 37.5 -12 h=-3 sit yaw=90 sx=2.6
+place Zone_Trigger sluicezone at 46 -12 h=-1
+place Creature_Stingray rays at 50 -12 h=-2.4
+place Loot_Chest sluicecache at 54 -12 h=-3 sit yaw=270
+prop wheel1 tint.color=#a8743c
+prop wheel2 tint.color=#a8743c
+prop wheel3 tint.color=#a8743c
+
+# --- Area C, the crane hall (north): the Engine's arm (Utopia's cranes; the claw swaps the lowered arm for the raised
+# one), the Seventh Tide tablet, the crane cab on its legs north of the hall, the zipline across the well -------------
+place UT_ElectricityIsland_Crane02 armlow at 1 30 ground sit scale=0.5 yaw=180
+place UT_ElectricityIsland_Crane01 armhigh at 1 30 ground sit scale=0.4 yaw=180
+place RT_Pillar - at -3 26 h=5 sy=0.4
+place TP_LaserControlPanel_lever claw at -3 26 h=6.25 sit scale=3 yaw=180
+place Zone_Trigger cranehall at 0 28.5 h=5
+place Note_Sign tidetablet at 3 25 ground sit yaw=0
+for cx -1.5 1.5 3
+place RT_PillarThick cablegs at $cx 36.5 h=5
+place RT_PillarThick cablegs at $cx 39.5 h=5
+next
+place RT_Floor cabplate at 1.95 39.85 h=11 sit sx=0.66 sz=0.44
+place Loot_Chest cablocker at 0.3 38 h=11.15 sit yaw=180
+place LandmarkLadder_6m cabladder at 0 35.85 h=5 sit yaw=0
+place Zone_Trigger armtop at -0.8 37.6 h=11.2
+# (its near floor - 5.72 m west, 0.97 m north of where it is put, 1.35 m under its h - on the cab plate, clear of the locker)
+place ZiplinePath_Landmark zipacross at 7.12 35.83 h=12.3
+# (c3z37 11-21: over the flat south rim the line ran 0.28 m over the ground 3 m short of its end at 6 -18 (0.5 wanted) - the end on the
+# rim's edge, the line steeper over it)
+zipto zipacross 6 -15
+prop armlow tint.color=#a8743c
+prop armhigh tint.color=#a8743c
+prop cablegs tint.color=#7a6a50
+prop cabplate tint.color=#5d646b
+
+# --- The piston hall (west) on the way to the ring's top: two of Utopia's small cranes as the Engine's pistons -----
+place UT_ElectricityIsland_Crane02 - at -32 5 ground sit scale=0.4 yaw=90
+place Zone_Trigger ringtop at -42 0 h=9.5
+place Placeable_Lantern_Metal - at -42 2 ground
+
+# --- The south rim: Kett in the Syndicate's cage, her satchel, her warning ------------------------------------------
+place Zone_Trigger heartrim at 4 -18 h=5
+place Survivor_Cage kettcage at 8 -20 ground yaw=0
+place Loot_Chest kettsatchel at 2 -22 ground sit yaw=30
+place "Box Small" - at 11 -18 ground sit
+place Note_Paper kettwarning at 11 -18 h=6 sit drop yaw=20
+
+# --- Area D, the heart in the well: the core (Temperance's reactor controls), its glow, the beam (emitter, two turning
+# mirrors, the panel), the inscription, the Seventh lever, the treasury; the boss's beast -----------------------------
+place TP_SeleneReactorControls core at 0 0 h=2 sit
+# (10-25: the core's pipe rises 10.6 m - in Temperance it hangs from a ceiling; here a brass gantry over the core holds it:
+# two posts either side and a beam across under the pipe's cap)
+place RT_PillarThick heartgantry at -2.1 0 h=2 sy=1.75
+place RT_PillarThick heartgantry at 2.9 0 h=2 sy=1.75
+place RT_BeamThick heartgantry at 3.2 0 h=12.35 sx=0.55
+prop heartgantry tint.color=#a8743c
+place RT_Floodlight coreglow at 2.5 -2.5 h=2 sit yaw=-45
+place RT_Floodlight coreglow at -2.5 -2.5 h=2 sit yaw=45
+place RT_Floodlight coreglow at 2.5 2.5 h=2 sit yaw=-135
+place RT_Floodlight coreglow at -2.5 2.5 h=2 sit yaw=135
+place Placeable_Lantern_Metal coldlights at 1.5 -1.8 h=2 sit
+place Placeable_Lantern_Metal coldlights at -1.5 -1.8 h=2 sit
+place TP_LaserEmitter emitter at -6.8 -6 h=2 sit yaw=0
+place TP_MirrorHousing_Rotating mirror1 at -6 -2 h=2 sit yaw=0
+place TP_MirrorHousing_Rotating mirror2 at 6 -2 h=2 sit yaw=270
+place "Box Big" - at 6 6.8 h=2 sit
+place TP_LaserDoorPanel reactorpanel at 6 6 h=2 sit scale=2 yaw=180
+place Note_Sign heartinscription at -3 9 h=2 sit yaw=180
+place RT_Pillar - at -6 6 h=2 sy=0.4
+place TP_LaserControlPanel_lever seventhlever at -6 6 h=3.25 sit scale=3 yaw=180
+place Loot_ChestLarge treasury at 3.5 -8.5 h=2 sit yaw=-30
+place Zone_Trigger heartzone at 0 -6 h=2
+place Placeable_Lantern_Metal wellcam at 10 -12 h=5 sit
+# (10-25: rubble fallen from the rim, lying on the well's flat floor at the foot of its north and side walls - the floor
+# was a bare sand plain; kept off the ramp (south), the beam's line and the inscription. Not on the wall's slope: rocks
+# set down there hung off it with their shadows apart from them)
+place SmallRock_02 - at 9.4 1.7 ground sit y=-1.7 scale=1.0 yaw=30
+place SmallRock_02 - at 2.6 9.1 ground sit scale=1.0 yaw=220
+place SmallRock_02 - at -0.9 9.3 ground sit scale=0.55 yaw=90
+place SmallRock_02 - at 9.2 -1.6 ground sit scale=0.5 yaw=150
+place SmallRock_02 - at -8.6 4.4 ground sit scale=0.55 yaw=10
+place SmallRock_02 - at -9.5 -0.8 ground sit y=-1.5 scale=1.0 yaw=70
+place SmallRock_02 - at 8.3 -4.7 ground sit y=-1.45 scale=0.9 yaw=200
+place SmallRock_02 - at -7.6 -5.8 ground sit scale=0.5 yaw=15
+# (south of the beam line, 10-25: killed by the core its body lay between the mirrors and stopped the beam)
+place Creature_PolarBear beast at 0 -10 h=2.2
+prop core tint.color=#a8743c
+prop core tint.amount=0.4
+
+# --- 11-12 (w07): the Engine's coolant sump - optional, no quest step (plan 07 row: ACID, safe=suit). The Engine ran
+# cool on sea water and the kings' green salts; what it spent drained into a sump in the ring's floor, and it still
+# burns. The keepers' locker sank in the middle of it. The keepers' work suits wait in the box at the sump's rim; the
+# sump's sides are a gentle slope (a way out all round). 12 m and more from the halls, the shop and the sluice.
+brush flatten at 30 -30 r=5 s=20 frames=300 h=3.6
+brush flatten at 30 -30 r=3.5 s=20 frames=300 h=3.4
+brush smooth at 30 -30 r=5.5 s=6 frames=15
+clear at 30 -30 r=7 only=(?i)boulder|rock|tree|bush|bamboo
+# (the coolant: a pool of green water in the dish, crusted rocks at its edge, a green steam - the Abyss's vent look)
+place TP_SeleneReactor_Water_Radiated tesumppool at 30 -30 ground scale=0.3 yaw=30
+place SmallRock_02 tesumprock at 27.4 -31.6 h=5 drop yaw=60 scale=0.45 sy=0.5
+place SmallRock_02 tesumprock at 32.4 -28.2 h=5 drop yaw=170 scale=0.45 sy=0.5
+place SmallRock_02 tesumprock at 31.8 -32.6 h=5 drop yaw=280 scale=0.45 sy=0.5
+prop tesumprock tint.color=#a4c428
+prop tesumprock tint.amount=0.7
+place Zone_Atmosphere tesumpmist at 30 -30 h=4
+prop tesumpmist zone.radius=4
+prop tesumpmist atmo.particles=steam
+prop tesumpmist atmo.fog=#8cc030
+prop tesumpmist atmo.fogAmount=0.3
+prop tesumpmist atmo.light=#c8ff70
+prop tesumpmist atmo.lightAmount=0.3
+place Zone_Trigger tesump at 30 -30 h=4
+prop tesump obj.name=tesump
+prop tesump zone.id=te_sump
+prop tesump zone.radius=3.4
+prop tesump zone.hazard=acid
+prop tesump zone.damage=4
+prop tesump zone.safe=suit
+prop tesump zone.hazardMsg=The sump burns - the Engine's spent coolant, green salts and sea water. A keeper's work suit from the box at the rim keeps it off.
+place Loot_ChestSmall tesumplocker at 30 -30 h=4.5 drop yaw=200
+note tesumplocker Keepers' locker | The keepers' locker, dropped in the sump when the Engine stopped: their spare cells, a gauge board and a bar of the kings' titanium.
+loot tesumplocker Battery*2;CircuitBoard*1;TitaniumIngot*1;Bolt*3
+prop tesumplocker loot.refill=0
+place "Box Big" tesumpsuits at 35.6 -35.2 ground sit yaw=225
+prop tesumpsuits obj.name=tesumpsuits
+prop tesumpsuits beh.use=Put on a keeper's work suit
+prop tesumpsuits on.use=suit||180\nmessage||A keeper's work suit, waxed cloth sealed at the wrists and boots - three minutes before the salts get through.
+place Note_Sign tesumpwarn at 36.9 -33.6 ground sit yaw=240
+note tesumpwarn THE SUMP - COOLANT | The Engine's spent coolant drains here. It burns skin and boots. Wear a work suit from the box.\n- the keepers of the Engine
+place TP_Moontown_Barrel02 - at 23.6 -35.4 ground sit yaw=80
+place TP_Moontown_Barrel02 - at 24.6 -36.6 ground sit yaw=200
+
+# --- Things to gather, reefs ----------------------------------------------------------------------------------------
+scatter "Pickup_Landmark_PineappleLandmark" 2 at -24 -30 r=10 seed=9711 free=3
+call dirt x=30 z=30 r=10 n=3 seed=9712
+call shallows r=118 deep=5 n=3
+call hw_reef x=-96 z=-40 r=5 seed=31041
+call hw_reef x=92 z=60 r=5 seed=31042
+
+# --- DEEP 10-25 epilogue: the Watch Hill - its foot and top as zones, Silas Grey's last lookout mast (his log, the key) -
+call hw_zone x=-60 z=24 al=watchfootz id=watchfoot r=5 msg="The Watch Hill, the highest ground on the Engine's island. A path of flat stones winds up it to a mast with a grey flag, torn."
+call hw_zone x=-60 z=45 al=watchtopz id=watchtop r=7 h=1 msg="The top of the Watch Hill. The ring and its well below, quiet now - and out to sea, a grey launch heading away, very small."
+call hw_mast x=-60 z=45 h0=26 lv=3 a=greymast chest=greybox top=Placeable_Lantern_Metal
+place Note_Paper greylast at -63.5 41.5 h=26.1 drop yaw=200
+loot greybox story:vaultkey*1;Rope*2;Battery*1;Cooked_GenericMeat*2
+prop greybox loot.refill=0
+prop greybox if.open=quest|31
+prop greybox else.open=message||Grey's box is wired shut to the mast. His last log, up here on the hill, says what it holds.
+note greybox Grey's last lookout box | Silas Grey's box on his last lookout: his spyglass, left behind, rope - and a long brass key with seven teeth on its bit.
+scatter "Pickup_Landmark_Flower_Red" 2 at -60 45 r=22 seed=31043 free=3
+call treasure x=-80 z=28 r=12 n=1 seed=31038 kind=0
+prop treasure31038 treasure.loot=TitaniumIngot*2;MetalOre*2;Glass*2
+# --- Nell Okafor's cave on the east shore: her note, her tool chest (a secret) ---------------------------------------
+call hw_zone x=66 z=39 al=okaz id=okafor_cave r=4 msg="A cave on the shore, and in it a small airship's gondola on blocks, half rebuilt. Nell Okafor got here before you."
+place Note_Paper okalast at 64.5 38.5 h=2.45 drop yaw=180
+loot okachest Bolt*4;Hinge*2;MetalIngot*2;CopperIngot*1
+prop okachest loot.refill=0
+note okachest Okafor's tool chest | Nell Okafor's tool chest: bolts, hinges, ingots - and a note pinned inside the lid: "TAKE WHAT YOU NEED. - N."
+call treasure x=82 z=58 r=12 n=1 seed=31039 kind=0
+prop treasure31039 treasure.loot=Scrap*4;Bolt*2;Hinge*1
+# --- The 1931 expedition's tide-gauge house, drowned off the south-west (-10 m): Ostrander's last letter, an air pocket
+call hw_sunkhouse x=-62 z=-84 h=-10 yaw=0 a=gaugehouse chest=tidevault air=gaugeair bub=gaugebub dal=gaugedoor
+call hw_zone x=-62 z=-84 al=gaugez id=gaugehouse r=7 h=1 msg="A stone house on the sea floor, ten metres down, a brass tide gauge still bolted to its wall. Its front room still holds a breath of air."
+place Note_Paper ostrlast at -61.4 -85.2 h=-9.5 drop yaw=0
+loot tidevault TitaniumIngot*2;TradeToken*6;CopperIngot*2;Glass*2
+prop tidevault loot.refill=0
+prop tidevault if.open=has|story:vaultkey|1
+prop tidevault else.open=message||The tide vault is shut with a lock of seven brass teeth. It wants the tide vault key.
+note tidevault Tide vault | The 1931 expedition's tide vault: their pay, their titanium samples, the gauge's spare glass.
+call treasure x=-48 z=-76 r=12 n=1 seed=31040 kind=0
+prop treasure31040 treasure.loot=MetalOre*3;CopperOre*2;Glass*2
+
+# --- Settings, story items, notes, behaviours, quest ----------------------------------------------------------------
+info title=The Tide Engine
+info author=Custom Islands
+info description=A ring of desert rock round a vast well, in an island as big as Raft's biggest: three machine halls of sandstone and brass - tide wheels, Utopia's cranes as the Engine's arms - and in the well the Engine's heart, its reactor core, its beam and the Seventh lever. The Watch Hill and Silas Grey's last lookout, Nell Okafor's cave on the shore, the 1931 expedition's tide-gauge house drowned off a point. The finale of Relic of the Seventh Tide.
+island on.arrive=message||A ring of rock round a well as wide as a lagoon, and in it something humming. The sea round the ring is drawn in, wave by wave.
+
+story radiocodes|Syndicate radio codes|Placeable_PaperBundle|A card of call signs and codes from the Syndicate's supply crate.
+story taunt|The boss's broadcast|Placeable_PaperBundle|The Syndicate's boss, on the radio: the Engine wakes at the seventh tide.
+story wheelturn|Tide wheel turned|Bolt|A tide wheel set turning. Three of them drive the sluice.
+story sluiceopen|Sluice opened|Bolt|The sluice gate is up; the gallery floods.
+story clawmoved|The Engine's arm raised|Bolt|The claw lever raised the Engine's arm off the well.
+story cagekey|Cage key|Placeable_Lantern_Metal|The key of the Syndicate's cage, from the crane cab's locker.
+story heartbeam|Beam on the reactor panel|Battery|The beam runs through two mirrors onto the reactor panel.
+story enginestopped|The Engine stopped|Bolt|The Seventh lever is down and the Engine is quiet.
+story vaultkey|Tide vault key|Placeable_PaperBundle|A long brass key with seven teeth: the 1931 expedition's tide vault, from Silas Grey's last lookout box.
+story relic|The Seventh Tide|Bolt|The relic: a brass ring of seven teeth, cold now. The Engine will never wake again.|raft=Placeable_TrophyBoard_Medium
+
+note camplog Kett's final camp log | KETT - FIELD LOG, LAST ENTRY\n\nThe Engine is real. A ring of rock round a well, and it pulls the sea in - one finger's width every seventh tide, for a thousand years.\n\nThe Syndicate got here before me. They want it running: higher seas, more wrecks to salvage. I am going into the heart. If you are reading this, come after me - and watch for the dogs.
+note supplycrate Syndicate supply crate | The Syndicate's supplies: batteries, rope - and a card of radio codes.
+loot supplycrate story:radiocodes*1;Battery*2;Rope*3;CopperIngot*2
+prop supplycrate loot.refill=0
+note diagram Engine diagram | THE ENGINE OF THE SEVENTH TIDE (carved, with brass inlay)\n\nThree wheels turn the sluice. The sluice floods the gallery. The arm lifts from the well. The beam wakes the heart. The Seventh lever sleeps it.\n\nScratched under it in pencil: "turn all three wheels first - I. K."
+note sluicecache Sluice cache | A cache in the flooded gallery: titanium, scrap and a sealed tin of the builders' copper.
+loot sluicecache TitaniumIngot*2;CopperIngot*3;Scrap*4
+prop sluicecache loot.refill=0
+note tidetablet The Seventh Tide tablet | THE SEVENTH TIDE\n\nWe built the Engine to hold the sea back from our coasts. Every seventh tide it drank.\n\nBut the sea it drank went somewhere. Our coasts stayed dry; every other coast drowned. When we understood, we sealed the gears in the tombs and put a giant to watch it. Never wake it.
+note cablocker Crane cab locker | The crane operator's locker: a heavy iron key on a ring stamped CAGE - and some tools.
+loot cablocker story:cagekey*1;Scrap*2;Bolt*3
+prop cablocker loot.refill=0
+note kettsatchel Kett's satchel | Kett's satchel: her compass, her notebook - and a bundle of trade tokens "for the one who followed".
+loot kettsatchel TradeToken*6;Rope*2;Feather*3
+prop kettsatchel loot.refill=0
+prop kettsatchel if.open=signal|kettfree
+prop kettsatchel else.open=message||Kett's satchel is in the cage with her. The cage key first.
+note kettwarning Kett's warning | Kett, out of the cage, her voice hoarse:\n\n"Turn it off. It was never meant to hold the sea back - it raised it. Every seventh tide, a finger's width, for a thousand years. The beam wakes the heart; the Seventh lever puts it to sleep. And mind the beast - the Syndicate's boss left it in the well."
+note heartinscription Heart inscription | HERE SLEEPS THE HEART OF THE ENGINE.\n\nWake it with light. Put it to sleep with the Seventh lever, and take its seventh tooth so that no one wakes it again.
+note treasury Engine treasury | The Engine's treasury: the builders' gold-work, titanium - and in the middle, on a cushion gone to dust, a brass ring with seven teeth. The Seventh Tide.
+loot treasury story:relic*1;TitaniumIngot*4;TradeToken*10;MetalIngot*4
+prop treasury loot.refill=0
+prop treasury if.open=signal|stopped
+prop treasury else.open=message||The treasury's lid is locked to the Engine. While the Engine runs, it stays shut.
+
+prop landing zone.id=landing
+prop landing zone.radius=8
+prop landing zone.repeat=never
+prop landing zone.message=Kett's camp - torn tents - and dogs coming out of the rocks. It's a Syndicate ambush!
+prop ambushdogs creature.count=6
+prop ambushdogs creature.respawn=0
+prop ambushdogs creature.zone=landing
+prop ambushdogs tint.color=#c8a46a
+prop ambushdogs tint.amount=0.5
+prop radio obj.name=radio
+prop radio beh.use=Use the Syndicate's radio
+prop radio if.use=has|story:radiocodes|1
+prop radio else.use=message||The radio hisses. Without the Syndicate's codes it is just noise.
+prop radio on.use=signal||radio\ngive||story:taunt*1\nmessage||A voice through the static: "So the professor's little helper made it. Too late. At the seventh tide the Engine wakes - and the sea rises for us."
+
+prop wheelhall zone.id=wheel_hall
+prop wheelhall zone.radius=5
+prop wheelhall zone.message=The wheel hall: three bronze tide wheels, still, and a lever by the wall.
+prop wheel1 obj.name=wheel1
+prop wheel1 beh.use=Turn the tide wheel
+prop wheel1 if.use=!signal|wheel1
+prop wheel1 on.use=signal||wheel1\ngive||story:wheelturn*1\nmessage||The wheel groans and starts to turn.
+prop wheel2 obj.name=wheel2
+prop wheel2 beh.use=Turn the tide wheel
+prop wheel2 if.use=!signal|wheel2
+prop wheel2 on.use=signal||wheel2\ngive||story:wheelturn*1\nmessage||The wheel groans and starts to turn.
+prop wheel3 obj.name=wheel3
+prop wheel3 beh.use=Turn the tide wheel
+prop wheel3 if.use=!signal|wheel3
+prop wheel3 on.use=signal||wheel3\ngive||story:wheelturn*1\nmessage||The wheel groans and starts to turn.
+prop wheel1 beh.spin=20
+prop wheel1 beh.spinOwn=1
+prop wheel2 beh.spin=-20
+prop wheel2 beh.spinOwn=1
+prop wheel3 beh.spin=20
+prop wheel3 beh.spinOwn=1
+prop sluicelever obj.name=sluicelever
+prop sluicelever beh.use=Pull the sluice lever
+prop sluicelever if.use=signal|wheel1\nsignal|wheel2\nsignal|wheel3
+prop sluicelever else.use=message||The lever will not move. The diagram: three wheels turn the sluice.
+prop sluicelever on.use=hide|sluicegate\ngive||story:sluiceopen*1\nsound||event:/exploring/obstacles/keypad/keypad_correct\nmessage||Down in the channel the sluice gate grinds up, and the sea pours into the gallery.
+prop sluicegate obj.name=sluicegate
+prop sluicezone zone.id=sluice_gallery
+prop sluicezone zone.radius=8
+prop sluicezone zone.repeat=never
+prop sluicezone zone.message=The flooded sluice gallery - and flat shapes gliding over the bottom. Stingrays!
+prop rays creature.count=4
+prop rays creature.respawn=0
+prop rays creature.zone=sluice_gallery
+
+prop cranehall zone.id=crane_hall
+prop cranehall zone.radius=5
+prop cranehall zone.message=The crane hall. The Engine's arm hangs low over the well, its claw on a lever.
+prop claw obj.name=claw
+prop claw beh.use=Work the claw
+prop claw if.use=!signal|claw
+prop claw on.use=signal||claw\nhide|armlow\nshow|armhigh\ngive||story:clawmoved*1\nmessage||Chains rattle and the Engine's arm rises off the well.
+prop armlow obj.name=armlow
+prop armhigh obj.name=armhigh
+prop armhigh beh.hidden=1
+prop cabladder obj.name=cabladder
+prop cabladder beh.use=Climb to the crane cab
+prop cabladder on.use=teleport|armtop
+prop armtop obj.name=armtop
+prop armtop zone.id=arm_top
+prop armtop zone.radius=2.5
+prop armtop zone.message=The crane cab, high over the well. A zipline runs from here across to the far rim.
+prop heartrim zone.id=heart_rim
+prop heartrim zone.radius=5
+prop heartrim zone.message=The far rim of the well - and a cage. Inside it, a woman in a battered coat: Professor Kett!
+prop kettcage obj.name=kettcage
+prop kettcage survivor.name=Isadora Kett
+prop kettcage survivor.id=seventhtide_kett
+prop kettcage survivor.key=cagekey
+prop kettcage survivor.signal=kettfree
+prop kettcage survivor.line=At last! The gears, the giant - you followed me all the way. Listen: the Engine must be turned off. I'll wait on your raft.
+
+prop heartzone zone.id=heart
+prop heartzone zone.radius=9
+prop heartzone zone.repeat=never
+prop heartzone zone.message=The heart of the Engine - and something big and rust-red rises by the core. The boss's beast!
+prop beast creature.count=1
+prop beast creature.respawn=0
+prop beast creature.zone=heart
+prop beast creature.health=12
+prop beast creature.damage=1.5
+prop beast boss.phase=0.5
+prop beast boss.summon=4
+prop beast boss.summonKind=Creature_Hyena
+prop beast boss.speed=1.3
+prop beast tint.color=#a0522d
+prop beast tint.amount=0.6
+prop beast on.defeat=signal||beast\nmessage||The beast falls by the core. Now the beam - the emitter, two mirrors and the reactor panel.
+
+prop mirror1 obj.name=mirror1
+prop mirror1 col.mode=box
+prop mirror1 on.use=switch|\nmessage||The mirror grinds round a quarter turn.
+prop mirror2 obj.name=mirror2
+prop mirror2 col.mode=box
+prop mirror2 on.use=switch|\nmessage||The mirror grinds round a quarter turn.
+prop reactorpanel obj.name=reactorpanel
+prop reactorpanel if.laser=!signal|laser
+prop reactorpanel on.laser=signal||laser\ngive||story:heartbeam*1\nmessage||The reactor panel drinks the beam. The heart hums awake - and the Seventh lever's light turns green.
+prop seventhlever obj.name=seventhlever
+prop seventhlever beh.use=Pull the Seventh lever
+prop seventhlever if.use=signal|laser\n!signal|stopped
+prop seventhlever else.use=message||The Seventh lever is locked. The heart must be woken with light first.
+prop seventhlever on.use=signal||stopped\nhide|coreglow\nshow|coldlights\ngive||story:enginestopped*1\ncamera|wellcam|core|6|40\nmessage||The Seventh lever comes down. The core's glow dies, the wheels stop - and all round the ring, the sea runs back out of the well.
+prop coreglow obj.name=coreglow
+prop coldlights obj.name=coldlights
+prop coldlights beh.hidden=1
+prop core obj.name=core
+prop wellcam obj.name=wellcam
+prop emitter obj.name=emitter
+note greylast Silas Grey's last log | S. GREY - THE ENGINE, LAST ENTRY\n\nThe beast is dead and the Engine is quiet, and the boss has gone down to the launch without a word to any of us. Twenty years of paying men to follow other people, and he ends with nothing in his hands.\n\nI watched her come up the ramp out of the well with that brass ring. She did not look at me this time.\n\nThe old expedition left a vault in the gauge house off the point. I found its key in the boss's things, years ago, and never told him. Let whoever ends this have it. I am done waiting for other people. The launch leaves at dusk, and I am not on it.
+note okalast Nell Okafor's note | N. OKAFOR - THE ENGINE'S SHORE\n\nProfessor, I said I would follow you, and I did. The Albatross's gondola is in this cave; the balloon is in the bay; the engine runs if you swear at it.\n\nIf you are not the professor: she is all right. I saw her come out of the cage on the far rim. I saw the man in the grey coat climb the Watch Hill and not come down.\n\nWhen it is over, the gondola flies. There is room for three, if one of them is small. Take what you want from the chest. I have made my last spanner for a while. - Nell
+note ostrlast Dr. Ostrander's last letter | DR. HAL OSTRANDER - THE GAUGE HOUSE, 1931\n\nWe reached the Engine. Nobody believed we would. The gauge on this wall has drawn the sea for forty days, and every seventh tide the line climbs and does not come down.\n\nWe could not stop it. The lever wants light, and we had only lamps. I have locked our pay and our samples in the vault and given the key to the boy who carries our water, a quiet lad with grey eyes.\n\nTo whoever stopped it: you did what we could not. The sea will go down, a finger's width at a time. Leave the gauge on the wall. Let it draw the line going down.
+prop ringtop zone.id=ring_top
+prop ringtop zone.radius=4
+prop ringtop zone.message=From the ring's top: the well is still, the sea outside calm. The Seventh Tide is over.
+
+quest title=The Seventh Tide
+quest intro=The Engine at last. Kett's camp is on the landing at the foot of the great ring and crane. Go ashore.
+step reach|landing|1|Make for the great ring and crane and go ashore at the landing
+step read|Kett's final camp log|1|Read Kett's final camp log
+step kill|Hyena|6|Fight off the Syndicate's ambush
+step open|Syndicate supply crate|1|Open the Syndicate's supply crate
+step collect|story:radiocodes|1|Take the Syndicate's radio codes
+step collect|story:taunt|1|Listen in on the Syndicate's radio
+step reach|wheel_hall|1|Go to the wheel hall, the hall with the three big tide wheels
+step read|Engine diagram|1|Read the Engine diagram
+step collect|story:wheelturn|3|Turn the three tide wheels
+step collect|story:sluiceopen|1|Pull the sluice lever
+step reach|sluice_gallery|1|Go down to the flooded sluice gallery
+step kill|Stingray|4|Deal with the stingrays in the gallery
+step open|Sluice cache|1|Open the sluice cache
+step reach|crane_hall|1|Go to the crane hall, at the foot of the big crane
+step collect|story:clawmoved|1|Work the claw to raise the Engine's arm
+step read|The Seventh Tide tablet|1|Read the Seventh Tide tablet
+step reach|arm_top|1|Climb to the crane cab
+step reach|heart_rim|1|Take the zipline from the crane cab across the well to the far rim
+step open|Kett's satchel|1|Free Professor Kett (the cab's key opens her cage) and open her satchel
+step read|Kett's warning|1|Hear Kett's warning
+step reach|heart|1|Go down into the heart of the Engine
+step kill|Polar bear|1|Defeat the Syndicate boss's beast
+step collect|story:heartbeam|1|Bring the beam through the two mirrors to the reactor panel
+step read|Heart inscription|1|Read the heart inscription
+step collect|story:enginestopped|1|Pull the Seventh lever
+step open|Engine treasury|1|Open the Engine's treasury
+step collect|story:relic|1|Take the Seventh Tide
+step reach|ring_top|1|Climb to the top of the great ring
+step reach|watchfoot|1|Find the path up the Watch Hill, the hill with Grey's lookout mast
+step reach|watchtop|1|Climb the Watch Hill to Silas Grey's last lookout
+step read|Silas Grey's last log|1|Read Silas Grey's last log
+step collect|story:vaultkey|1|Climb the mast and take the tide vault key from Grey's box
+step read|Nell Okafor's note|1|Find Nell Okafor's cave with the half-built gondola, on the shore, and read her note
+step reach|gaugehouse|1|Dive to the expedition's tide-gauge house, sunk in the water off the point
+step open|Tide vault|1|Open the tide vault with the key
+step read|Dr. Ostrander's last letter|1|Read Dr. Ostrander's last letter
+quest done=The Seventh Tide stops. Somewhere, the sea is a finger's width lower.
+quest reward=TitaniumIngot*3;TradeToken*12;Rope*6
+
+# Buried treasure (one of the story line's last islands): titanium ore on top of Raft's own treasure loot - the metal detector finds it, the shovel digs it
+call treasure x=0 z=0 r=35 n=1 seed=8809
+prop treasure8809 treasure.loot=TitaniumOre*3
+
+# (lib 3.5.1 minor fixes 11-23: CISheetIslands still found bare cliff walls at the waterline here, drawn as stretched
+#     sheets - sloped as rock talus to 10 m under the sea, and rock stood in the waterline at the faces still bare (rocks=),
+#     as on Caisson Yard; a pit or a dive shaft keeps its depth)
+cliffs rocks=BigBoulder4_Low|BigBoulder1_Low|BigBoulder2_Low
+save The Tide Engine

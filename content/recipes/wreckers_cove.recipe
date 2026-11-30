@@ -1,0 +1,421 @@
+# Wreckers' Cove - a big quest island of the library (The Long Voyage: after the Radio Tower)
+# A green crescent of hills around a shallow cove that opens to the south. On the south point of its east arm stands
+# the wreckers' false lantern, which showed passing ships a "safe" channel - straight onto the reef at the cove's mouth;
+# on that reef lies the schooner Marigold, wrecked and stripped. On the cove's north shore the wreckers' hamlet: a
+# longhouse, net huts and a jetty; in the east arm's cliff a sea cave, the smugglers' den, where rats nest among the
+# loot. Quest "The False Lantern" (12 steps): the cove, the hamlet's notice, aboard the Marigold, her log, the
+# captain's chest and its den key, the smugglers' den and its rats, the den's strongbox and the lantern key, the keeper's
+# log, up the false lantern, doused - and the wreckers' hoard.
+# Inspired by Raft's Vasagatan (a wreck to search) and Radio Tower (a tower to climb).
+# DEEP 10-25 (deep pass, The Long Voyage): Radius 95 kept. New: Jory's Crown on the west hill (a 32 m climb from the north
+# beach to the wreckers' lookout mast), the cove pilot's house drowned 16 m down off the north shore (an air pocket),
+# a widow's cottage ruin on the west arm, two buried treasures. The lantern key is no longer in the den: the strongbox
+# sends you up the Crown, Jory's log sends you down to the pilot house, and the key is in its back room - so the lantern
+# can only be doused after the climb and the dive. Quest 14 -> 20 steps. Voices: lookout Jory Vance, pilot Ned Pike,
+# widow Bess Harrow.
+#
+# Built by the recipe player (CIRecipe wreckers_cove) through the editor's own operations.
+include lib_sea
+include lib_rt
+include lib_features
+include lib_areas
+include lib_highwater
+include lib_caves
+new
+# (nature: Like Raft, with more driftwood on the wreckers' beaches - Raft's islands as the generator's Like Raft has them, CIGenLikeRaft)
+gen Trees=0.28 Bushes=0.28 Rocks=0.43 Harvest=0.24 BeachThings=0.45
+gen Seed=5122 Radius=95 Height=28 Roughness=0.4 Peaks=2 Shape=6 Style=0 BeachWidth=0.5 Cliffs=0.5 PeakShape=0.4
+gen SeaFloor=0 Shelf=0.5 Seabed=1
+# (sea: Raft's finds and corals as dense as around Raft's islands - Like Raft 0.5 - the review, 2026-10-03)
+gen Water=0.5 SeaRocks=0.6 SeaFinds=0.5 Sunken=0.4 Hostiles=0 Friendly=0.2 SeaLife=0.5
+generate
+
+# --- Terrain: the hamlet's terrace on the north shore, the lantern's point, the den's passage into the east arm --------
+brush flatten at -12 4 r=10 s=20 frames=50
+brush flatten at 41 -48 r=11 s=20 frames=50
+brush smooth from 22 -44 to 40 -48 r=5 s=20 frames=40
+clear at -12 4 r=14
+clear at 41 -48 r=12
+clear from 20 -44 to 40 -48 r=4
+clear from 0 -4 to 16 -18 r=4
+
+# The smugglers' den: Balboa's bear cave in the hills' north-east corner, its mouth on the cove's shore (the frame's +z
+# out of it, south-west)
+# (11-18 w15I) the den moved 12 m back into the hills (frame 8 -5 -> 16.5 3.5): at 6, 20 and uncapped alike its hill's
+# shoulders stood across the boardwalk start 7 m beside the old mouth (quest walk stuck on CaveSkin at 12.6 -10.2, w15G
+# and w15H); the old mouth's pad (frame z 12) is now the front strip's end, all at the old floor h 1.3
+# (11-18 w15J) 60 frames left the hills under the moved den half flattened: their sand stood through its floor and as a pale
+# panel over its mouth (w15I pictures). Now 300 frames, and the den at a set height as ar_cave lays one (pad 1.3: rock at
+# 1.3+0.9+4.05*1.15 = 6.86, floor 2.2), the front strip 0.4 over the pad (ar_cave's mouth path); a boulder left 6.7 m up
+# on the hill's skin beside the den's back (CIFloating, w15I) cleared
+push at 16.5 3.5 yaw=225
+brush flatten from 0 0 to 0 -26 r=11 s=20 frames=300 h=1.3
+# (11-18 w15K) a strip of the hill still stood as a pale panel over the mouth's right half (w15D-J pictures, narrower each
+# time the stroke above got more frames): round flattens on the den and its mouth, where a stroke's frames are spread thin
+brush flatten at 1.2 -18.4 r=9 s=20 frames=300 h=1.3
+brush flatten at -2 -11.5 r=7 s=20 frames=300 h=1.3
+brush flatten from 0 0 to 0 19 r=8 s=20 frames=200 h=1.7
+# (11-18 w15K) the strip's end stood a 1 m step over the beach (quest walk stuck at 2 -6 from the wreck, w15J): smoothed
+brush smooth from 0 12 to 0 24 r=11 s=5 frames=60
+clear from 0 18 to 0 -28 r=11
+brush sand from 0 14 to 0 -27 r=11 s=10 frames=40
+place BalboaCave_Bear wcden at 1.2 -18.4 h=6.86 scale=1.15
+clear at 14 -29 r=8 only=(?i)boulder|rock
+pop
+# (11-17 w15F) the den's dry dome capped (CAVE_LESSONS 11-10 cave.dome): with the sea cave beside it the dome reached
+# 82 m back and 28 m in front of the mouth and buried the boardwalk (quest walk stuck on its CavePlug, w15D/E)
+# (11-17 w15G) 20 still buried the boardwalk start (quest walk stuck on CaveSkin at 12.6 -10.2) and flapped into the hamlet
+prop wcden cave.dome=6
+# --- DEEP 10-25 terrain (all on land or under the sea as it was: the land's centre stays put): Jory's Crown (west hill,
+# summit 32 m, base r 20) and its path from the north beach; the pilot house's hole off the north shore (-16 m)
+call hw_mount x=-38 z=24 b=20 h=32
+call hw_trail x=-38 z=24 b=20 h=32 a0=0 turn=300 n=36 h0=3
+brush flatten at -38 24 r=9 s=20 frames=400 h=32
+call hw_basin x=28 z=80 r=12 h=-16
+origin
+
+# --- The hamlet: the wreckers' longhouse, two net huts, racks of nets, a jetty into the cove --------------------------
+place Balboa_Shack longhouse at -14 7 sit yaw=180
+macro nethut x z yaw
+push at $x $z yaw=$yaw
+place ReefHuts_Pillar1 - at -2 -1.4 sit
+place ReefHuts_Pillar1 - at -2 1.4 sit
+place ReefHuts_Pillar1 - at 2 -1.4 sit
+place ReefHuts_Pillar1 - at 2 1.4 sit
+place ReefHuts_Tarpaulin - at 0 0 y=2.7 tilt=6 rot=0,0,0
+place ReefHuts_Wall2 - at 0 1.5 sit
+place FishingNets_02 - at -1 0 sit yaw=30
+place FishingNets_02 - at 1 -0.5 sit yaw=-20
+pop
+end
+call nethut -2 3 10
+call nethut -24 1 -15
+place Crate_Big_01 - at -6 -1 sit yaw=15
+place Placeable_Lantern_Metal - at -6 -1 y=1.5 drop
+place Reef_Barrel1 - at -8 -1.5 sit
+place Reef_Barrel1 - at -8.8 -0.8 sit
+place Note_Board notice at -10 -2 ground yaw=180
+place campfire_1 - at -8 1.5 sit
+place Firewood_1 - at -9.4 1.2 sit yaw=30
+place Placeable_Lantern_FireBasket - at -17.5 0 sit
+place Placeable_Lantern_FireBasket - at -4 0.5 sit
+place RT_PlasticBoat - at -20 -3.5 sit yaw=70 roll=12
+place FishingNets_02 - at -18 -1 sit yaw=10
+place FishingNets_02 - at -16.5 -1.6 sit yaw=-40
+place "Box Small" - at -5 2.4 sit yaw=40
+place "Box Small" - at -4.4 3.2 sit yaw=10
+place Reef_Barrel2 - at -19.5 3 sit
+place Reef_Barrel3 - at -20.4 3.8 sit
+place Zone_Trigger cove at -10 -4 y=1.5
+# the jetty: planks on posts from the terrace out over the cove
+for jz -0.8 -21.6 -5.2
+place Relay_Floor_deck - at -9.4 $jz h=2.6
+place Relay_support_beam_wood - at -14 {$jz-0.4} h=-4.5 rot=0,0,-90 sx=0.78
+place Relay_support_beam_wood - at -9.6 {$jz-0.4} h=-4.5 rot=0,0,-90 sx=0.78
+next
+place RT_PlasticBoat - at -6 -26 h=0.3 yaw=10
+
+# --- The Marigold on the reef at the cove's mouth: her log, the captain's chest -----------------------------------------
+place BoatStranded marigold at -8 -50 ground sit yaw=30 roll=10
+place Zone_Trigger aboard at -8 -50 h=1.5
+place Note_Paper marigoldlog at -8 -50 h=1.2 drop
+place Loot_Chest captainchest at -7 -48 h=2 sit drop yaw=30
+
+# --- The smugglers' den: crates, lanterns, the strongbox at the back - and the rats ----------------------------------
+push at 16.5 3.5 yaw=225
+place Crate_Big_01 - at -3.2 -6 sit yaw=10
+place Placeable_Lantern_Metal - at -3.2 -6 y=1.5 drop
+place Crate_Big_01 - at 4.4 -12 sit yaw=80
+place Placeable_Lantern_Metal - at 4.4 -12 y=1.5 drop
+place Reef_Barrel1 - at 4 -16 sit
+place Reef_Barrel1 - at 4.6 -17 sit
+place Reef_Barrel1 - at -3.6 -19 sit
+# (11-20) this crate stood in the den's flank where the hill rises: its top 0.17 m under the ground (CIGroundIslands);
+# moved 1 m in toward the den's middle
+place Crate_Big_01 - at -2.5 -21 sit yaw=-10
+place Placeable_Lantern_Metal - at -2.5 -21 y=1.5 drop
+place Loot_ChestLarge strongbox at 0 -24 sit yaw=0
+place Creature_Rat rats at 0 -18 sit
+place Zone_Trigger den at 0 -10 y=1.5
+place "Pickup_Landmark_Scrap 2_Land" - at 1.2 -8 ground drop yaw=96
+place Pickup_Landmark_Plank_Land - at -1.4 -14.5 ground drop yaw=210
+pop
+
+# --- A boardwalk along the cove's east shore, from the den's mouth to the south point (planks on posts) -------------
+ramp Block_Floor_Wood from 10.2 -7.6 0.4 to 15.5 -19 0.35 len=1.5 top=0
+ramp Block_Floor_Wood from 11.5 -7.0 0.4 to 16.9 -19 0.35 len=1.5 top=0
+place Relay_support_beam_wood - at 11.6 -12 h=-3 rot=0,0,-90 sx=0.37
+place Relay_support_beam_wood - at 14.3 -12.4 h=-3 rot=0,0,-90 sx=0.37
+ramp Block_Floor_Wood from 15.5 -19 0.35 to 16.2 -32 0.4 len=1.5 top=0
+ramp Block_Floor_Wood from 16.9 -19 0.35 to 17.6 -32 0.4 len=1.5 top=0
+ramp Block_Floor_Wood from 16.2 -32 0.4 to 24.5 -43 0.5 len=1.5 top=0
+ramp Block_Floor_Wood from 17.3 -31.2 0.4 to 25.6 -42.2 0.5 len=1.5 top=0
+for pz -21 -31 -5
+place Relay_support_beam_wood - at 14.7 $pz h=-3 rot=0,0,-90 sx=0.37
+place Relay_support_beam_wood - at 17.7 $pz h=-3 rot=0,0,-90 sx=0.37
+next
+for k 1 3
+place Relay_support_beam_wood - at {16.2+2.1*$k-0.6} {-32-2.8*$k-0.45} h=-3 rot=0,0,-90 sx=0.37
+place Relay_support_beam_wood - at {17.3+2.1*$k+0.6} {-31.2-2.8*$k+0.45} h=-3 rot=0,0,-90 sx=0.37
+next
+
+# --- The false lantern on the south point: the keeper's room, the lamp room, the lantern on its roof ------------------
+push at 44 -48 yaw=0
+call rt_storey l2=RT_WallDoor1
+push at 0 0 y=3
+call rt_storey f1=RT_WallWindow1 f2=RT_WallWindow1 l1=RT_WallWindow2 l3=RT_WallWindow2 r1=RT_WallWindow2 r3=RT_WallWindow2 b1=RT_WallWindow1 b2=RT_WallWindow1
+pop
+place RT_Floor - at 0 4.5 y=6
+call rt_railing y=6 fm=none
+place LandmarkLadder_6m lanternladder at -3 -4.62
+place RT_Floodlight lantern at -1.5 3.6 y=6 sit yaw=180
+place TP_RotatingRedLight lantern at -3 3.6 y=6 sit
+place Placeable_Lantern_FireBasket lantern at -4.5 3.6 y=6 sit
+place "Fire Estinguisher" douse at -1 -2.5 y=6 sit yaw=90
+place Loot_ChestLarge hoard at -5 -1 y=6 sit yaw=90
+place Zone_Trigger lanterntop at -3 0 y=7
+place Bed_Simple - at -4.85 2 sit yaw=90
+place Note_Paper keeperlog at -1.5 3 y=0.05 sit
+place Pickup_Landmark_Plank_Land - at -2.5 -1.2 y=0.6 drop yaw=33
+place Pickup_Landmark_Plastic3_Land - at -3.2 2.0 y=0.6 drop yaw=172
+pop
+
+# --- 11-12 (w15 prep): the wreckers' caves and Wrecker Elaine (plan 15 row: UW wreckers' tunnel to an air room, optional VINE
+# land mouth; loot in a chest, stone 2; SPIKES wreckers' trap (side), safe=none; the islander Wrecker Elaine, new).
+#  (a) The sea tunnel: an underwater straight cave (kit_uw, plain rock) from the sea floor off the cove's mouth (-20 -34), way
+#      in yaw 225, to a dry air room (middle ~-50.4 -64.4) under a new sea stack; the wreckers' sea chest in it (stone 2). 12 m
+#      and more from the jetty, the Marigold and the captain's chest; off every walk line.
+#  (b) The land way (optional, vines): a dug passage (kit_dig, plain rock) into Jory's Crown's foot on the side that looks over
+#      Bess Harrow's ruin (-52 9.5, way in yaw 0): 3 m level, 10 m on, a room at its end (z 22.5..27.5) under the Crown's flank,
+#      the vines across its mouth (gate=1; the machete is Thornwood's, a start island of this world). NOT joined to the sea
+#      tunnel's room: two caves (a join through the Crown's foot to the sea stack could not be placed offline). The
+#      wreckers' trap in the passage: stakes in the floor (zone r 2, pulse 2 s up / 3 s down, safe=none) - time them; the
+#      shut-off lever in the room makes the way back safe. The wreckers' strongbox in the room is letter-locked until someone
+#      talked to Wrecker Elaine. The mouth's sign is hidden until her second answer. 15 m and more from the Crown's trail,
+#      the lookout chest and Jory's log; 30 m and more from the ruin and its treasure.
+#  (c) Wrecker Elaine at the jetty's head (-6.5 -3.5): three answers - the false lantern (journal), the way under the Crown
+#      (shows the mouth's sign), sail on (message). No quest step: she and the land way are optional.
+#  Monsters (11-12 mixed): none in either cave - the den's rats are the quest's (kill|Rat|4).
+# HEIGHTS: the land mouth's shelf at 7.04 (the Crown's foot ring, hw_mount rule), so the passage and room floor 7.04 (the
+# smoothed slope round it is a guess); things dropped from 9.5 m, zones 7.3-8.5. The sea cave: see below.
+# The sea mouth's pad flattened to 5 m down (smoothed out); the tunnel climbs 15 degrees for 4 pieces (size 0.7, 29.1 m,
+# +7.5 m) to the den (~22 m long; the cave tool raises the dome from the sea floor). HEIGHTS guessed: the pad -5 (if the
+# natural sea floor is much deeper the pad stands as a plinth - lower it or move the mouth in), the den floor ~+2.5 m; the
+# air zone h 4, the chest dropped from 5.5 m. Sea caves get no monsters (11-12).
+brush flatten at -20 -34 r=6 s=20 frames=60 h=-5
+brush smooth at -20 -34 r=9 s=6 frames=20
+call kit_uw x=-20 z=-34 yaw=225 len=29.1 slope=15 size=0.7 dirt=0 mush=0 stone=2 vines=0 titanium=0 light=0 as=wcseacave
+prop wcseacave cave.rock=plain
+# (11-17 w15E) the sea room's dry dome capped (CAVE_LESSONS 11-10 cave.dome): uncapped it reached 66-82 m back over the island,
+# walled the den mouth and buried the boardwalk / shore walk
+prop wcseacave cave.dome=18
+# cavecheck inside wcseacaveair wcseacavechest
+place Zone_Trigger wcseacaveair at -50.4 -64.4 h=4
+prop wcseacaveair obj.name=wcseacaveair
+prop wcseacaveair zone.id=wc_seacave
+prop wcseacaveair zone.radius=8
+prop wcseacaveair zone.repeat=1
+prop wcseacaveair zone.air=1
+prop wcseacaveair zone.message=The wreckers' sea room: dry, a rope ladder down to the water, salvage hooks on the rock, a lamp with a white glass.
+place Loot_ChestSmall wcseacavechest at -52.9 -66.9 h=5.5 drop yaw=225
+prop wcseacavechest obj.name=wcseacavechest
+prop wcseacavechest loot.refill=0
+note wcseacavechest Wreckers' sea chest | The wreckers' own chest, kept out of the longhouse share: ship's brass, a sextant with a cracked mirror, rope and a purse of tokens.
+loot wcseacavechest TradeToken*3;CopperIngot*2;Rope*3;Glass*2
+# (b) the land way under the Crown
+# (11-17 w15E) the floors had come out 9.9 / 7.6 / 5.7 (mouth / passage / room: three strokes, each pressed at its own
+# ground and let down till rock was over it - the short mouth stroke on the Crown's slope, the wide room under a thin
+# flank): the mouth shelf now flattened LAST and hard, a strip up to the mouth, and ONE level stroke (flat=0, room=0,
+# r 2) from the mouth to the cellar's end at z 27.5
+brush smooth at -52 6.5 r=6 s=6 frames=20
+brush flatten from -52 4 to -52 9.5 r=3 s=20 frames=200 h=7.04
+clear at -52 9.5 r=3.5 only=(?i)boulder|rock|tree|bush|palm|bamboo
+clear at -52 20 r=9 all only=(?i)boulder|tree|bush|palm|bamboo
+# (11-18 w15K) the Crown's west flank stood only ~1 m over the passage's west wall near its end (CICaveInside, w15J: the
+# ground 3 m off 13 m in, after the island re-centred and the ground read 11.8 for 11.6): the flank raised over it
+brush flatten from -55 19 to -55 27 r=3 s=20 frames=150 h=12.5
+brush smooth at -56 23 r=6 s=5 frames=20
+call kit_dig x=-52 z=9.5 yaw=0 len=18 flat=0 r=2 slope=0 room=0 roomr=3.5 roomlen=5 dirt=2 mush=0 stone=0 vines=2 titanium=0 gate=1 as=wcvine
+prop wcvine cave.rock=plain
+place Note_Sign wcvinesign at -57 3 ground yaw=30
+prop wcvinesign obj.name=wcvinesign
+prop wcvinesign beh.hidden=1
+note wcvinesign THE CROWN'S CELLAR | Crew only. The stakes are live - wait for them to drop, then go. Lever at the far end. Box opens to the right word. - J. V.
+# cavecheck inside wcvinez wcspike wcspikes wclever wcbox wcvinechest
+place Zone_Trigger wcvinez at -52 24 h=8.5
+prop wcvinez obj.name=wcvinez
+prop wcvinez zone.id=wc_crowncellar
+prop wcvinez zone.radius=4
+prop wcvinez zone.message=The wreckers' cellar under the Crown: hooks, coils of rope, a white lamp with its glass painted over - and a strongbox.
+place "Balboa_DecorationPrefabBase_Wooden Spikes" wcspike at -52.6 16.2 h=6.6 sit scale=0.25 yaw=0
+place "Balboa_DecorationPrefabBase_Wooden Spikes" wcspike at -51.4 16.2 h=6.6 sit scale=0.25 yaw=20
+place "Balboa_DecorationPrefabBase_Wooden Spikes" wcspike at -52.6 17 h=6.6 sit scale=0.25 yaw=50
+place "Balboa_DecorationPrefabBase_Wooden Spikes" wcspike at -51.4 17 h=6.6 sit scale=0.25 yaw=70
+place "Balboa_DecorationPrefabBase_Wooden Spikes" wcspike at -52.6 17.8 h=6.6 sit scale=0.25 yaw=100
+place "Balboa_DecorationPrefabBase_Wooden Spikes" wcspike at -51.4 17.8 h=6.6 sit scale=0.25 yaw=120
+prop wcspike obj.name=wcspike
+# (11-17 w15E) the stakes stood across the way as solid models - nobody could pass them even down; the zone hurts
+prop wcspike col.mode=none
+prop wcspike tint.color=#5a5a5e
+prop wcspike tint.amount=0.7
+place Zone_Trigger wcspikes at -52 17 h=7.3
+prop wcspikes obj.name=wcspikes
+prop wcspikes zone.id=wc_spikes
+prop wcspikes zone.radius=2
+prop wcspikes zone.hazard=spikes
+prop wcspikes zone.damage=4
+prop wcspikes zone.safe=none
+prop wcspikes zone.pulse=2,3
+prop wcspikes zone.hazardMsg=Sharpened stakes punch up through the floor and drop back. The wreckers' trap - time it, or find their lever.
+# (11-18 w15L) the lever and the strongbox stood at the passage's rounded end (z 27), dropped from 9.5: the box hung in
+# the air over the floor (drop found no dug floor under it) and the lever's bar touched no roof (wc_cellar_in). Now both
+# on the level floor short of the end: the box sat on the floor (7.04), the lever hung from the roof - its bar's top
+# (0.95 m over its pivot) 0.15 m into the passage's roof 0.8 m off its middle (8.24 + sqrt(4 - 0.64) = 10.07)
+# (11-18 w15N) down rays: the dug floor here is 7.1 (box top 8.1), but the box still read as hanging (wc_cellar_in) and the
+# lever's bar still short of the roof: box and chest sunk 0.15 m into the floor, the lever 1 m higher (bar into the roof,
+# its pull handle at chest height)
+place UT_JumpPuzzle_LiftMechanism_Lever wclever at -52.8 24.5 h=10.27 yaw=180
+prop wclever obj.name=wclever
+prop wclever beh.use=Throw the wreckers' lever
+prop wclever on.use=hide|wcspikes\nhide|wcspike\nmessage||The lever thumps over. Under the passage a beam drops into its socket, and the stakes stay down.
+place "Box Big" wcbox at -51.2 24.8 h=6.95 sit yaw=270
+prop wcbox obj.name=wcbox
+prop wcbox beh.use=Open the wreckers' strongbox
+prop wcbox if.use=talked|Wrecker Elaine
+prop wcbox on.use=hide|wcbox\nshow|wcvinechest\nmessage||A letter lock, six rings. You try the name of the woman at the jetty - E, L, A, I, N, E - and the hasp springs open.
+prop wcbox else.use=message||The wreckers' strongbox: a letter lock of six rings. Somebody on this island knows the word.
+place Loot_ChestSmall wcvinechest at -51.2 24.8 h=6.95 sit yaw=270
+prop wcvinechest obj.name=wcvinechest
+prop wcvinechest beh.hidden=1
+prop wcvinechest loot.refill=0
+note wcvinechest Wreckers' strongbox | The old crew's share, never taken out: a ship's bell, bolts, good rope - and a battery for the white lamp that drew the ships in.
+loot wcvinechest Battery*1;Bolt*4;Rope*2;MetalIngot*2
+# (c) Wrecker Elaine at the jetty's head
+place Story_Islander wcelaine at -6.5 -3.5 ground yaw=200
+prop wcelaine obj.name=Wrecker Elaine
+prop wcelaine islander.character=Elaine
+prop wcelaine islander.pose=stand
+prop wcelaine talk.text=Ships do not wreck here by chance. Not any more.\n---\nMy father kept the lantern on the point. Red by the door for the channel, white on the rocks for open water. Move the white one onto the reef, and a ship that trusts it comes straight on.\n---\nI mend nets now. The longhouse shares out nothing these days. But the old crews left their things where they always did.\n> You wrecked them?\n> What did the crews leave?\n> I will sail on.
+prop wcelaine on.choice1=journal|The false lantern|Wrecker Elaine, at the jetty's head:\\n\\n"Two lights on the point. The red one by the lantern-house door showed the channel; the white one on the rocks showed open water. Put the white one where the reef is and a ship comes straight in. When the hull struck we rang for the boats - for the cargo, not the crew."\\n\\nShe does not look at the point while she says it.\nmessage||Elaine keeps her eyes on the jetty. "Two lights on the point - that was all it ever took."
+prop wcelaine on.choice2=show|wcvinesign\nmessage||"Under Jory's Crown. Walk round the hill's foot to the side that looks over Bess Harrow's ruin - the cut is behind the creepers. Mind the stakes in the floor: my father set them for the excise men. His lever is in the room at the end, and the strongbox there knows my name."
+prop wcelaine on.choice3=message||"Then sail wide of the point. The lantern is out - the reef is not."
+
+# --- Settings, notes, behaviours, quest ------------------------------------------------------------------------------
+# --- Things to gather, as suits the island (the user, 2026-10-05): palms, melons, pineapples ----------
+scatter "Pickup_Landmark_Tree_Palm 1" 4 at 0 0 r=66.5 seed=4458 free=5
+scatter "Pickup_Landmark_Tree_Palm 3" 4 at 0 0 r=66.5 seed=4459 free=5
+scatter "Pickup_Landmark_WatermelonLandmark" 6 at 0 0 r=66.5 seed=4468 free=3
+scatter "Pickup_Landmark_PineappleLandmark" 6 at 0 0 r=66.5 seed=4478 free=3
+# --- Raft's finds in the shallows round the island (lib_sea) ----------------------------------------
+call shallows r=115 deep=5 n=2
+
+# --- DEEP 10-25: Jory's Crown - the lookout mast on the west hill (Jory's log; the lookout's box) ----------------------
+call hw_zone x=-38.0 z=45.0 al=crownfootz id=crownfoot r=5 msg="A path of cut steps winds up the hill from the beach - the wreckers' lookout path. A mast stands on the top."
+call hw_zone x=-38 z=24 al=crowntopz id=crowntop r=8 h=1 msg="Jory's Crown. From up here the whole cove lies open: the reef, the Marigold, the lantern on the point - and a roof under the water by the shore."
+call hw_mast x=-38 z=24 h0=32 lv=3 a=lookout chest=lookoutchest top=Placeable_Lantern_Metal
+place Note_Paper jorynote at -34.5 22 h=32.1 drop yaw=200
+loot lookoutchest Rope*2;Bolt*4;Glass*2;Plastic*2
+note lookoutchest Lookout's box | Jory's box on the mast: a spyglass with a cracked lens, rope, glass and a few bolts.
+scatter Bush 4 at -38 24 r=20 seed=32001 free=1
+scatter Bush2 3 at -38 24 r=20 seed=32002 free=1
+scatter "Pickup_Landmark_Rock 1" 3 at -38 24 r=20 seed=32003 free=2
+call treasure x=-32 z=18 r=12 n=1 seed=32004 kind=0
+prop treasure32004 treasure.loot=Scrap*3;Bolt*3;CopperIngot*1
+# --- DEEP 10-25: the pilot house (north), drowned 16 m down, an air pocket: Ned's note, the lantern key in the back room -
+call hw_sunkhouse x=28 z=80 h=-16 yaw=0 a=pilothouse chest=pilotchest air=pilotair bub=pilotbub dal=pilotdoor
+call hw_zone x=28 z=80 al=pilotzone id=pilothouse r=7 h=1 msg="The cove pilot's house, 16 m down - the whole cottage, slid off the shore into the deep. Its front room still holds air."
+place Note_Paper nednote at 28.6 77.8 h=-15.7 drop yaw=20
+loot pilotchest story:lanternkey*1;Rope*2;MetalIngot*1;Nail*6
+note pilotchest Pilot's sea chest | Ned Pike's sea chest: rope, nails, an iron ingot - and, tied in oilcloth, a brass key marked FUEL.
+place Creature_PufferFish pilotpuffers at 22 88 h=-11
+prop pilotpuffers creature.count=2
+call hw_reef x=19 z=76 r=3 seed=32005
+call hw_reef x=36 z=86 r=3 seed=32006
+# --- DEEP 10-25: Bess's cottage ruin on the west arm: a secret ---------------------------------------------------------
+call ar_ruin x=-66 z=-20 h=8 yaw=0 w=3 d=2 al=bessruin
+place Note_Paper bessnote at -66.71 -19.74 h=9.1 drop yaw=10
+call treasure x=-61 z=-28 r=12 n=1 seed=32007 kind=0
+prop treasure32007 treasure.loot=MetalOre*3;CopperOre*2;Hinge*1
+
+info title=Wreckers' Cove
+info author=Custom Islands
+info description=A green crescent around a shallow cove: a wreckers' hamlet on the shore, the schooner Marigold wrecked on the reef at the mouth, a smugglers' den in a sea cave, a lookout mast on the hill, a pilot's house drowned off the shore - and on the point the false lantern that lured her there. Inspired by Raft's Vasagatan and Radio Tower.
+island on.arrive=message||A green crescent of hills around a quiet cove - a wreck on the reef at its mouth, and a lantern still burning on the point.
+
+story denkey|Smugglers' tally key|quest:Vasagatan_RedKey|A heavy iron key on a tarred cord, stamped with the smugglers' mark - from the Marigold's captain's chest. It fits the den's strongbox.
+story lanternkey|Lantern key|quest:Varuna_CraneKey|The key to the false lantern's fuel cock, from the drowned pilot's sea chest.
+note notice Hamlet notice | WRECKERS' COVE\n\nNO SHIPS PAST THE LANTERN AFTER DARK.\nWhat the sea brings in is shared out at the longhouse.\nThe den is for the crates. Keep the rats out of it.
+note marigoldlog Marigold's log | LOG OF THE SCHOONER MARIGOLD\n\nDay 9: A light ahead, steady and red: the harbour light of a channel the chart doesn't show. Captain says follow it.\nDay 10: We struck at the cove's mouth. The light didn't move. It isn't a harbour - it's a lantern on a pole.\nDay 11: Men came from the shore and took everything. The captain hid the smugglers' tally key in his chest, the one thing that proves what they took - they keep our cargo in a sea cave in the cliff.
+note captainchest Captain's chest | The Marigold's captain's chest, wedged under his bunk: the smugglers' tally key on a tarred cord, his pistol (rusted), a little dry food.
+loot captainchest story:denkey*1;Rope*2;Plank*6
+prop captainchest loot.refill=0
+note strongbox Smugglers' strongbox | The smugglers' strongbox at the back of the den: a list of ships, a purse of bolts - and where the lantern key should be, a slip: "Key's with Jory on the Crown. Ask him. - W."
+loot strongbox Bolt*8;Nail*12;Rope*2
+prop strongbox loot.refill=0
+prop strongbox if.open=quest|8\nhas|story:denkey|1
+prop strongbox else.open=message||The strongbox is locked with the smugglers' mark. The Marigold's captain had a key like that.
+note jorynote Lookout Jory Vance's log | THE CROWN - J. VANCE, LOOKOUT\n\nWaddy gave me the lantern key to keep. He says a man on a hill can't be bribed by the boats. He doesn't know Ned.\n\nNed Pike piloted ships into this cove for twenty years, the honest way, by the deep water. Then we lit the red lantern and the ships stopped asking for a pilot. He came up here last night and asked me for the key. He wanted to put the light out. I said no.\n\nThis morning I gave it him anyway. I watched him row it home to his house on the shore.\n\nAt noon the shore under his house slid into the sea, house and all. I saw the roof go under. It's still down there, I can see it from here when the water is still.\n\nThe key is in his sea chest. I am not going down for it.
+note nednote Pilot Ned Pike's note | (Pencil on the back of a tide table, dry in the air pocket)\n\nThe ground has been groaning under the house all week. I knew. I stayed because I had the key at last and I wanted one more night to make up my mind.\n\nTwenty years I brought ships in by the deep channel and never lost one. Then the wreckers lit their red lie on the point and every ship that saw it went onto the reef, and I sat in my window and watched them break.\n\nThe key is in my sea chest, wrapped in oilcloth. Take it to the point. Turn the fuel cock and let the lantern die. Do what I didn't have the courage to do.\n\nThe air in here is going stale. I'm going to open the window and swim for it.
+note bessnote Widow Bess Harrow's letter | To whoever reads this - B. HARROW\n\nMy husband rowed the boats for the wreckers. He said the ships were lost anyway, that we only picked up what the sea let go. Then the Marigold came in on the red light, and he rowed out and came back with a child's shoe in his pocket and never spoke again.\n\nI moved out here to the far arm so I would not have to see the lantern. You can still see its glow on the clouds at night.\n\nI buried what he brought home from the wrecks below my door. I want none of it. If you are the one who puts the light out, dig it up. It's yours. It's the least this cove owes anyone.
+note keeperlog Keeper's log | The lantern burns all night. The red one by the door shows the "channel". When a hull strikes the reef, ring for the boats.\n\nThe fuel cock is locked - the key is with Jory, up on the Crown.
+note hoard Wreckers' hoard | Everything worth keeping from every ship the lantern ever lured: shared out at the longhouse no more.
+loot hoard Blueprint_HeadLight*1;Blueprint_BatteryCharger*1;MetalIngot*4;Scrap*8;CopperIngot*3;Battery*1
+prop hoard loot.refill=0
+prop hoard if.open=signal|doused
+prop hoard else.open=message||The hoard's lid is chained to the lantern's base. Douse the lantern first.
+
+prop douse obj.name=douse
+prop douse beh.use=Douse the false lantern
+prop douse if.use=quest|15\nhas|story:lanternkey|1
+prop douse on.use=message||The key turns the fuel cock. The lantern gutters, the red light dies - for the first time in years the point goes dark. The chain on the hoard falls slack.\nhide|lantern\nsignal||doused\nsound||event:/exploring/obstacles/varuna/garagedoor_open
+prop douse else.use=message||The fuel cock is locked. Jory had its key - and Jory's log says it went down with the pilot's house.
+prop lantern obj.name=lantern
+
+prop cove zone.id=cove
+prop cove zone.radius=10
+prop cove zone.message=The wreckers' hamlet: a longhouse, net huts and a jetty. Out on the reef the Marigold lies on her side.
+prop aboard zone.id=aboard
+prop aboard zone.radius=6
+prop aboard zone.message=The Marigold: stripped to the ribs. Her log lies in the wheelhouse, the captain's chest under his bunk.
+prop den zone.id=den
+prop den zone.radius=7
+prop den zone.message=The smugglers' den: crates from a dozen ships - and something squeaking behind them.
+prop lanterntop zone.id=lantern
+prop lanterntop zone.radius=4
+prop lanterntop zone.message=The false lantern: a floodlight, a red beacon and a fire basket, all pointing out to sea.
+prop rats creature.count=4
+prop rats creature.respawn=0
+prop rats creature.zone=den
+
+# --- Raft's special features (the user, 2026-10-05: every Raft feature on at least one island): the wreckers' buried takings round the hamlet,
+# for Raft's metal detector and shovel
+call treasure x=-12 z=4 r=30 n=2 seed=51
+
+quest title=The False Lantern
+quest intro=A quiet cove with a wreck on the reef at its mouth - and a lantern still burning on the point. The hamlet on the beach, past the wreck, is the place to start.
+step reach|cove|1|Sail in past the wrecked Marigold and land at the wreckers' hamlet
+step read|Hamlet notice|1|Read the notice board by the longhouse - the wreckers' own rules
+step reach|aboard|1|Wade out to the wrecked Marigold on the reef at the cove's mouth
+step read|Marigold's log|1|Read her log in the wheelhouse
+step open|Captain's chest|1|Open the captain's chest under the bunk in the Marigold's cabin
+step collect|story:denkey|1|Take the smugglers' tally key on its tarred cord
+step reach|den|1|Find the smugglers' den, the sea cave in the cliff
+step kill|Rat|4|Drive the rats out of the den
+step open|Smugglers' strongbox|1|Open the strongbox at the back of the den
+step reach|crownfoot|1|Jory has the key: take the cut steps up the hill with the lookout mast
+step reach|crowntop|1|Climb Jory's Crown to the lookout mast
+step read|Lookout Jory Vance's log|1|Read the lookout's log by the mast
+step reach|pilothouse|1|Dive to the pilot's house, sunk in the sea off the hamlet's shore
+step read|Pilot Ned Pike's note|1|Breathe in the pilot house's front room and read Ned's note
+step collect|story:lanternkey|1|Take the lantern key from Ned's sea chest in the back room
+step read|Keeper's log|1|Follow the boardwalk to the false lantern on the point and read the keeper's log
+step reach|lantern|1|Climb the false lantern to its roof
+step open|Wreckers' hoard|1|Douse the lantern and open the wreckers' hoard
+step blueprint|Blueprint_HeadLight|1|Take the headlamp plans from the wreckers' hoard
+step blueprint|Blueprint_BatteryCharger|1|Take the battery charger plans from the wreckers' hoard
+quest done=The point is dark, the hoard is yours - and no ship will follow the red light onto the reef again.
+quest reward=Rope*4;Nail*20;Plastic*8
+
+# (generator stones left in the air by the shaping - taken out, 10-25)
+clear at -62.09 15.95 r=1 only=SmallBoulder2
+save Wreckers' Cove
