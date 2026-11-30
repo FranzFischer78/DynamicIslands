@@ -28,7 +28,7 @@ namespace DynamicIslands.Editor
 		public static readonly string[] Points =
 		{
 			"The storylines are finished, but they may still need fixes and improvements.",
-			"They still need your feedback to get everything right.",
+			"We still need your feedback to get everything right.",
 			"Please report every issue you see in the Custom Islands Discord channel.",
 		};
 		const string FileName = "notice.txt";
