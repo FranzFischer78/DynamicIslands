@@ -157,7 +157,7 @@ First: [Three things you can make](#three-things-you-can-make) (island, world pl
 > *Tip: you may be able to update from the Raft Mod Loader's mods menu.*
 > Drag the box anywhere you like; it stays where you put it. It steps aside while another window of the main menu is
 > open (New Game, Load World, Settings, the island library...) and comes back when you close it. **Got it** folds it into a slim bar with the same buttons (its
-> **Show** opens it again); its **X** closes it altogether, and then only a small **Custom Islands: help** button is left in
+> **Show** opens it again); its **X** (top right) closes it altogether, and then only a small **Custom Islands: help** button is left in
 > the menu's bottom right corner, which opens it again. The mod remembers either for this version only (in `notice.txt`),
 > so a new version shows the whole box again.
 

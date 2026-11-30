@@ -185,8 +185,15 @@ namespace DynamicIslands.Editor
 			toggle = UIKit.Button(buttons, "", Flip, null, 92, 32f, 14);
 			toggle.name = "Toggle";
 			UIKit.Primary(toggle);
-			closeButton = UIKit.Button(buttons, "X", Close, "Close this box (until the next version of Custom Islands). The help link in the bottom right corner opens it again", 32, 32f, 14);
+			// (the X in the box's top right corner, out of the layout: open or folded, it stays there)
+			closeButton = UIKit.Button(panel, "X", Close, "Close this box (until the next version of Custom Islands). The help link in the bottom right corner opens it again", 32, 32f, 14);
 			closeButton.name = "Close";
+			UIKit.Ensure<LayoutElement>(closeButton.gameObject).ignoreLayout = true;
+			RectTransform xr = (RectTransform)closeButton.transform;
+			xr.anchorMin = xr.anchorMax = xr.pivot = new Vector2(1f, 1f);
+			xr.sizeDelta = new Vector2(32f, 32f);
+			xr.anchoredPosition = new Vector2(-10f, -10f);
+			xr.SetAsLastSibling();
 			BuildHelpLink(canvas);
 			SetFolded(SeenThisVersion);
 			SetClosed(ClosedThisVersion);
