@@ -1465,7 +1465,7 @@ namespace DynamicIslands
 			Log("PASS: open storage as");
 		}
 
-		[ConsoleCommand(name: "CIPrivateStorage", docs: "Dev, world (host, single player): the option Private storages alone - a storage built with the option on is the builder's (noted, saved in the world file's line); the builder opens it; one noted for another player (as if they built it) is refused for a third player, and the host may open it while that builder is not in the game (T9); the hammer does not take it down; with the option off both open; a storage built with it off has no builder; storages removed after")]
+		[ConsoleCommand(name: "CIPrivateStorage", docs: "Dev, world (host, single player): the option Private storages alone - a storage built with the option on is the builder's (noted, saved in the world file's line); the builder opens it; one noted for another player (as if they built it) is refused for a third player, and the host may open it while that builder is not in the game (T9); with the option off both open; the host's hammer takes it down while its builder is away (T9); a storage built with it off has no builder; storages removed after")]
 		public static void PrivateStorageCommand() { StartTest(PrivateStorageRoutine()); }
 
 		static IEnumerator PrivateStorageRoutine()
@@ -1507,15 +1507,21 @@ namespace DynamicIslands
 				bool hostOpens = ts != null && me.StorageManager.OpenStorage(ts);
 				if (hostOpens) me.StorageManager.CloseStorage(ts);
 				Check(ref ok, hostOpens && !PrivateStorage.Refuses(ts, me), "... and the host opens it while its builder isn't in the game (T9)");
-				// (AU42: the hammer - Raft's RemovePlaceables.PickupBlock - doesn't take it down either)
-				RemovePlaceables hammer = me.GetComponentInChildren<RemovePlaceables>(true);
-				if (hammer != null && ts != null) HarmonyLib.Traverse.Create(hammer).Method("PickupBlock", new[] { typeof(Block) }).GetValue(ts);
-				yield return null;
-				Check(ref ok, hammer != null && ts != null && StorageManager.allStorages.Contains(ts), "the hammer doesn't take it down (" + (hammer == null ? "no hammer" : "") + ")");
 				WorldOptions.Set(new HashSet<string>(optionsBefore.Where(o => o != WorldOptions.PrivateStorage)));
 				bool both = ms != null && ts != null && me.StorageManager.OpenStorage(ts);
 				if (both) me.StorageManager.CloseStorage(ts);
 				Check(ref ok, both, "the option off: it opens");
+				// (AU42: the hammer - Raft's RemovePlaceables.PickupBlock - follows the opening rule: refused for a third player, and
+				// the host takes it down while its builder isn't in the game (T9; CHANGELOG "Private storages and the hammer"). This
+				// said "the hammer doesn't take it down" for the host - wrong since T9; Raft removes the block in a coroutine, so it
+				// passed only on a box where that took longer than the one frame it waited - PF-D6 11-30)
+				WorldOptions.Set(new HashSet<string>(optionsBefore) { WorldOptions.PrivateStorage });
+				RemovePlaceables hammer = me.GetComponentInChildren<RemovePlaceables>(true);
+				bool hadTheirs = ts != null;
+				if (hammer != null && hadTheirs) HarmonyLib.Traverse.Create(hammer).Method("PickupBlock", new[] { typeof(Block) }).GetValue(ts);
+				for (float end = Time.realtimeSinceStartup + 5f; ts != null && StorageManager.allStorages.Contains(ts) && Time.realtimeSinceStartup < end; ) yield return null;
+				Check(ref ok, hammer != null && hadTheirs && (ts == null || !StorageManager.allStorages.Contains(ts)), "the host's hammer takes it down while its builder isn't in the game (T9" + (hammer == null ? "; no hammer" : !hadTheirs ? "; none placed" : "") + ")");
+				WorldOptions.Set(new HashSet<string>(optionsBefore.Where(o => o != WorldOptions.PrivateStorage)));
 				place();
 				for (int f = 0; f < 60 && last == null; f++) { yield return null; last = newest(); }
 				took();
